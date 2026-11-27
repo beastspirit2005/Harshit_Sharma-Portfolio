@@ -1,5 +1,6 @@
-import { Download, FileText, Github, Linkedin } from 'lucide-react';
-import { PERSON, SOCIAL, CERTIFICATIONS } from '../data/projects.js';
+import { ArrowRight, Download, ExternalLink, FileText, Github, Linkedin } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { CERTIFICATIONS, HACKATHONS, LEADERSHIP, PERSON, SKILLS, SOCIAL } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
@@ -9,7 +10,7 @@ export function ResumePage() {
   usePageMeta({
     title: 'Resume',
     description:
-      'Resume status, verified profile summary, and direct GitHub / LinkedIn links for Harshit Sharma.',
+      'Download Harshit Sharma’s resume PDF or inspect his verified Software Development Engineer experience, projects, leadership, and coursework.',
     path: '/resume',
   });
 
@@ -17,16 +18,14 @@ export function ResumePage() {
     <div className="mx-auto max-w-[1200px] px-6 py-20">
       <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
         <span className="label">Resume</span>
-        <h1 className="type-page mt-3 text-heading">
-          Curriculum Vitae
-        </h1>
+        <h1 className="type-page mt-3 text-heading">Curriculum Vitae</h1>
         <p className="mt-3 max-w-xl text-body">
-          A verified PDF resume will be linked here once finalized—profile links and structural
-          overview are below.
+          Updated CV covering Software Development Engineer experience, selected engineering systems,
+          leadership, coursework, and verified credentials.
         </p>
       </Reveal>
 
-      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+      <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.25fr_0.75fr]">
         {/* Architectural Document Outline */}
         <Reveal>
           <SpotlightCard className="p-6 sm:p-10">
@@ -36,133 +35,257 @@ export function ResumePage() {
                 <div>
                   <h2 className="font-display text-xl font-bold text-heading">{PERSON.name}</h2>
                   <p className="font-mono text-xs text-accent">
-                    Software Engineer · AI · Security
+                    Computer Science Engineering · Software Development · AI / ML
                   </p>
+                  <p className="mt-0.5 font-mono text-[11px] text-muted">{PERSON.location}</p>
                 </div>
               </div>
-              <span className="w-fit rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
-                PDF Pending
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-emerald)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
+                PDF Available
               </span>
             </div>
 
             <div className="mt-6 space-y-6">
+              {/* Summary */}
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                  Experience
+                  Summary
                 </span>
-                <div className="mt-2 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <p className="font-display text-sm font-semibold text-heading">
-                      {PERSON.internship.role} — {PERSON.internship.company}
+                <p className="mt-2 text-sm leading-relaxed text-body">{PERSON.resumeSummary}</p>
+              </div>
+
+              {/* Experience & Leadership */}
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                  Experience &amp; Leadership
+                </span>
+                <div className="mt-2 space-y-2.5">
+                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="font-display text-sm font-semibold text-heading">
+                        {PERSON.internship.role} — {PERSON.internship.company}
+                      </p>
+                      <span className="font-mono text-[10px] text-[var(--color-emerald)]">
+                        {PERSON.internship.mode} · {PERSON.internship.period}
+                      </span>
+                    </div>
+                    <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                      Selected for a remote software development internship; gaining practical exposure
+                      to development workflows and project-based engineering work.
                     </p>
-                    <span className="font-mono text-[10px] text-[var(--color-emerald)]">
-                      {PERSON.internship.period}
-                    </span>
+                  </div>
+
+                  {LEADERSHIP.map((item) => (
+                    <div
+                      key={item.id}
+                      className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="font-display text-sm font-semibold text-heading">
+                          {item.role} — {item.organization}
+                        </p>
+                        <span className="font-mono text-[10px] text-muted">{item.period}</span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted">{item.summary}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Selected Projects */}
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                  Selected Projects
+                </span>
+                <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                    <p className="font-display text-sm font-semibold text-heading">
+                      Digital Rakshak
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] text-muted">
+                      FastAPI · Next.js 16 · PostgreSQL · Neo4j · Redis Streams
+                    </p>
+                    <Link
+                      to="/projects/digital-rakshak"
+                      className="link-arrow mt-2 inline-flex text-[11px]"
+                    >
+                      Case Study <ArrowRight size={11} />
+                    </Link>
+                  </div>
+                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                    <p className="font-display text-sm font-semibold text-heading">GoalForge AI</p>
+                    <p className="mt-1 font-mono text-[10px] text-muted">
+                      Next.js 16 · FastAPI · PostgreSQL 16 · Gemini + Ollama
+                    </p>
+                    <Link
+                      to="/projects#goalforge-ai"
+                      className="link-arrow mt-2 inline-flex text-[11px]"
+                    >
+                      Project Overview <ArrowRight size={11} />
+                    </Link>
                   </div>
                 </div>
               </div>
 
+              {/* Technical Skills */}
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                  Technical Skills
+                </span>
+                <div className="mt-2 space-y-1.5 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  {Object.entries(SKILLS).map(([group, list]) => (
+                    <p key={group} className="font-mono text-[11px] leading-relaxed text-body">
+                      <span className="text-heading">{group}:</span>{' '}
+                      <span className="text-muted">{list.join(', ')}</span>
+                    </p>
+                  ))}
+                </div>
+              </div>
+
+              {/* Education */}
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
                   Education
                 </span>
                 <div className="mt-2 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
-                  <p className="font-display text-sm font-semibold text-heading">{PERSON.degree}</p>
-                  <p className="font-mono text-[11px] text-muted">{PERSON.university}</p>
-                </div>
-              </div>
-
-              <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                  Projects
-                </span>
-                <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-display text-sm font-semibold text-heading">
-                      Digital Rakshak
+                      {PERSON.degree}
                     </p>
-                    <p className="font-mono text-[10px] text-muted">
-                      FastAPI · Next.js 16 · Neo4j · FinGuard
-                    </p>
+                    <span className="font-mono text-[10px] text-muted">
+                      {PERSON.educationPeriod}
+                    </span>
                   </div>
-                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
-                    <p className="font-display text-sm font-semibold text-heading">GoalForge AI</p>
-                    <p className="font-mono text-[10px] text-muted">
-                      Next.js 16 · FastAPI · Gemini + Ollama
-                    </p>
-                  </div>
+                  <p className="mt-0.5 font-mono text-[11px] text-muted">{PERSON.university}</p>
+                  <p className="mt-2 font-mono text-[10px] leading-relaxed text-muted">
+                    Coursework: {PERSON.coursework.join(' · ')}
+                  </p>
                 </div>
               </div>
 
+              {/* Certifications & Hackathons summary */}
               <div>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                  Certifications
-                </span>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {CERTIFICATIONS.slice(0, 3).map((cert) => (
+                <div className="flex items-center justify-between gap-2">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                    Certifications &amp; Hackathons ({CERTIFICATIONS.length} certs ·{' '}
+                    {HACKATHONS.length} recognitions)
+                  </span>
+                  <Link to="/experience" className="link-arrow text-[11px]">
+                    Inspect Proofs <ArrowRight size={11} />
+                  </Link>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {CERTIFICATIONS.map((cert) => (
                     <span
                       key={cert.id}
                       className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-muted"
                     >
-                      {cert.issuer.split(' / ')[0]}
-                      {' — '}
-                      {cert.id === 'google-ai' ? 'Google AI Professional' :
-                       cert.id === 'nvidia-ml' ? 'Fundamentals of ML' :
-                       cert.id === 'ibm-python' ? 'Python for Data Science & AI' :
-                       cert.title}
+                      {cert.issuer.split(' / ')[0]} —{' '}
+                      {cert.id === 'google-ai'
+                        ? 'Google AI Professional'
+                        : cert.id === 'nvidia-ml'
+                          ? 'Fundamentals of ML'
+                          : cert.id === 'ibm-python'
+                            ? 'Python for Data Science & AI'
+                            : cert.id === 'oracle-db'
+                              ? 'Database Foundations'
+                              : 'Python for OOP'}
                     </span>
                   ))}
+                  <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                    SEA Award 2026
+                  </span>
+                  <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                    IIC 2.0 (Round 3) · IIC 3.0 · Xypher Top 15
+                  </span>
                 </div>
               </div>
             </div>
           </SpotlightCard>
         </Reveal>
 
-        {/* Action Card */}
-        <Reveal delay={0.08}>
-          <SpotlightCard className="p-6 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
-              <FileText size={19} className="text-accent" />
-            </div>
+        {/* Action Sidebar — kept compact so lg:sticky never exceeds 900px viewport */}
+        <aside className="space-y-6 lg:sticky lg:top-20">
+          <Reveal delay={0.08}>
+            <SpotlightCard className="p-6 sm:p-8">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+                  <FileText size={19} className="text-accent" />
+                </div>
+                <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                  1 Page · PDF
+                </span>
+              </div>
 
-            <h2 className="font-display mt-5 text-xl font-semibold text-heading">
-              Resume PDF coming soon
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-body">
-              Rather than linking a fabricated sample PDF, the download button unlocks once my
-              finalized resume PDF is uploaded. You can review my work via GitHub or LinkedIn:
-            </p>
+              <h2 className="font-display mt-5 text-xl font-semibold text-heading">
+                Harshit Sharma — Resume PDF
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-body">
+                Download the formatted one-page PDF resume directly or open it in a new browser tab.
+              </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a
-                href={SOCIAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary text-xs"
-              >
-                <Github size={14} /> GitHub
-              </a>
-              <a
-                href={SOCIAL.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-ghost text-xs"
-              >
-                <Linkedin size={14} /> LinkedIn Profile
-              </a>
-            </div>
+              <div className="mt-6 flex flex-wrap gap-3">
+                <a
+                  href={PERSON.resumeUrl}
+                  download="Harshit_Sharma_Resume.pdf"
+                  className="btn-primary text-xs"
+                >
+                  <Download size={14} /> Download PDF
+                </a>
+                <a
+                  href={PERSON.resumeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-ghost text-xs"
+                >
+                  <ExternalLink size={14} /> Open PDF
+                </a>
+              </div>
 
-            <div className="mt-7 border-t border-[var(--color-border)] pt-5">
-              <button
-                type="button"
-                disabled
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-bg-deep)] px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-body opacity-80"
-              >
-                <Download size={14} className="text-muted" /> Download PDF — Coming Soon
-              </button>
-            </div>
-          </SpotlightCard>
-        </Reveal>
+              <div className="mt-6 flex flex-wrap gap-4 border-t border-[var(--color-border)] pt-5">
+                <a
+                  href={SOCIAL.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-arrow text-xs"
+                >
+                  <Github size={13} /> GitHub
+                </a>
+                <a
+                  href={SOCIAL.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-arrow text-xs"
+                >
+                  <Linkedin size={13} /> LinkedIn Profile
+                </a>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+
+          <Reveal delay={0.12}>
+            <SpotlightCard className="p-6">
+              <span className="label">Verification &amp; Contact</span>
+              <p className="mt-2.5 text-sm leading-relaxed text-body">
+                Certificate scans and verification links are documented on the Experience page, or
+                reach out directly at{' '}
+                <a href={`mailto:${SOCIAL.email}`} className="text-accent hover:underline">
+                  {SOCIAL.email}
+                </a>
+                .
+              </p>
+              <div className="mt-4 flex flex-wrap gap-4">
+                <Link to="/experience" className="link-arrow text-xs">
+                  Credentials &amp; Proofs <ArrowRight size={12} />
+                </Link>
+                <Link to="/contact" className="link-arrow text-xs">
+                  Get in Touch <ArrowRight size={12} />
+                </Link>
+              </div>
+            </SpotlightCard>
+          </Reveal>
+        </aside>
       </div>
     </div>
   );

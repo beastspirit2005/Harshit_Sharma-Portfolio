@@ -18,17 +18,41 @@ export const PERSON = {
   heroSubtitle: 'Building software that solves real problems.',
   tagline:
     'I work across software engineering, AI systems and cybersecurity — turning complex ideas into practical, reliable applications.',
+  location: 'Jaipur, Rajasthan',
   university: 'Manipal University Jaipur',
   degree: 'B.Tech Computer Science & Engineering',
+  educationPeriod: '2025–2029 (Expected)',
+  coursework: [
+    'Data Structures & Algorithms',
+    'Object-Oriented Programming',
+    'Database Management Systems',
+    'Probability & Statistics',
+    'Computational Mathematics',
+  ],
   currentFocus: 'Digital Rakshak',
+  resumeSummary:
+    'Computer Science Engineering student at Manipal University Jaipur with hands-on project experience across full-stack development, AI-enabled applications, backend systems and database design.',
+  resumeUrl: '/Harshit_Sharma_Resume.pdf',
   internship: {
     company: 'HKRM.Labs',
-    role: 'Software Development Engineer Intern',
-    period: 'Present',
+    role: 'Software Development Engineer (SDE) Intern',
+    period: 'Nov 2026 – Present',
+    mode: 'Remote',
     summary:
       'Contributing to full-stack product features, API integration, and maintainable service delivery.',
   },
 };
+
+export const LEADERSHIP = [
+  {
+    id: 'ieee-cs-muj',
+    role: 'Technical Team — Junior Committee Member',
+    organization: 'IEEE Computer Society, MUJ',
+    period: 'Jan – Mar 2026',
+    summary:
+      'Supported technical-event execution and coordination for Venom and HackerzStreet 4.0.',
+  },
+];
 
 export const DIGITAL_RAKSHAK_GALLERY = [
   {
@@ -311,7 +335,10 @@ export const CERTIFICATIONS = [
     issuer: 'Google / Coursera',
     date: 'Jun 2026',
     courses: 7,
+    description:
+      '7-course professional certificate covering AI Fundamentals, Brainstorming & Planning, Research & Insights, Writing & Communicating, Content Creation, Data Analysis, and App Building.',
     verifyUrl: 'https://coursera.org/verify/professional-cert/GIZCSZ7UFF7C',
+    image: '/assets/certs/google-ai.jpg',
     category: 'AI',
   },
   {
@@ -319,7 +346,10 @@ export const CERTIFICATIONS = [
     title: 'NVIDIA: Fundamentals of Machine Learning',
     issuer: 'Whizlabs / Coursera',
     date: 'May 2026',
+    description:
+      'Foundational machine learning concepts authorized by Whizlabs and offered through Coursera, covering core ML algorithms and practical workflows.',
     verifyUrl: 'https://coursera.org/verify/8X0XLGM535WF',
+    image: '/assets/certs/nvidia-ml.jpg',
     category: 'AI',
   },
   {
@@ -327,23 +357,32 @@ export const CERTIFICATIONS = [
     title: 'Python for Data Science, AI & Development',
     issuer: 'IBM / Coursera',
     date: 'Jun 2026',
+    description:
+      'IBM-authorized course offered through Coursera covering Python programming for data science workflows, AI pipelines, and software development.',
     verifyUrl: 'https://coursera.org/verify/DJP21I549K4F',
+    image: '/assets/certs/ibm-python.jpg',
     category: 'Python',
   },
   {
     id: 'oracle-db',
-    title: 'Database Foundations',
+    title: 'Database Foundations — English',
     issuer: 'Oracle Academy',
     date: 'Nov 2026',
+    description:
+      'Award of Completion from Oracle Academy (via Manipal University Jaipur) for satisfactory completion of all Database Foundations coursework.',
     verifyUrl: null,
+    image: '/assets/certs/oracle-db.jpg',
     category: 'Database',
   },
   {
     id: 'packt-oop',
     title: 'Python for OOP — The A to Z OOP Python Programming Course',
     issuer: 'Packt / Coursera',
-    date: 'Jan 2026',
+    date: 'Jun 2026',
+    description:
+      'Course authorized by Packt and offered through Coursera covering object-oriented design patterns, classes, inheritance, and structured Python development.',
     verifyUrl: null,
+    image: '/assets/certs/packt-oop.jpg',
     category: 'Python',
   },
 ];
@@ -354,16 +393,22 @@ export const HACKATHONS = [
     title: 'Certificate of Student Excellence (SEA Award 2026)',
     issuer: 'Dept. of Computer Science & Engineering, Manipal University Jaipur',
     date: '2026',
+    description:
+      'Awarded by Dr. Neha Chaudhary (HoD, CSE) and Dr. C.S. Lamba (Associate Dean, School of CSE) in recognition of outstanding dedication, commitment, and exceptional achievement.',
     result: 'Award Recipient',
+    image: '/assets/certs/sea-award-2026.jpg',
     category: 'Academic',
   },
   {
     id: 'iic-3-round1',
-    title: 'International Innovation Challenge 3.0',
+    title: 'International Innovation Challenge 3.0 (IIC-2026)',
     issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
     date: 'Sep 2026',
+    description:
+      'An International Hackathon organized by the Dept. of IoT and Intelligent Systems, MUJ, in association with Dept. of Agriculture, Govt. of Rajasthan (September 8–9, 2026).',
     result: 'Cleared Round 1 — Certificate of Appreciation',
     team: 'Supreme',
+    image: '/assets/certs/iic3-round1.jpg',
     category: 'Hackathon',
   },
   {
@@ -371,7 +416,11 @@ export const HACKATHONS = [
     title: 'International Innovation Challenge 2.0',
     issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
     date: 'Sep 2025',
-    result: 'Cleared Round 2, Advanced to Round 4 — Certificate of Excellence',
+    description:
+      'Recognized with a Certificate of Excellence for clearing Round 2 and advancing to Round 3 during September 08–09, 2025.',
+    result: 'Cleared Round 2, Advanced to Round 3 — Certificate of Excellence',
+    team: 'Code Thinkers',
+    image: '/assets/certs/iic2-round2.png',
     category: 'Hackathon',
   },
   {
@@ -379,8 +428,11 @@ export const HACKATHONS = [
     title: 'International Innovation Challenge 2.0',
     issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
     date: 'Sep 2025',
+    description:
+      'Recognized with a Certificate of Appreciation for clearing Round 1 and advancing to Round 2 during September 08–09, 2025.',
     result: 'Cleared Round 1, Advanced to Round 2 — Certificate of Appreciation',
     team: 'Code thinkers',
+    image: '/assets/certs/iic2-round1.jpg',
     category: 'Hackathon',
   },
   {
@@ -388,24 +440,30 @@ export const HACKATHONS = [
     title: 'Xypher Hackathon (Genesis 5.0, IEEE MUJ)',
     issuer: 'IEEE MUJ',
     date: 'Sep 2025',
+    description:
+      'Selected as one of the Top 15 teams in the Xypher hackathon, a Genesis 5.0 event hosted by IEEE Student Branch, Manipal University Jaipur (September 5–6, 2025).',
     result: 'Top 15 Teams — Certificate of Participation',
     team: 'Binary Brigade',
+    image: '/assets/certs/xypher-genesis5.jpg',
     category: 'Hackathon',
   },
   {
     id: 'ai-hackathon-2',
-    title: 'AI Hackathon 2.0',
+    title: 'ET AI Hackathon 2.0',
     issuer: 'The Economic Times',
-    date: '2025',
+    date: 'Verified',
+    description:
+      'Certificate of Participation awarded for competing in ET AI Hackathon 2.0 and delivering an AI solution during the competition.',
     result: 'Certificate of Participation',
+    image: '/assets/certs/ai-hackathon-2.png',
     category: 'Hackathon',
   },
 ];
 
 export const SKILLS = {
   Languages: ['Python', 'C', 'C++', 'Java', 'SQL', 'JavaScript', 'TypeScript'],
-  'AI / ML': ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'LLMs', 'RAG', 'Computer Vision', 'ONNX'],
-  Backend: ['FastAPI', 'Flask', 'Node.js', 'Express', 'PostgreSQL', 'Redis', 'REST APIs'],
+  'AI / ML': ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'Pandas', 'NumPy', 'OpenCV', 'Matplotlib', 'LLMs', 'RAG', 'ONNX'],
+  Backend: ['FastAPI', 'Flask', 'Node.js', 'Express.js', 'PostgreSQL', 'MySQL', 'SQLite', 'Redis', 'Neo4j', 'REST APIs'],
   Frontend: ['React', 'Next.js', 'Tailwind CSS', 'HTML', 'CSS'],
   Infrastructure: ['Docker', 'Git', 'GitHub', 'Linux', 'Vercel', 'Ollama'],
 };

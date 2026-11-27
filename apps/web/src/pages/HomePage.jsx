@@ -444,7 +444,7 @@ export function HomePage() {
                     <p className="font-display font-semibold text-heading">{PERSON.degree}</p>
                     <p className="text-sm text-muted">{PERSON.university}</p>
                   </div>
-                  <span className="font-mono text-xs text-muted">In Progress</span>
+                  <span className="font-mono text-xs text-muted">{PERSON.educationPeriod}</span>
                 </div>
               </div>
             </div>
