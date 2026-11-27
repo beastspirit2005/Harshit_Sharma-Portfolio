@@ -12,20 +12,16 @@ import {
   Layers,
   Linkedin,
   Mail,
-  Moon,
   Search,
-  Sun,
   User,
   Briefcase,
 } from 'lucide-react';
 import { EASE_EDITORIAL } from '../animations/presets.js';
 import { SOCIAL } from '../data/projects.js';
-import { useTheme } from '../hooks/useTheme.jsx';
 
 /** Global Ctrl+K / Cmd+K quick navigation & action command palette. */
 export function CommandPalette({ isOpen, onClose }) {
   const navigate = useNavigate();
-  const { theme, toggleTheme } = useTheme();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -58,13 +54,6 @@ export function CommandPalette({ isOpen, onClose }) {
         },
       },
       {
-        id: 'theme',
-        label: theme === 'dark' ? 'Switch to Light Paper Theme' : 'Switch to Midnight Slate Theme',
-        group: 'Preferences',
-        icon: theme === 'dark' ? Sun : Moon,
-        run: () => toggleTheme(),
-      },
-      {
         id: 'github',
         label: 'Open GitHub (beastspirit2005)',
         group: 'External',
@@ -79,7 +68,7 @@ export function CommandPalette({ isOpen, onClose }) {
         run: () => window.open(SOCIAL.linkedin, '_blank', 'noopener,noreferrer'),
       },
     ],
-    [navigate, theme, toggleTheme, copied]
+    [navigate, copied]
   );
 
   const filtered = useMemo(() => {

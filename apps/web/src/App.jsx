@@ -2,7 +2,6 @@ import { lazy, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { MotionConfig } from 'motion/react';
 import { AppLayout } from './layouts/AppLayout.jsx';
-import { ThemeProvider } from './hooks/useTheme.jsx';
 
 /* Lazy-load every page for optimal chunk splitting */
 const HomePage = lazy(() =>
@@ -36,7 +35,7 @@ function PageFallback() {
   return (
     <div className="flex min-h-[55vh] items-center justify-center">
       <div className="flex items-center gap-3 font-mono text-xs text-muted">
-        <span className="h-2 w-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
+        <span className="h-2 w-2 rounded-full bg-[var(--color-accent)]" />
         Loading view…
       </div>
     </div>
@@ -45,23 +44,21 @@ function PageFallback() {
 
 export default function App() {
   return (
-    <ThemeProvider>
-      <MotionConfig reducedMotion="user">
-        <Suspense fallback={<PageFallback />}>
-          <Routes>
-            <Route element={<AppLayout />}>
-              <Route path="/" element={<HomePage />} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="/projects" element={<ProjectsPage />} />
-              <Route path="/projects/digital-rakshak" element={<DigitalRakshakCaseStudy />} />
-              <Route path="/experience" element={<ExperiencePage />} />
-              <Route path="/resume" element={<ResumePage />} />
-              <Route path="/contact" element={<ContactPage />} />
-              <Route path="*" element={<NotFoundPage />} />
-            </Route>
-          </Routes>
-        </Suspense>
-      </MotionConfig>
-    </ThemeProvider>
+    <MotionConfig reducedMotion="user">
+      <Suspense fallback={<PageFallback />}>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/projects" element={<ProjectsPage />} />
+            <Route path="/projects/digital-rakshak" element={<DigitalRakshakCaseStudy />} />
+            <Route path="/experience" element={<ExperiencePage />} />
+            <Route path="/resume" element={<ResumePage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </MotionConfig>
   );
 }

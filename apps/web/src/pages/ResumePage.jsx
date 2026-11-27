@@ -1,29 +1,35 @@
 import { Download, FileText, Github, Linkedin } from 'lucide-react';
 import { PERSON, SOCIAL } from '../data/projects.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { PortraitFrame } from '../components/PortraitFrame.jsx';
 
 export function ResumePage() {
+  usePageMeta({
+    title: 'Resume',
+    description:
+      'Resume status, verified profile summary, and direct GitHub / LinkedIn links for Harshit Sharma.',
+    path: '/resume',
+  });
+
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-20">
-      {/* Page header */}
       <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
         <span className="label">Resume</span>
-        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-heading">
+        <h1 className="type-page mt-3 text-heading">
           Curriculum Vitae
         </h1>
         <p className="mt-3 max-w-xl text-body">
-          A verified PDF resume is being prepared. Profile links and a structural document
-          outline are available below.
+          A verified PDF resume will be linked here once finalized—profile links and structural
+          overview are below.
         </p>
       </Reveal>
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-        {/* Architectural Document Blueprint Preview */}
+        {/* Architectural Document Outline */}
         <Reveal>
-          <SpotlightCard className="relative overflow-hidden p-6 sm:p-10">
-            {/* Blueprint document header */}
+          <SpotlightCard className="p-6 sm:p-10">
             <div className="flex flex-col justify-between gap-4 border-b border-[var(--color-border)] pb-6 sm:flex-row sm:items-center">
               <div className="flex items-center gap-4">
                 <PortraitFrame variant="avatar" />
@@ -34,23 +40,22 @@ export function ResumePage() {
                   </p>
                 </div>
               </div>
-              <span className="w-fit rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+              <span className="w-fit rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
                 PDF Pending
               </span>
             </div>
 
-            {/* Verified outline preview blocks */}
-            <div className="mt-6 space-y-6 opacity-80">
+            <div className="mt-6 space-y-6">
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
                   Experience
                 </span>
-                <div className="mt-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                <div className="mt-2 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                   <div className="flex items-center justify-between gap-2">
                     <p className="font-display text-sm font-semibold text-heading">
                       {PERSON.internship.role} — {PERSON.internship.company}
                     </p>
-                    <span className="font-mono text-[10px] text-accent">
+                    <span className="font-mono text-[10px] text-[var(--color-emerald)]">
                       {PERSON.internship.period}
                     </span>
                   </div>
@@ -61,7 +66,7 @@ export function ResumePage() {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
                   Education
                 </span>
-                <div className="mt-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                <div className="mt-2 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                   <p className="font-display text-sm font-semibold text-heading">{PERSON.degree}</p>
                   <p className="font-mono text-[11px] text-muted">{PERSON.university}</p>
                 </div>
@@ -69,18 +74,18 @@ export function ResumePage() {
 
               <div>
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
-                  Selected Projects
+                  Projects
                 </span>
                 <div className="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
-                  <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
+                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
                     <p className="font-display text-sm font-semibold text-heading">
                       Digital Rakshak
                     </p>
                     <p className="font-mono text-[10px] text-muted">
-                      Next.js 16 · FastAPI · Neo4j · ONNX
+                      FastAPI · Next.js 16 · Neo4j · FinGuard
                     </p>
                   </div>
-                  <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
+                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3">
                     <p className="font-display text-sm font-semibold text-heading">GoalForge AI</p>
                     <p className="font-mono text-[10px] text-muted">
                       Next.js 16 · FastAPI · Gemini + Ollama
@@ -92,10 +97,10 @@ export function ResumePage() {
           </SpotlightCard>
         </Reveal>
 
-        {/* Action & status sidebar */}
+        {/* Action Card */}
         <Reveal delay={0.08}>
           <SpotlightCard className="p-6 sm:p-8">
-            <div className="flex h-11 w-11 items-center justify-center rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+            <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
               <FileText size={19} className="text-accent" />
             </div>
 
@@ -103,8 +108,8 @@ export function ResumePage() {
               Resume PDF coming soon
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-body">
-              Rather than linking a placeholder file, the PDF download activates as soon as the
-              finalized resume document is added. Meanwhile, you can inspect my code and profiles:
+              Rather than linking a fabricated sample PDF, the download button unlocks once my
+              finalized resume PDF is uploaded. You can review my work via GitHub or LinkedIn:
             </p>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -126,14 +131,13 @@ export function ResumePage() {
               </a>
             </div>
 
-            <div className="mt-7 border-t border-[var(--color-border)] pt-5 opacity-55">
+            <div className="mt-7 border-t border-[var(--color-border)] pt-5">
               <button
                 type="button"
                 disabled
-                aria-label="PDF download not yet available"
-                className="inline-flex cursor-not-allowed items-center gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-muted"
+                className="inline-flex cursor-not-allowed items-center gap-2 rounded-[2px] border border-[var(--color-border-strong)] bg-[var(--color-bg-deep)] px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider text-body opacity-80"
               >
-                <Download size={14} /> Download PDF — Coming Soon
+                <Download size={14} className="text-muted" /> Download PDF — Coming Soon
               </button>
             </div>
           </SpotlightCard>

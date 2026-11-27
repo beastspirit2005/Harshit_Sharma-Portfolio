@@ -1,9 +1,13 @@
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import { EASE_EDITORIAL } from '../animations/presets.js';
 
-/** Full-screen screenshot inspection lightbox with keyboard navigation. */
+/**
+ * Full-screen screenshot inspection lightbox mounted into document.body via React Portal
+ * so its backdrop always sits cleanly above the sticky navigation header.
+ */
 export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
   const isOpen = activeIndex !== null && activeIndex >= 0 && items[activeIndex];
   const current = isOpen ? items[activeIndex] : null;
@@ -28,7 +32,9 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
     };
   }, [isOpen, activeIndex, items.length, onClose, onNavigate]);
 
-  return (
+  if (typeof document === 'undefined') return null;
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && current && (
         <motion.div
@@ -92,7 +98,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
                     type="button"
                     onClick={() => onNavigate((activeIndex - 1 + items.length) % items.length)}
                     aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/65 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/85"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/75 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/90"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -100,7 +106,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
                     type="button"
                     onClick={() => onNavigate((activeIndex + 1) % items.length)}
                     aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/65 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/85"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/75 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/90"
                   >
                     <ChevronRight size={18} />
                   </button>
@@ -110,6 +116,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
           </motion.div>
         </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 }

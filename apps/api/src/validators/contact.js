@@ -25,4 +25,7 @@ export const contactSchema = z.object({
     .trim()
     .min(10, 'message must be at least 10 characters')
     .max(5000, 'message must be 5 000 characters or fewer'),
+
+  /* Hidden honeypot field — genuine browsers leave this blank */
+  website: z.string().max(200).optional().default(''),
 });

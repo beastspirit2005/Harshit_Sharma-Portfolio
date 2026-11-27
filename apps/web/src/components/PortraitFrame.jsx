@@ -46,10 +46,10 @@ export function PortraitFrame({
           />
         </div>
 
-        {/* Soft perimeter vignette so edges melt smoothly into dark slate bezel */}
+        {/* Subtle inner hairline border melting smoothly into paper frame */}
         <div
           className="pointer-events-none absolute inset-0"
-          style={{ boxShadow: 'inset 0 0 28px rgba(11, 17, 27, 0.22)' }}
+          style={{ boxShadow: 'inset 0 0 0 1px rgba(15, 23, 42, 0.05)' }}
           aria-hidden="true"
         />
       </div>

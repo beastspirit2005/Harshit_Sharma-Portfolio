@@ -5,24 +5,28 @@ import {
   ArrowRight,
   ChevronDown,
   ExternalLink,
+  GitBranch,
   Github,
   Layers,
   ShieldAlert,
+  Star,
   Users,
 } from 'lucide-react';
 import { EASE_EDITORIAL } from '../animations/presets.js';
 import { DIGITAL_RAKSHAK_GALLERY, GOALFORGE_GALLERY, PROJECTS } from '../data/projects.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
+
+const FILTERS = ['All', 'AI & Security', 'Full-Stack & Product'];
 
 function TabbedGallery({ gallery, activeIdx, onSelect, onExpand }) {
   const current = gallery[activeIdx] || gallery[0];
 
   return (
     <div className="space-y-3">
-      {/* Selector tabs */}
       <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Screenshot views">
         {gallery.map((item, idx) => {
           const active = idx === activeIdx;
@@ -33,19 +37,18 @@ function TabbedGallery({ gallery, activeIdx, onSelect, onExpand }) {
               role="tab"
               aria-selected={active}
               onClick={() => onSelect(idx)}
-              className={`relative rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+              className={`rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 active
                   ? 'border-accent bg-[var(--color-accent-soft)] text-heading'
                   : 'border-[var(--color-border)] bg-[var(--color-bg-deep)] text-muted hover:text-heading'
               }`}
             >
-              {item.id}
+              {item.label}
             </button>
           );
         })}
       </div>
 
-      {/* Animated BrowserFrame swap */}
       <motion.div
         key={current.id}
         initial={{ opacity: 0, y: 6 }}
@@ -56,20 +59,51 @@ function TabbedGallery({ gallery, activeIdx, onSelect, onExpand }) {
           url={current.url}
           src={current.src}
           alt={current.title}
-          badge="Click to expand"
+          badge="Full screen"
           onExpand={() => onExpand(gallery, activeIdx)}
         />
       </motion.div>
 
-      <p className="font-mono text-[11px] text-muted">{current.caption}</p>
+      <p className="font-body text-xs leading-relaxed text-muted">{current.caption}</p>
     </div>
   );
 }
 
-export function ProjectsPage() {
-  const featured = PROJECTS.find((p) => p.featured);
-  const secondary = PROJECTS.find((p) => !p.featured);
+function ProjectMetadata({ project }) {
+  return (
+    <dl className="mt-4 grid grid-cols-1 gap-3 border-y border-[var(--color-border)] py-4 sm:grid-cols-3">
+      <div>
+        <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">Role &amp; Team</dt>
+        <dd className="mt-1 text-xs font-medium text-heading">{project.teamSize}</dd>
+      </div>
+      <div>
+        <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">Status</dt>
+        <dd className="mt-1 font-mono text-xs text-accent">{project.status}</dd>
+      </div>
+      <div>
+        <dt className="font-mono text-[10px] uppercase tracking-wider text-muted">Repository</dt>
+        <dd className="mt-1 flex items-center gap-3 font-mono text-xs text-body">
+          <span className="inline-flex items-center gap-1">
+            <GitBranch size={11} className="text-accent" /> {project.repoMeta.language}
+          </span>
+          <span className="inline-flex items-center gap-1 text-muted">
+            <Star size={11} /> {project.repoMeta.stars}
+          </span>
+        </dd>
+      </div>
+    </dl>
+  );
+}
 
+export function ProjectsPage() {
+  usePageMeta({
+    title: 'Projects',
+    description:
+      'Projects built by Harshit Sharma — Digital Rakshak (flagship fraud & cyber threat intelligence platform) and GoalForge AI (hybrid AI OKR platform).',
+    path: '/projects',
+  });
+
+  const [filter, setFilter] = useState('All');
   const [drTab, setDrTab] = useState(0);
   const [gfTab, setGfTab] = useState(0);
   const [caveatsOpen, setCaveatsOpen] = useState(false);
@@ -77,36 +111,63 @@ export function ProjectsPage() {
 
   const openLightbox = (items, index) => setLightboxState({ items, index });
 
+  const visibleProjects =
+    filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+
+  const featured = visibleProjects.find((p) => p.featured);
+  const secondary = visibleProjects.find((p) => !p.featured);
+
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-20">
-      {/* Page header */}
-      <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
-        <span className="label">Projects</span>
-        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-heading">
-          Systems I&apos;ve built
-        </h1>
-        <p className="mt-4 max-w-2xl text-body">
-          End-to-end engineering work combining AI orchestration, transaction security, and
-          production reliability—documented with explicit architecture details and honest
-          runtime caveats.
-        </p>
+      {/* Page header & filter bar */}
+      <Reveal className="mb-12 flex flex-col justify-between gap-6 border-b border-[var(--color-border)] pb-10 md:flex-row md:items-end">
+        <div>
+          <span className="label">Projects</span>
+          <h1 className="type-page mt-3 text-heading">
+            Systems I&apos;ve built
+          </h1>
+          <p className="mt-3 max-w-2xl text-body">
+            Flagship team engineering work and solo full-stack systems—with explicit attribution,
+            verified technology stacks, and honest deployment boundaries.
+          </p>
+        </div>
+
+        {/* Category filter */}
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects by category">
+          {FILTERS.map((f) => {
+            const active = filter === f;
+            return (
+              <button
+                key={f}
+                type="button"
+                onClick={() => setFilter(f)}
+                className={`rounded-[2px] border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                  active
+                    ? 'border-accent bg-[var(--color-accent-soft)] text-heading'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-muted hover:text-heading'
+                }`}
+              >
+                {f}
+              </button>
+            );
+          })}
+        </div>
       </Reveal>
 
-      {/* ══ 01: FEATURED — DIGITAL RAKSHAK ═════════════════════════════════ */}
+      {/* ══ 01: DIGITAL RAKSHAK (FLAGSHIP) ═════════════════════════════════ */}
       {featured && (
         <Reveal>
           <SpotlightCard id={featured.id} className="overflow-hidden p-6 sm:p-8 lg:p-10">
-            {/* Top meta header */}
-            <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-border)] pb-6 lg:flex-row lg:items-center">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="label">01 — Primary Case Study</span>
-                  <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-0.5 font-mono text-[10px] text-body">
-                    <Users size={11} className="text-accent" />
+                  <span className="label">01 — Flagship Platform (FinGuard Integrated)</span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-muted">
+                    <Users size={12} className="text-accent" />
                     {featured.contributors} Contributors
                   </span>
                 </div>
-                <h2 className="font-display mt-2 text-3xl font-bold tracking-tight text-heading sm:text-4xl">
+                <h2 className="type-project mt-2 text-heading">
                   {featured.title}
                 </h2>
                 <p className="mt-1.5 text-sm font-medium text-accent">{featured.tagline}</p>
@@ -135,7 +196,8 @@ export function ProjectsPage() {
               </div>
             </div>
 
-            {/* Asymmetric grid: Tabbed Showcase + Technical Specs */}
+            <ProjectMetadata project={featured} />
+
             <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.15fr_0.85fr]">
               <TabbedGallery
                 gallery={DIGITAL_RAKSHAK_GALLERY}
@@ -145,11 +207,15 @@ export function ProjectsPage() {
               />
 
               <div className="space-y-6">
-                <p className="text-sm leading-relaxed text-body">{featured.description}</p>
+                <div>
+                  <span className="label">Overview &amp; Individual Ownership</span>
+                  <p className="mt-2 text-sm leading-relaxed text-body">{featured.description}</p>
+                  <p className="mt-2 font-mono text-[11px] text-accent">{featured.contribution}</p>
+                </div>
 
                 <div>
-                  <span className="label">Verified Architecture & Benchmarks</span>
-                  <ul className="mt-3 space-y-2.5">
+                  <span className="label">Engineering Highlights</span>
+                  <ul className="mt-3 space-y-2">
                     {featured.highlights.map((item) => (
                       <li
                         key={item}
@@ -163,13 +229,10 @@ export function ProjectsPage() {
                 </div>
 
                 <div>
-                  <span className="label">Technology Stack</span>
+                  <span className="label">Verified Stack</span>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {featured.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-body"
-                      >
+                      <span key={tech} className="tag-mono">
                         {tech}
                       </span>
                     ))}
@@ -177,7 +240,7 @@ export function ProjectsPage() {
                 </div>
 
                 {/* Collapsible honest caveats */}
-                <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+                <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
                   <button
                     type="button"
                     onClick={() => setCaveatsOpen((v) => !v)}
@@ -186,7 +249,7 @@ export function ProjectsPage() {
                   >
                     <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-muted">
                       <ShieldAlert size={13} className="text-[#F59E0B]" />
-                      Scope & Runtime Caveats ({featured.caveats.length})
+                      Scope &amp; Implementation Caveats ({featured.caveats.length})
                     </span>
                     <ChevronDown
                       size={14}
@@ -209,7 +272,7 @@ export function ProjectsPage() {
                           {featured.caveats.map((c) => (
                             <li
                               key={c}
-                              className="font-mono text-[11px] leading-relaxed text-muted"
+                              className="font-body text-xs leading-relaxed text-muted"
                             >
                               — {c}
                             </li>
@@ -225,18 +288,13 @@ export function ProjectsPage() {
         </Reveal>
       )}
 
-      {/* ══ 02: SECONDARY — GOALFORGE AI ═══════════════════════════════════ */}
+      {/* ══ 02: GOALFORGE AI (SECONDARY PANEL) ═════════════════════════════ */}
       {secondary && (
-        <Reveal delay={0.1} className="mt-12">
+        <Reveal delay={0.08} className="mt-12">
           <SpotlightCard id={secondary.id} className="overflow-hidden p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col justify-between gap-6 border-b border-[var(--color-border)] pb-6 lg:flex-row lg:items-center">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="label">02 — Solo Full-Stack AI Platform</span>
-                  <span className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-0.5 font-mono text-[10px] text-accent">
-                    Built Solo
-                  </span>
-                </div>
+                <span className="label">02 — Solo Full-Stack AI Platform</span>
                 <h2 className="font-display mt-2 text-2xl font-bold tracking-tight text-heading sm:text-3xl">
                   {secondary.title}
                 </h2>
@@ -263,13 +321,18 @@ export function ProjectsPage() {
               </div>
             </div>
 
+            <ProjectMetadata project={secondary} />
+
             <div className="mt-8 grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.85fr_1.15fr]">
               <div className="order-2 space-y-6 lg:order-1">
-                <p className="text-sm leading-relaxed text-body">{secondary.description}</p>
+                <div>
+                  <span className="label">Overview</span>
+                  <p className="mt-2 text-sm leading-relaxed text-body">{secondary.description}</p>
+                </div>
 
                 <div>
                   <span className="label">Verified Engineering Details</span>
-                  <ul className="mt-3 space-y-2.5">
+                  <ul className="mt-3 space-y-2">
                     {secondary.highlights.map((item) => (
                       <li
                         key={item}
@@ -286,10 +349,7 @@ export function ProjectsPage() {
                   <span className="label">Technology Stack</span>
                   <div className="mt-3 flex flex-wrap gap-1.5">
                     {secondary.stack.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-body"
-                      >
+                      <span key={tech} className="tag-mono">
                         {tech}
                       </span>
                     ))}

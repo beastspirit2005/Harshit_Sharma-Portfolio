@@ -1,16 +1,17 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { motion } from 'motion/react';
 import { AlertCircle, Check, CheckCircle, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { EASE_EDITORIAL } from '../animations/presets.js';
 import { SOCIAL } from '../data/projects.js';
+import { usePageMeta } from '../hooks/usePageMeta.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { PortraitFrame } from '../components/PortraitFrame.jsx';
 
-const FIELD_DEFAULTS = { name: '', email: '', subject: '', message: '' };
+const FIELD_DEFAULTS = { name: '', email: '', subject: '', message: '', website: '' };
 
 const inputClass =
-  'w-full rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 py-3 text-sm text-heading placeholder:text-muted/60 transition-colors duration-150 focus:border-accent focus:outline-none';
+  'w-full rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 py-3 font-body text-sm text-heading placeholder:text-muted/65 transition-colors duration-150 focus:border-accent focus:outline-none';
 
 function FormField({ label, id, error, children }) {
   return (
@@ -23,7 +24,7 @@ function FormField({ label, id, error, children }) {
       </label>
       {children}
       {error && (
-        <p className="mt-1.5 font-mono text-xs text-red-400" role="alert">
+        <p className="mt-1.5 font-body text-xs font-medium text-red-600" role="alert">
           {error}
         </p>
       )}
@@ -44,9 +45,17 @@ function validate(fields) {
 }
 
 export function ContactPage() {
+  usePageMeta({
+    title: 'Contact',
+    description:
+      'Contact Harshit Sharma directly via email (harshit2005sharma@gmail.com), LinkedIn, GitHub, or the contact form.',
+    path: '/contact',
+  });
+
   const [fields, setFields] = useState(FIELD_DEFAULTS);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+  const [deliveredByServer, setDeliveredByServer] = useState(true);
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -74,8 +83,10 @@ export function ContactPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(fields),
       });
-      if (res.ok) {
+      const json = await res.json().catch(() => ({}));
+      if (res.ok && json.ok !== false) {
         setSubmittedEmail(fields.email);
+        setDeliveredByServer(json.delivered !== false);
         setStatus('success');
         setFields(FIELD_DEFAULTS);
       } else {
@@ -88,135 +99,152 @@ export function ContactPage() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-20">
-      {/* Page header */}
       <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
         <span className="label">Contact</span>
-        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-heading">
+        <h1 className="type-page mt-3 text-heading">
           Get in touch
         </h1>
         <p className="mt-3 max-w-xl text-body">
-          Open to software engineering internships, AI systems work, and technical collaborations.
+          Open to software engineering internships, AI systems projects, and technical
+          collaborations.
         </p>
       </Reveal>
 
       <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[1.65fr_1fr] lg:gap-14">
-        {/* Form panel */}
         <Reveal>
           <SpotlightCard className="p-6 sm:p-8">
-            <AnimatePresence mode="wait">
-              {status === 'success' ? (
-                <motion.div
-                  key="success"
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
-                  className="flex flex-col items-start gap-4 py-6"
-                >
-                  <CheckCircle size={32} className="text-[#10B981]" />
-                  <div>
-                    <h2 className="font-display text-xl font-semibold text-heading">
-                      Message received
-                    </h2>
-                    <p className="mt-2 text-sm text-body">
-                      Thanks for reaching out—I&apos;ll reply to{' '}
-                      <strong className="text-heading">
-                        {submittedEmail || 'your email address'}
-                      </strong>{' '}
-                      as soon as I can.
-                    </p>
-                  </div>
+            {status === 'success' ? (
+              <motion.div
+                key="success"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
+                className="flex flex-col items-start gap-4 py-4"
+              >
+                <CheckCircle size={30} className={deliveredByServer ? 'text-[var(--color-emerald)]' : 'text-[#F59E0B]'} />
+                <div>
+                  <h2 className="font-display text-xl font-semibold text-heading">
+                    {deliveredByServer ? 'Message sent' : 'Validated — direct email recommended'}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-body">
+                    {deliveredByServer ? (
+                      <>
+                        Thanks for reaching out—I&apos;ll reply to{' '}
+                        <strong className="text-heading">
+                          {submittedEmail || 'your email address'}
+                        </strong>{' '}
+                        shortly.
+                      </>
+                    ) : (
+                      <>
+                        Your input validated cleanly, but the live email relay key is not configured
+                        on this deployment yet. Please send directly via email so nothing is missed.
+                      </>
+                    )}
+                  </p>
+                </div>
+                <div className="mt-2 flex flex-wrap gap-3">
+                  {!deliveredByServer && (
+                    <a href={`mailto:${SOCIAL.email}`} className="btn-primary text-xs">
+                      <Mail size={14} /> Email {SOCIAL.email}
+                    </a>
+                  )}
                   <button
                     type="button"
-                    className="btn-ghost mt-2 text-xs"
+                    className="btn-ghost text-xs"
                     onClick={() => setStatus('idle')}
                   >
                     Send another message
                   </button>
-                </motion.div>
-              ) : (
-                <motion.form
-                  key="form"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0 }}
-                  onSubmit={handleSubmit}
-                  noValidate
-                  className="space-y-6"
-                >
-                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-                    <FormField label="Name" id="name" error={errors.name}>
-                      <input
-                        id="name"
-                        type="text"
-                        value={fields.name}
-                        onChange={set('name')}
-                        placeholder="Your name"
-                        className={inputClass}
-                        autoComplete="name"
-                      />
-                    </FormField>
-                    <FormField label="Email" id="email" error={errors.email}>
-                      <input
-                        id="email"
-                        type="email"
-                        value={fields.email}
-                        onChange={set('email')}
-                        placeholder="you@example.com"
-                        className={inputClass}
-                        autoComplete="email"
-                      />
-                    </FormField>
-                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                {/* Hidden spam honeypot field */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website">Website</label>
+                  <input
+                    id="website"
+                    type="text"
+                    tabIndex={-1}
+                    autoComplete="off"
+                    value={fields.website}
+                    onChange={set('website')}
+                  />
+                </div>
 
-                  <FormField label="Subject (optional)" id="subject">
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <FormField label="Name" id="name" error={errors.name}>
                     <input
-                      id="subject"
+                      id="name"
                       type="text"
-                      value={fields.subject}
-                      onChange={set('subject')}
-                      placeholder="Internship / Collaboration / Project Inquiry"
+                      value={fields.name}
+                      onChange={set('name')}
+                      placeholder="Your name"
                       className={inputClass}
+                      autoComplete="name"
                     />
                   </FormField>
-
-                  <FormField label="Message" id="message" error={errors.message}>
-                    <textarea
-                      id="message"
-                      rows={5}
-                      value={fields.message}
-                      onChange={set('message')}
-                      placeholder="Tell me what you're working on…"
-                      className={`${inputClass} min-h-[140px] resize-y`}
+                  <FormField label="Email" id="email" error={errors.email}>
+                    <input
+                      id="email"
+                      type="email"
+                      value={fields.email}
+                      onChange={set('email')}
+                      placeholder="you@example.com"
+                      className={inputClass}
+                      autoComplete="email"
                     />
                   </FormField>
+                </div>
 
-                  {status === 'error' && (
-                    <div
-                      className="flex items-center gap-2 font-mono text-xs text-red-400"
-                      role="alert"
-                    >
-                      <AlertCircle size={14} />
-                      Something went wrong. Please email me directly instead.
-                    </div>
-                  )}
+                <FormField label="Subject (optional)" id="subject">
+                  <input
+                    id="subject"
+                    type="text"
+                    value={fields.subject}
+                    onChange={set('subject')}
+                    placeholder="Internship / Project Inquiry"
+                    className={inputClass}
+                  />
+                </FormField>
 
-                  <button
-                    type="submit"
-                    disabled={status === 'sending'}
-                    className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
+                <FormField label="Message" id="message" error={errors.message}>
+                  <textarea
+                    id="message"
+                    rows={5}
+                    value={fields.message}
+                    onChange={set('message')}
+                    placeholder="Tell me what you're working on…"
+                    className={`${inputClass} min-h-[140px] resize-y`}
+                  />
+                </FormField>
+
+                {status === 'error' && (
+                  <div
+                    className="flex items-center gap-2 font-body text-xs font-medium text-red-600"
+                    role="alert"
                   >
-                    <Send size={15} />
-                    {status === 'sending' ? 'Sending…' : 'Send message'}
-                  </button>
-                </motion.form>
-              )}
-            </AnimatePresence>
+                    <AlertCircle size={14} />
+                    Could not submit form right now. Please email {SOCIAL.email} directly.
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={status === 'sending'}
+                  className="btn-primary disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Send size={15} />
+                  {status === 'sending' ? 'Sending…' : 'Send message'}
+                </button>
+              </form>
+            )}
           </SpotlightCard>
         </Reveal>
 
-        {/* Sidebar with Avatar + Copy Email + Verified Socials */}
-        <aside className="space-y-6 lg:sticky lg:top-24">
+        {/* Direct sidebar */}
+        <aside className="space-y-6 lg:sticky lg:top-20">
           <Reveal direction="left">
             <SpotlightCard className="p-6">
               <div className="flex items-center gap-4 border-b border-[var(--color-border)] pb-5">
@@ -231,18 +259,18 @@ export function ContactPage() {
                 <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2.5">
                   <a
                     href={`mailto:${SOCIAL.email}`}
-                    className="flex min-w-0 items-center gap-2.5 text-xs text-body hover:text-accent"
+                    className="flex min-w-0 items-center gap-2 text-[11px] font-mono text-body hover:text-accent sm:text-xs"
                   >
                     <Mail size={14} className="shrink-0 text-accent" />
-                    <span className="truncate font-mono">{SOCIAL.email}</span>
+                    <span className="break-all">{SOCIAL.email}</span>
                   </a>
                   <button
                     type="button"
                     onClick={copyEmail}
                     aria-label="Copy email address"
-                    className="shrink-0 rounded-sm p-1 text-muted transition-colors hover:text-accent"
+                    className="shrink-0 rounded-[2px] p-1 text-muted transition-colors hover:text-accent"
                   >
-                    {copied ? <Check size={14} className="text-[#10B981]" /> : <Copy size={14} />}
+                    {copied ? <Check size={14} className="text-[var(--color-emerald)]" /> : <Copy size={14} />}
                   </button>
                 </div>
 
@@ -269,12 +297,10 @@ export function ContactPage() {
             </SpotlightCard>
           </Reveal>
 
-          <Reveal delay={0.08} direction="left">
+          <Reveal delay={0.06} direction="left">
             <SpotlightCard className="p-6">
-              <span className="label">Response Time</span>
-              <p className="mt-2.5 text-sm text-body">
-                I typically reply within 24–48 hours.
-              </p>
+              <span className="label">Response Window</span>
+              <p className="mt-2.5 text-sm text-body">Replies typically within 24–48 hours.</p>
             </SpotlightCard>
           </Reveal>
         </aside>

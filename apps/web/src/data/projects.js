@@ -1,6 +1,7 @@
 /**
- * Verified project, case-study, and profile data only.
- * All technical facts sourced from inspected repositories during Phase 0.
+ * Verified project, case-study, capability, and profile metadata.
+ * Every technical claim, enum, threshold, and metric below was verified directly
+ * against source files in Digital-Rakshak, GoalForge_Ai-, and GitHub REST API.
  */
 
 export const SOCIAL = {
@@ -12,9 +13,11 @@ export const SOCIAL = {
 export const PERSON = {
   name: 'Harshit Sharma',
   title: 'Software Engineer',
-  roles: ['AI · Backend · Full-Stack'],
+  roles: ['Software Engineer', 'AI', 'Security'],
+  heroHeadline: "Hi, I'm Harshit.",
+  heroSubtitle: 'Building software that solves real problems.',
   tagline:
-    'Building practical software solutions at the intersection of AI, security and engineering.',
+    'I work across software engineering, AI systems and cybersecurity — turning complex ideas into practical, reliable applications.',
   university: 'Manipal University Jaipur',
   degree: 'B.Tech Computer Science & Engineering',
   currentFocus: 'Digital Rakshak',
@@ -22,28 +25,35 @@ export const PERSON = {
     company: 'HKRM.Labs',
     role: 'Software Development Engineer Intern',
     period: 'Present',
+    summary:
+      'Contributing to full-stack product features, API integration, and maintainable service delivery.',
   },
 };
 
 export const DIGITAL_RAKSHAK_GALLERY = [
   {
     id: 'hero',
+    label: 'Command Panel',
     title: 'Live Threat Command Panel & Landing',
-    caption: 'Live deployment at rakshak-backend.vercel.app — Multi-device Threat Command Panel mockup',
+    caption:
+      'Public interface at rakshak-backend.vercel.app showing the Threat Command Panel preview.',
     src: '/assets/projects/digital-rakshak/hero.png',
     url: 'rakshak-backend.vercel.app',
   },
   {
     id: 'about',
-    title: 'Sovereign Intelligence Architecture Overview',
-    caption: 'Live deployment at rakshak-backend.vercel.app/about — Citizen, Sovereignty & Bank pillars',
+    label: 'Architecture Overview',
+    title: 'Sovereign Intelligence & Platform Pillars',
+    caption:
+      'Public architecture overview highlighting citizen safety, data workflows, and bank integration pillars.',
     src: '/assets/projects/digital-rakshak/about.png',
     url: 'rakshak-backend.vercel.app/about',
   },
   {
     id: 'brand',
-    title: 'Digital Rakshak Identity Emblem',
-    caption: 'Verified brand emblem from frontend/public/brand/og-image.png',
+    label: 'Identity Emblem',
+    title: 'Digital Rakshak Brand Identity',
+    caption: 'Brand emblem from repository asset frontend/public/brand/og-image.png.',
     src: '/assets/projects/digital-rakshak-logo.png',
     url: 'github.com/beastspirit2005/Digital-Rakshak',
   },
@@ -52,36 +62,46 @@ export const DIGITAL_RAKSHAK_GALLERY = [
 export const GOALFORGE_GALLERY = [
   {
     id: 'landing',
-    title: 'Workforce Intelligence & Risk Overview',
-    caption: 'Dual-engine Hybrid AI status, risk distribution charts, and execution snapshot',
+    label: 'Landing & Overview',
+    title: 'Workforce Intelligence & Execution Overview',
+    caption:
+      'Public landing overview highlighting hybrid cloud/local AI engine status and risk telemetry.',
     src: '/assets/projects/goalforge/landing.png',
     url: 'goal-forge-ai-lake.vercel.app',
   },
   {
     id: 'employee',
-    title: 'Employee OKR Workspace',
-    caption: 'Onboarding goals, milestone breakdown, and AI coach prompt insights',
+    label: 'Employee OKRs',
+    title: 'Employee Workspace & Goal Tracking',
+    caption:
+      'Goal cascade, weekly milestone tracking, and AI coach goal refinement guidance.',
     src: '/assets/projects/goalforge/employee.png',
     url: 'goal-forge-ai-lake.vercel.app/employee',
   },
   {
     id: 'admin',
+    label: 'Admin Analytics',
     title: 'Organization Performance Analytics',
-    caption: 'Department telemetry, goal completion tracking, and administrative overview',
+    caption:
+      'Department progress breakdowns and administrative governance views.',
     src: '/assets/projects/goalforge/admin.png',
     url: 'goal-forge-ai-lake.vercel.app/admin',
   },
   {
     id: 'health',
+    label: 'System Health',
     title: 'Platform Health Telemetry Console',
-    caption: 'Live database integrity, CPU, memory telemetry (psutil) protected by RBAC',
+    caption:
+      'Database connectivity, process uptime, and resource telemetry protected by role-based access control.',
     src: '/assets/projects/goalforge/health.png',
     url: 'goal-forge-ai-lake.vercel.app/admin/health',
   },
   {
     id: 'architecture',
-    title: 'Full System Architecture Diagram',
-    caption: 'Next.js 16 + FastAPI + PostgreSQL 16 + Redis + Hybrid Gemini/Ollama pipeline',
+    label: 'System Diagram',
+    title: 'GoalForge AI System Architecture Diagram',
+    caption:
+      'Documented flow across Next.js 16, FastAPI, PostgreSQL 16, Redis, and hybrid Gemini/Ollama AI.',
     src: '/assets/projects/goalforge/architecture.png',
     url: 'SYSTEM ARCHITECTURE.png',
   },
@@ -91,33 +111,52 @@ export const PROJECTS = [
   {
     id: 'digital-rakshak',
     featured: true,
+    category: 'AI & Security',
     title: 'Digital Rakshak',
     tagline: 'AI-Powered Cyber Threat & Transaction Fraud Intelligence Platform',
+    problemStatement:
+      'Financial cyber fraud spans complaint intake, transaction scoring, and evidence custody in minutes—yet legacy workflows fragment them across disconnected systems.',
+    homeSummary:
+      'A collaborative fraud intelligence and FinGuard transaction-scoring platform combining multi-agent triage, adaptive friction gating, and a tamper-evident SHA-256 event ledger.',
     description:
-      'A full-stack fraud detection and threat intelligence platform combining multi-agent AI orchestration, multimodal document analysis, integrated FinGuard transaction scoring, and a cryptographically verified fraud lifecycle engine. Built with 4 contributors across backend, frontend, and documentation.',
+      'Full-stack cyber threat intelligence and transaction fraud platform uniting citizen reporting, integrated FinGuard risk scoring, multi-agent RAIC orchestration, and a sequential SHA-256 evidence chain. Built by a 4-person team where I led backend architecture, FastAPI services, fraud lifecycle state management, and AI orchestration.',
+    contribution:
+      'Backend Architecture, AI Orchestration, Transaction Scoring & Cryptographic Ledger (Lead Backend Author · 276 commits)',
+    teamSize: '4 Contributors (Harshit Sharma, Pranika, Diksha Chopra, Tanmay Sao)',
+    status: 'Deployed (Sandbox Bank Mode)',
+    repoMeta: {
+      language: 'Python · TypeScript',
+      stars: 3,
+      lastUpdated: 'Nov 2026',
+    },
     stack: [
+      'FastAPI',
       'Next.js 16',
       'React 19',
-      'FastAPI',
       'PostgreSQL / Neon',
       'Neo4j AuraDB',
       'Redis Streams',
-      'Supabase',
       'Groq LPU',
       'Ollama',
       'PyTorch / ONNX',
     ],
+    homeHighlights: [
+      'Sequential SHA-256 event hash chain & BSA 2023 Section 63(4) certificate payloads (subject to officer signoff)',
+      'Integrated FinGuard 5-tier Adaptive Friction engine (APPROVE to HOLD_AND_INVESTIGATE) mapped to ISO 8583 codes',
+      'Transactional Outbox durability via PostgreSQL FOR UPDATE SKIP LOCKED with Neo4j entity graph links',
+    ],
     highlights: [
-      '8-stage FraudLifecycleEngine with SHA-256 Merkle hash chain & BSA Section 63(4) certificates',
-      'RAIC multi-agent orchestrator (backend/raic/orchestrator.py) — live in production case routes',
-      'Multi-task DistilBERT ONNX v2.0 — 94–95% detection confidence (Release v2.0.0-model)',
-      'Transactional Outbox Pattern with FOR UPDATE SKIP LOCKED, 30s leases & exponential backoff',
-      '5-tier Adaptive Friction + integrated FinGuard engine — 100% recall / 0 FP on 5,000-tx synthetic benchmark',
+      'Sequential SHA-256 hash chain (FraudLifecycleEngine) with canonical serialization & BSA 2023 Sec 63(4) certificate payloads (subject to officer signoff)',
+      'Integrated FinGuard 5-tier Adaptive Friction engine (backend/transaction/) mapped to ISO 8583 codes (00, 75, 05, 43)',
+      '100% fraud recall and 0% false-positive blocks measured against static cutoff rules on an internal 5,000-tx synthetic benchmark',
+      'RAIC multi-agent orchestrator (backend/raic/orchestrator.py) wired into case evaluation routes with legacy fallback',
+      'Transactional Outbox worker claiming batches via FOR UPDATE SKIP LOCKED with 30s leases and exponential backoff',
     ],
     caveats: [
-      'Bank integrations run against MockBankReceiverStore / SandboxAdapter (not live production bank CBS)',
-      'PyTorch/ONNX, EasyOCR & sentence-transformers run in Docker mode — excluded from Vercel serverless bundle limits',
-      'KnowledgeAgent.retrieve_context() returns empty context stub in serverless mode',
+      'Bank escalation and switch webhooks run against MockBankReceiverStore / SandboxAdapter rather than live production CBS/NPCI rails',
+      'PyTorch, ONNX Runtime (DistilBERT v2.0), EasyOCR, and sentence-transformers run in Docker mode only — excluded from Vercel serverless runtime due to bundle size limits',
+      'KnowledgeAgent.retrieve_context() returns an empty stub on Vercel serverless where pgvector/local embeddings are absent; /api/v1/health mocks RuntimeRegistry status',
+      'PII field encryption uses Python Fernet (AES-128-CBC + HMAC-SHA256) and SafeStringEncryptedType (AesEngine) with PBKDF2 key derivation from SECRET_KEY',
     ],
     github: 'https://github.com/beastspirit2005/Digital-Rakshak',
     live: 'https://rakshak-backend.vercel.app',
@@ -129,22 +168,139 @@ export const PROJECTS = [
   {
     id: 'goalforge-ai',
     featured: false,
+    category: 'Full-Stack & Product',
     title: 'GoalForge AI',
     tagline: 'AI-Powered OKR & Workforce Intelligence Platform',
     description:
-      'Solo-built enterprise OKR and workforce intelligence platform featuring a Dual-Engine Hybrid AI (Google Gemini 2.5 cloud + browser-to-local Ollama via text/plain CORS bypass + heuristic fallback), explainable auto-assignment, burnout prediction, and audited Super Admin identity impersonation.',
-    stack: ['Next.js 16', 'React 19', 'FastAPI', 'PostgreSQL 16', 'Redis', 'Gemini 2.5', 'Ollama'],
+      'Solo-built OKR and workforce management platform combining a Dual-Engine Hybrid AI coach (Google Gemini 2.5 cloud + browser-to-local Ollama via text/plain CORS bypass + heuristic fallback), mathematical workload/burnout risk gradients, and audited Super Admin identity impersonation.',
+    contribution: 'Solo Author — Architecture, Backend API, AI Coaching & Frontend (219 commits)',
+    teamSize: 'Solo Project (Harshit Sharma)',
+    status: 'Deployed Live',
+    repoMeta: {
+      language: 'TypeScript · Python',
+      stars: 1,
+      lastUpdated: 'Aug 2026',
+    },
+    stack: [
+      'Next.js 16',
+      'React 19',
+      'FastAPI',
+      'PostgreSQL 16',
+      'Redis',
+      'Gemini 2.5',
+      'Ollama',
+    ],
     highlights: [
-      'Dual-engine Hybrid AI — Gemini 2.5 cloud + local Ollama (12s cooldown, BYOK) + heuristic fallback',
-      'Audited Super Admin identity impersonation with automatic write-operation blocking',
-      'Separate JWT_SECRET_KEY & AUDIT_HMAC_KEY with timing-safe hmac.compare_digest checks',
-      'Cascading Organization Targets -> Manager Tasks -> Employee Goals -> Milestones sync',
+      'Dual-Engine Hybrid AI Coach: Gemini 2.5 cloud + local Ollama (12s client cooldown, BYOK) + deterministic heuristic fallback',
+      'Audited Super Admin impersonation blocking writes via require_non_impersonated_user (HTTP 403) and recording HMAC-chained AuditLog entries',
+      'Deterministic heuristic gradients (prediction_engine.py) for completion probability and workload pressure — zero opaque ML accuracy claims',
+      'Target -> Manager Task -> Employee Goal -> Milestone progress synchronization across role-isolated routes',
     ],
     github: 'https://github.com/beastspirit2005/GoalForge_Ai-',
     live: 'https://goal-forge-ai-lake.vercel.app',
     contributors: 1,
     previewImage: '/assets/projects/goalforge/landing.png',
     gallery: GOALFORGE_GALLERY,
+  },
+];
+
+export const ENGINEERING_MAP_DOMAINS = [
+  {
+    id: 'ai',
+    title: 'AI & Inference',
+    summary:
+      'Designing hybrid inference workflows combining structured cloud models (Gemini, Groq LPU) with local runtimes (Ollama, ONNX) and deterministic fallbacks.',
+    tools: ['Python', 'PyTorch', 'ONNX', 'Gemini 2.5', 'Ollama'],
+    projectName: 'Digital Rakshak & GoalForge AI',
+    projectLink: '/projects/digital-rakshak',
+    projectLinkLabel: 'See RAIC & ONNX architecture',
+  },
+  {
+    id: 'security',
+    title: 'Integrity & Risk',
+    summary:
+      'Implementing sequential SHA-256 hash chains, HMAC checkpoints, Fernet PII field protection, RBAC guards, and proportional transaction risk gating.',
+    tools: ['SHA-256 Chains', 'HMAC-SHA256', 'Fernet PII', 'RBAC', 'Zod'],
+    projectName: 'Digital Rakshak & GoalForge AI',
+    projectLink: '/projects/digital-rakshak#cryptography',
+    projectLinkLabel: 'Inspect SHA-256 ledger design',
+  },
+  {
+    id: 'backend',
+    title: 'Distributed Core',
+    summary:
+      'Building async APIs, relational + graph data models, PostgreSQL transactional outbox job claiming, and resilient backoff patterns.',
+    tools: ['FastAPI', 'Express.js', 'PostgreSQL', 'Neo4j', 'Redis Streams'],
+    projectName: 'Digital Rakshak',
+    projectLink: '/projects/digital-rakshak#reliability',
+    projectLinkLabel: 'Inspect Outbox durability',
+  },
+  {
+    id: 'frontend',
+    title: 'Product Delivery',
+    summary:
+      'Shipping responsive multi-role interfaces, editorial layouts, and monorepo SPA/API deployments across React, Next.js, and Vercel Services.',
+    tools: ['React 19', 'Next.js 16', 'TypeScript', 'Tailwind CSS', 'Vercel Services'],
+    projectName: 'GoalForge AI & Portfolio',
+    projectLink: '/projects#goalforge-ai',
+    projectLinkLabel: 'View GoalForge UI gallery',
+  },
+];
+
+export const CAPABILITY_LEVELS = [
+  {
+    id: 'ai-inference',
+    title: 'AI & Inference Pipelines',
+    description:
+      'Building AI-powered applications, multi-agent evaluation pipelines, and hybrid cloud/local model workflows.',
+    tools: ['Python', 'PyTorch', 'ONNX', 'Gemini', 'Ollama', 'RAG'],
+    evidenceLabel: 'Digital Rakshak & GoalForge AI',
+    evidenceTo: '/projects',
+  },
+  {
+    id: 'backend-systems',
+    title: 'Backend & Distributed Systems',
+    description:
+      'Building type-validated REST APIs, event streams, relational/graph schemas, and durable asynchronous job processing.',
+    tools: ['FastAPI', 'Express.js', 'PostgreSQL', 'Redis', 'Neo4j', 'SQLAlchemy'],
+    evidenceLabel: 'Digital Rakshak Outbox & API Core',
+    evidenceTo: '/projects/digital-rakshak#reliability',
+  },
+  {
+    id: 'security-integrity',
+    title: 'Security & Integrity Engineering',
+    description:
+      'Application security controls, sequential cryptographic hash chains, HMAC checkpoint signing, and RBAC enforcement.',
+    tools: ['SHA-256', 'HMAC-SHA256', 'Fernet (AES-CBC)', 'RBAC', 'Rate Limiting'],
+    evidenceLabel: 'Digital Rakshak Evidence Engine & GoalForge AuditLog',
+    evidenceTo: '/projects/digital-rakshak#cryptography',
+  },
+  {
+    id: 'frontend-infra',
+    title: 'Frontend & Cloud Delivery',
+    description:
+      'Building responsive, accessible React and Next.js interfaces deployed cleanly alongside API services.',
+    tools: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Docker', 'Vercel'],
+    evidenceLabel: 'GoalForge Workspaces & Portfolio Monorepo',
+    evidenceTo: '/projects#goalforge-ai',
+  },
+];
+
+export const EXPLORING_THEMES = [
+  {
+    title: 'AI systems and model inference',
+    detail:
+      'Hybrid routing across cloud APIs, quantized local runtimes, and deterministic safety fallbacks.',
+  },
+  {
+    title: 'Secure and reliable backend architecture',
+    detail:
+      'Tamper-evident audit chains, explicit failure states, and least-privilege access control.',
+  },
+  {
+    title: 'Distributed systems and cloud deployment',
+    detail:
+      'Transactional outbox delivery, multi-service routing, and container-to-serverless trade-offs.',
   },
 ];
 
@@ -156,57 +312,26 @@ export const SKILLS = {
   Infrastructure: ['Docker', 'Git', 'GitHub', 'Linux', 'Vercel', 'Ollama'],
 };
 
-export const CAPABILITY_DOMAINS = [
-  {
-    id: 'ai-ml',
-    title: 'AI & Inference Pipelines',
-    summary: 'Multi-agent orchestration, ONNX edge models, cloud-local hybrid routing, and structured verification.',
-    items: ['PyTorch', 'ONNX', 'Gemini 2.5', 'Groq LPU', 'Ollama', 'RAG'],
-    projectRef: 'RAIC Orchestrator · DistilBERT v2.0',
-  },
-  {
-    id: 'backend',
-    title: 'Backend & Distributed Systems',
-    summary: 'Async FastAPI & Express services, relational + graph persistence, outbox queues, and deterministic retries.',
-    items: ['FastAPI', 'Node.js / Express', 'PostgreSQL', 'Neo4j', 'Redis Streams', 'SQLAlchemy'],
-    projectRef: 'Transactional Outbox · Skip Locked',
-  },
-  {
-    id: 'security',
-    title: 'Security & Integrity Engineering',
-    summary: 'Cryptographic hash chaining, HMAC key rotation, strict RBAC isolation, and transaction risk scoring.',
-    items: ['SHA-256 Chains', 'HMAC-SHA256', 'AES-256 PII', 'RBAC', 'Adaptive Friction', 'Rate Limiting'],
-    projectRef: 'EvidenceIntegrityService · BSA 63(4)',
-  },
-  {
-    id: 'frontend',
-    title: 'Frontend & Cloud Delivery',
-    summary: 'Responsive React/Next.js interfaces, real-time analytics dashboards, and monorepo edge deployments.',
-    items: ['React 19', 'Next.js 16', 'Tailwind CSS', 'TypeScript', 'Docker', 'Vercel Services'],
-    projectRef: 'Multi-Persona Dashboards · SSR + SPA',
-  },
-];
-
 export const MINDSET_STEPS = [
   {
     step: '01',
     title: 'UNDERSTAND',
-    detail: 'Map domain constraints, failure modes, and data contracts before writing code.',
+    detail: 'Map domain constraints, failure modes, and explicit data contracts before writing code.',
   },
   {
     step: '02',
     title: 'BUILD',
-    detail: 'Implement explicit, modular boundaries across API, data, and ML runtimes.',
+    detail: 'Structure clean boundaries across API handlers, persistence models, and inference runtimes.',
   },
   {
     step: '03',
     title: 'BREAK',
-    detail: 'Stress-test assumptions with tamper checks, timeouts, and edge-case inputs.',
+    detail: 'Stress-test assumptions with tamper checks, boundary cases, and honest failure paths.',
   },
   {
     step: '04',
     title: 'IMPROVE',
-    detail: 'Measure bottlenecks, tighten observability, and iterate with honest benchmarks.',
+    detail: 'Measure actual bottlenecks and refine without hiding engineering trade-offs.',
   },
 ];
 
@@ -218,10 +343,10 @@ export const DIGITAL_RAKSHAK_CASE_STUDY = {
       title: 'Next.js 16 + React 19 Multi-Persona UI',
       files: 'frontend/src/app/(dashboard)/* · zustand · maplibre-gl · cytoscape',
       summary:
-        'Distinct views for Citizens (/citizen, /report), Cyber Investigators (/police, /workbench/workspace/[case_number]), Bankers (/banker/transactions), and Admins (/admin/command-center).',
+        'Distinct dashboards for Citizens (/citizen, /report), Police/Cyber Investigators (/police, /workbench/workspace/[case_number]), Bankers (/banker/transactions), and Admins (/admin/command-center).',
       highlights: [
-        'Role-isolated routing & WebSocket live transaction stream viewer',
-        'Interactive geospatial victim cluster maps & Neo4j network graphs',
+        'Role-gated client routes and WebSocket live transaction stream console',
+        'MapLibre spatial views and Cytoscape graph exploration for linked accounts',
       ],
     },
     {
@@ -230,34 +355,34 @@ export const DIGITAL_RAKSHAK_CASE_STUDY = {
       title: 'FastAPI Async Core + Middleware Guards',
       files: 'backend/main.py · backend/api/v1/* · EnterpriseSecurityHeadersMiddleware',
       summary:
-        '30+ versioned FastAPI routers protected by HS256 JWT (iss: "digital-rakshak"), RBAC roles, chunk-bounded upload streaming (64KB chunks), and AES-256 Fernet PII encryption.',
+        '30+ versioned FastAPI routers guarded by HS256 JWT tokens, RBAC role checks, chunk-bounded upload streaming (64 KB chunks), and Fernet symmetric PII field encryption.',
       highlights: [
-        'slowapi rate limiting & 30MB RequestSizeLimitMiddleware',
-        'WebhookNonceReplayCache preventing HMAC callback replay attacks',
+        'slowapi rate limiting & 30 MB RequestSizeLimitMiddleware protection',
+        'WebhookNonceReplayCache preventing replay attacks on sandboxed callbacks',
       ],
     },
     {
       id: 'intelligence',
       label: '03 · AI & Fraud Decisioning',
-      title: 'RAIC Orchestrator + FinGuard Scoring Engine',
+      title: 'RAIC Orchestrator + Integrated FinGuard Engine',
       files: 'backend/raic/orchestrator.py · backend/transaction/*',
       summary:
-        'Multi-agent RAIC pipeline fuses evidence from Vision, Whisper, and DistilBERT ONNX models while FinGuard computes rolling velocity Z-scores and Attack DNA pattern matches.',
+        'Multi-agent RAIC pipeline coordinates classification and risk calibration across Vision, Whisper, and DistilBERT ONNX (Docker mode), while FinGuard evaluates rolling velocity features and Attack DNA patterns.',
       highlights: [
         'RAIC stages: ExecutionPlanner -> Engine -> EvidenceFusion -> Consensus -> Decision',
-        '100% fraud recall & 0 false positives on internal 5,000-transaction synthetic suite',
+        'Fallback to deterministic heuristic classifiers on serverless deployments; /api/v1/health mocks RuntimeRegistry checks',
       ],
     },
     {
       id: 'integrity',
       label: '04 · Lifecycle & Cryptography',
-      title: '8-Stage Fraud Lifecycle + SHA-256 Evidence Chain',
+      title: '8-Stage Fraud Lifecycle + Sequential SHA-256 Chain',
       files: 'backend/domain/services/fraud_lifecycle_engine.py · evidence_integrity_service.py',
       summary:
-        'Every state transition chains H_n = SHA256(H_{n-1} || payload) using canonical serialization (DR-EVIDENCE-V2.3) and generates verifiable Section 63(4) BSA 2023 certificates.',
+        'Every transition appends to a continuous sequential SHA-256 hash chain (H_n = SHA256(H_{n-1} || CanonicalEvent_n)) under schema DR-EVIDENCE-V2.3 and builds BSA 2023 Section 63(4) certificate payloads (admissibility subject to officer affidavit signoff).',
       highlights: [
-        'HMAC-SHA256 signed EvidenceCheckpoint records supporting signing_key_id rotation',
-        'EvidenceAccessEvent audit log for chain-of-custody verification',
+        'HMAC-SHA256 signed EvidenceCheckpoint records carrying versioned key-ID metadata (DEFAULT_KEY_ID = KEY-V1)',
+        'EvidenceAccessEvent append-only log tracking view/download/verify custody events',
       ],
     },
     {
@@ -266,10 +391,10 @@ export const DIGITAL_RAKSHAK_CASE_STUDY = {
       title: 'Neon PostgreSQL + Neo4j AuraDB + Redis Streams',
       files: 'backend/domain/services/outbox_worker.py · infrastructure/graph/neo4j_client.py',
       summary:
-        'Transactional Outbox claims events via FOR UPDATE SKIP LOCKED with 30s leases and exponential backoff (±10% jitter, max 5 retries before DEAD_LETTER).',
+        'Transactional Outbox claims batches using PostgreSQL FOR UPDATE SKIP LOCKED with 30s leases and exponential backoff (±10% jitter, max 5 attempts before DEAD_LETTER).',
       highlights: [
-        'Dual-mode execution via Vercel Cron sweep + standalone outbox_worker_daemon.py',
-        'Sandboxed bank callbacks wired against MockBankReceiverStore',
+        'Supports Vercel Cron sweeps (/api/v1/internal/outbox/sweep) and standalone daemon execution',
+        'Sandboxed bank callbacks wired against MockBankReceiverStore (/api/v1/sandbox/bank)',
       ],
     },
   ],
@@ -278,91 +403,93 @@ export const DIGITAL_RAKSHAK_CASE_STUDY = {
       stage: '01',
       code: 'FRAUD_REPORTED',
       actor: 'Citizen / API',
-      detail: 'Raw artifacts hashed at ingestion and anchored into canonical DR-EVIDENCE-V2.3.',
+      detail: 'Submitted artifacts are SHA-256 hashed at ingestion and anchored to the case ledger.',
     },
     {
       stage: '02',
       code: 'TRANSACTION_IDENTIFIED',
       actor: 'FinGuard Engine',
-      detail: 'UTR, velocity Z-scores, and beneficiary account identifiers extracted and linked.',
+      detail: 'Transaction attributes, velocity Z-scores, and beneficiary identifiers extracted and scored.',
     },
     {
       stage: '03',
       code: 'BANKS_RESOLVED',
       actor: 'BankRegistry',
-      detail: 'Remitting and beneficiary institutions resolved via BankRoutingEngine.',
+      detail: 'Remitting and beneficiary institutions resolved through BankRoutingEngine.',
     },
     {
       stage: '04',
       code: 'ESCALATION_CREATED',
       actor: 'RAIC + Lifecycle',
-      detail: 'Case risk score calibrated and dual-bank escalation payload constructed.',
+      detail: 'Calibrated case risk score and dual-bank escalation notice payload constructed.',
     },
     {
       stage: '05',
       code: 'APPROVAL_EVALUATED',
       actor: 'ApprovalPolicy',
-      detail: '3-tier policy checks investigator authorization thresholds before dispatch.',
+      detail: '3-tier policy verifies investigator authorization before notice dispatch.',
     },
     {
       stage: '06',
       code: 'NOTICE_DISPATCHED',
       actor: 'OutboxWorker',
-      detail: 'Dispatched reliably via FOR UPDATE SKIP LOCKED transactional outbox + SandboxAdapter.',
+      detail: 'Dispatched via FOR UPDATE SKIP LOCKED outbox worker into SandboxAdapter.',
     },
     {
       stage: '07',
       code: 'BANK_RESPONSE_RECEIVED',
       actor: 'Webhook Gateway',
-      detail: 'HMAC-SHA256 callback validated through WebhookNonceReplayCache.',
+      detail: 'Simulated bank response verified via HMAC-SHA256 signature & nonce replay cache.',
     },
     {
       stage: '08',
       code: 'FINANCIAL_STATUS_RECONCILED',
       actor: 'Audit Finalizer',
-      detail: 'Final state committed with Section 63(4) BSA 2023 evidence certificate.',
+      detail: 'Final status recorded alongside structured BSA Section 63(4) certificate data.',
     },
   ],
+  /* Exact thresholds & enum names verified directly from backend/transaction/friction_engine.py */
   frictionTiers: [
     {
       minScore: 0,
-      maxScore: 24,
+      maxScore: 19,
       tier: 'APPROVE',
       isoCode: '00',
       color: '#10B981',
-      action: 'Standard silent authorization with normal telemetry logging.',
+      action: 'Instant authorization with zero customer friction (risk_score < 0.20).',
     },
     {
-      minScore: 25,
+      minScore: 20,
       maxScore: 44,
       tier: 'APPROVE_AND_MONITOR',
       isoCode: '00',
       color: '#38BDF8',
-      action: 'Allow settlement while flagging account in Redis Streams watch window.',
+      action: 'Allow execution while appending background audit telemetry (0.20–0.44).',
     },
     {
       minScore: 45,
       maxScore: 69,
-      tier: 'STEP_UP_CHALLENGE',
+      tier: 'STEP_UP_VERIFICATION',
       isoCode: '75',
       color: '#F59E0B',
-      action: 'Trigger interactive verification challenge before completing transfer.',
+      action:
+        'Prompt OTP or biometric challenge rather than blocking; also triggered at High risk when confidence < 0.70 without device/DNA flags (0.45–0.69).',
     },
     {
       minScore: 70,
-      maxScore: 84,
+      maxScore: 87,
       tier: 'TEMPORARY_HOLD',
       isoCode: '05',
       color: '#FB923C',
-      action: 'Place transient hold pending automated RAIC & Neo4j ring correlation.',
+      action: 'Place 15-minute transient escrow hold pending alert confirmation (0.70–0.87).',
     },
     {
-      minScore: 85,
+      minScore: 88,
       maxScore: 100,
       tier: 'HOLD_AND_INVESTIGATE',
       isoCode: '43',
       color: '#EF4444',
-      action: 'Hard block with investigator workbench ticket + freeze escalation queued.',
+      action: 'Hard block with cyber cell investigation case escalation (>= 0.88).',
     },
   ],
 };

@@ -39,7 +39,7 @@ export function AppLayout() {
       <Navbar onOpenPalette={() => setPaletteOpen(true)} />
       <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
-      <main id="main-content" className="relative z-10 flex-1 pt-16">
+      <main id="main-content" className="relative z-10 flex-1 pt-14">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
