@@ -359,7 +359,7 @@ export const CERTIFICATIONS = [
     date: 'Jun 2026',
     description:
       'IBM-authorized course offered through Coursera covering Python programming for data science workflows, AI pipelines, and software development.',
-    verifyUrl: 'https://coursera.org/verify/DJP21I549K4F',
+    verifyUrl: 'https://www.coursera.org/account/accomplishments/verify/DJP21J549K4E',
     image: '/assets/certs/ibm-python.jpg',
     category: 'Python',
   },
