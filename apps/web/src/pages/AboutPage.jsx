@@ -1,168 +1,238 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { PERSON, SKILLS, SOCIAL } from '../data/projects.js';
-import { ArrowRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowRight, Code2, Container, Cpu, Layout, Server } from 'lucide-react';
+import { EASE_EDITORIAL } from '../animations/presets.js';
+import { MINDSET_STEPS, PERSON, SKILLS, SOCIAL } from '../data/projects.js';
+import { Reveal } from '../components/Reveal.jsx';
+import { SpotlightCard } from '../components/SpotlightCard.jsx';
+import { PortraitFrame } from '../components/PortraitFrame.jsx';
 
-/* Skill category block */
-function SkillCategory({ name, items }) {
-  return (
-    <div>
-      <span className="label">{name}</span>
-      <div className="mt-3 flex flex-wrap gap-2">
-        {items.map((skill) => (
-          <span
-            key={skill}
-            className="font-mono text-xs px-3 py-1.5 border border-[#263244] text-[#94A3B8] hover:border-[#3B82F6] hover:text-[#F8FAFC] transition-colors duration-150 cursor-default"
-          >
-            {skill}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
+const SKILL_ICONS = {
+  Languages: Code2,
+  'AI / ML': Cpu,
+  Backend: Server,
+  Frontend: Layout,
+  Infrastructure: Container,
+};
 
 export function AboutPage() {
+  const [activeStep, setActiveStep] = useState(0);
+  const currentStep = MINDSET_STEPS[activeStep];
+
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-20">
       {/* Page header */}
-      <div className="mb-16 border-b border-[#263244] pb-10">
+      <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
         <span className="label">About</span>
-        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-[#F8FAFC]">
+        <h1 className="font-display mt-3 text-5xl font-bold tracking-tight text-heading">
           Harshit Sharma
         </h1>
-        <p className="mt-3 text-[#94A3B8] text-lg max-w-xl">
-          AI Systems Builder · Computer Science Student
+        <p className="mt-3 max-w-xl text-lg text-muted">
+          AI Systems Builder · Computer Science Student · Engineering Intern
         </p>
-      </div>
+      </Reveal>
 
       {/* Two-column editorial layout */}
-      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-16 items-start">
-        {/* Main content */}
-        <div className="space-y-14">
-          {/* Introduction */}
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-5">Who I am</h2>
-            <p className="text-[#94A3B8] leading-relaxed">
-              I'm a Computer Science student at <strong className="text-[#F8FAFC]">Manipal University Jaipur</strong>,
+      <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-[2fr_1fr] lg:gap-16">
+        {/* Main editorial column */}
+        <div className="space-y-14 min-w-0">
+          <Reveal>
+            <h2 className="font-display mb-4 text-2xl font-semibold text-heading">Who I am</h2>
+            <p className="leading-relaxed text-body">
+              I&apos;m a Computer Science student at{' '}
+              <strong className="font-semibold text-heading">Manipal University Jaipur</strong>,
               currently interning as a Software Development Engineer at{' '}
-              <strong className="text-[#F8FAFC]">HKRM.Labs</strong>.
-              I build systems at the intersection of AI, security and backend engineering — from
-              fraud detection pipelines to multi-agent orchestrators.
+              <strong className="font-semibold text-heading">HKRM.Labs</strong>. I build systems
+              at the intersection of AI, security, and backend engineering—from fraud detection
+              engines to multi-agent orchestrators.
             </p>
-          </section>
+          </Reveal>
 
-          {/* What I enjoy building */}
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-5">What I enjoy building</h2>
-            <div className="space-y-3 text-[#94A3B8] leading-relaxed">
+          <Reveal delay={0.05}>
+            <h2 className="font-display mb-4 text-2xl font-semibold text-heading">
+              What I enjoy building
+            </h2>
+            <div className="space-y-3 leading-relaxed text-body">
               <p>
-                Systems that sit at the boundary between AI and production reliability. I'm
-                particularly drawn to problems that require reasoning under uncertainty —
-                fraud detection, threat intelligence, goal-tracking AI — and translating
-                complex ML pipelines into robust, deployable backends.
+                Systems that sit at the boundary between intelligence and production reliability.
+                I&apos;m drawn to problems requiring structured reasoning under uncertainty—fraud
+                detection, threat intelligence, workforce telemetry—and translating research
+                pipelines into clean, observable APIs.
               </p>
               <p>
-                I write Python for the heavy lifting (FastAPI, PyTorch, ONNX) and TypeScript
-                for product-grade full-stack work (Next.js, React). I care about the full
-                path from a model checkpoint to a live, observable API.
+                I write Python for heavy systems work (FastAPI, PyTorch, ONNX) and TypeScript /
+                React for responsive product interfaces. I care about the complete lifecycle from
+                a model artifact to a resilient cloud deployment.
               </p>
             </div>
-          </section>
+          </Reveal>
 
-          {/* Technical interests */}
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-5">Technical interests</h2>
-            <ul className="space-y-2">
-              {[
-                'Multi-agent AI orchestration and RAG systems',
-                'Backend reliability patterns (Transactional Outbox, Saga, CQRS)',
-                'Adversarial ML and cybersecurity applications',
-                'Graph databases for relationship-heavy domains (Neo4j)',
-                'Edge inference and ONNX model optimisation',
-                'Cryptographic integrity guarantees in data pipelines',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-[#94A3B8] text-sm">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#3B82F6] shrink-0" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </section>
+          <Reveal delay={0.08}>
+            <h2 className="font-display mb-4 text-2xl font-semibold text-heading">
+              Technical interests
+            </h2>
+            <SpotlightCard className="p-6">
+              <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                {[
+                  'Multi-agent AI orchestration and RAG systems',
+                  'Backend reliability (Transactional Outbox, Saga patterns)',
+                  'Adversarial ML and cybersecurity intelligence',
+                  'Graph databases for ring & fraud topology (Neo4j)',
+                  'ONNX edge inference & local/cloud AI routing',
+                  'Cryptographic hash chains for data custody',
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-2.5 text-sm text-body">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </SpotlightCard>
+          </Reveal>
 
-          {/* Engineering philosophy */}
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-5">Engineering philosophy</h2>
-            <blockquote className="border-l-2 border-[#3B82F6] pl-6 py-1">
-              <p className="font-mono text-sm text-[#F8FAFC] tracking-wide">
-                UNDERSTAND → BUILD → BREAK → IMPROVE
+          {/* Interactive Engineering Philosophy Loop */}
+          <Reveal delay={0.1}>
+            <h2 className="font-display mb-5 text-2xl font-semibold text-heading">
+              Engineering philosophy
+            </h2>
+
+            <SpotlightCard className="p-6">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                {MINDSET_STEPS.map((item, idx) => {
+                  const active = idx === activeStep;
+                  return (
+                    <button
+                      key={item.step}
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      className={`rounded-sm border px-3 py-2.5 text-left transition-colors ${
+                        active
+                          ? 'border-accent bg-[var(--color-accent-soft)]'
+                          : 'border-[var(--color-border)] bg-[var(--color-bg-deep)] hover:border-[var(--color-border-strong)]'
+                      }`}
+                    >
+                      <span className="font-mono text-[10px] text-accent">{item.step}</span>
+                      <p className="mt-0.5 font-display text-xs font-semibold text-heading">
+                        {item.title}
+                      </p>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <motion.div
+                key={currentStep.step}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
+                className="mt-4 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-4"
+              >
+                <p className="font-mono text-xs text-accent">
+                  {currentStep.step} · {currentStep.title}
+                </p>
+                <p className="mt-1.5 text-sm text-body">{currentStep.detail}</p>
+              </motion.div>
+
+              <p className="mt-4 text-xs italic text-muted">
+                Curious by default. Disciplined by choice.
               </p>
-            </blockquote>
-            <p className="mt-5 text-[#94A3B8] leading-relaxed">
-              I don't treat code as sacred. Every system I write is meant to be stress-tested,
-              broken and improved. I favour explicit contracts over magic, traceability over
-              speed, and clear failure modes over silent corruption.
-            </p>
-            <p className="mt-3 text-[#94A3B8] leading-relaxed">
-              Curious by default. Disciplined by choice.
-            </p>
-          </section>
+            </SpotlightCard>
+          </Reveal>
 
-          {/* Skills */}
-          <section>
-            <h2 className="font-display text-2xl font-semibold text-[#F8FAFC] mb-8">Technical skills</h2>
-            <div className="space-y-8">
-              {Object.entries(SKILLS).map(([category, items]) => (
-                <SkillCategory key={category} name={category} items={items} />
-              ))}
+          {/* Categorized Technical Skills */}
+          <Reveal delay={0.12}>
+            <h2 className="font-display mb-6 text-2xl font-semibold text-heading">
+              Technical stack breakdown
+            </h2>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {Object.entries(SKILLS).map(([category, items]) => {
+                const Icon = SKILL_ICONS[category] || Code2;
+                return (
+                  <SpotlightCard key={category} className="p-5">
+                    <div className="flex items-center gap-2.5">
+                      <Icon size={15} className="text-accent" />
+                      <span className="label">{category}</span>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      {items.map((skill) => (
+                        <span
+                          key={skill}
+                          className="rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[11px] text-body transition-colors hover:border-accent"
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
             </div>
-          </section>
+          </Reveal>
         </div>
 
-        {/* Sidebar */}
-        <aside className="space-y-8 lg:sticky lg:top-24">
-          {/* Education */}
-          <div className="card p-6">
-            <span className="label">Education</span>
-            <div className="mt-4">
-              <p className="font-display font-semibold text-[#F8FAFC]">B.Tech CSE</p>
-              <p className="text-[#94A3B8] text-sm mt-1">{PERSON.university}</p>
-              <p className="font-mono text-xs text-[#94A3B8] mt-2">In Progress</p>
-            </div>
-          </div>
+        {/* Sticky sidebar anchored with studio portrait */}
+        <aside className="space-y-6 lg:sticky lg:top-24">
+          <Reveal direction="left">
+            <PortraitFrame variant="card" subtitle={PERSON.university} status="HKRM.Labs" />
+          </Reveal>
 
-          {/* Current role */}
-          <div className="card p-6">
-            <span className="label">Currently</span>
-            <div className="mt-4">
-              <p className="font-display font-semibold text-[#F8FAFC]">{PERSON.internship.role}</p>
-              <p className="text-[#94A3B8] text-sm mt-1">{PERSON.internship.company}</p>
-              <span className="inline-block mt-2 font-mono text-[10px] px-2 py-0.5 border border-[#3B82F6] text-[#3B82F6]">
-                {PERSON.internship.period}
-              </span>
-            </div>
-          </div>
+          <Reveal delay={0.05} direction="left">
+            <SpotlightCard className="p-5">
+              <span className="label">Education</span>
+              <div className="mt-3">
+                <p className="font-display font-semibold text-heading">{PERSON.degree}</p>
+                <p className="mt-1 text-sm text-muted">{PERSON.university}</p>
+                <p className="mt-2 font-mono text-[11px] text-accent">In Progress</p>
+              </div>
+            </SpotlightCard>
+          </Reveal>
 
-          {/* Focus */}
-          <div className="card p-6">
-            <span className="label">Building</span>
-            <p className="mt-3 font-display font-semibold text-[#F8FAFC]">{PERSON.currentFocus}</p>
-            <Link to="/projects" className="link-arrow mt-3 inline-flex text-xs">
-              View project <ArrowRight size={12} />
-            </Link>
-          </div>
+          <Reveal delay={0.08} direction="left">
+            <SpotlightCard className="p-5">
+              <span className="label">Currently</span>
+              <div className="mt-3">
+                <p className="font-display font-semibold text-heading">
+                  {PERSON.internship.role}
+                </p>
+                <p className="mt-1 text-sm text-muted">{PERSON.internship.company}</p>
+                <span className="mt-2.5 inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-0.5 font-mono text-[10px] text-accent">
+                  <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
+                  {PERSON.internship.period}
+                </span>
+              </div>
+            </SpotlightCard>
+          </Reveal>
 
-          {/* Contact */}
-          <div className="card p-6">
-            <span className="label">Contact</span>
-            <div className="mt-4 space-y-3">
-              <a href={`mailto:${SOCIAL.email}`} className="block text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors break-all">
-                {SOCIAL.email}
-              </a>
-              <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="block text-sm text-[#94A3B8] hover:text-[#F8FAFC] transition-colors">
-                github.com/beastspirit2005
-              </a>
-            </div>
-          </div>
+          <Reveal delay={0.1} direction="left">
+            <SpotlightCard className="p-5">
+              <span className="label">Connect</span>
+              <div className="mt-3 space-y-2.5">
+                <a
+                  href={`mailto:${SOCIAL.email}`}
+                  className="block break-all text-sm text-body transition-colors hover:text-accent"
+                >
+                  {SOCIAL.email}
+                </a>
+                <a
+                  href={SOCIAL.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block text-sm text-body transition-colors hover:text-accent"
+                >
+                  github.com/beastspirit2005
+                </a>
+                <a
+                  href={SOCIAL.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm text-body transition-colors hover:text-accent"
+                >
+                  LinkedIn Profile <ArrowRight size={12} />
+                </a>
+              </div>
+            </SpotlightCard>
+          </Reveal>
         </aside>
       </div>
     </div>

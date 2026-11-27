@@ -1,9 +1,12 @@
-import { Outlet, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
+import { useLocation, useOutlet } from 'react-router-dom';
+import { AnimatePresence, motion } from 'motion/react';
 import { Navbar } from '../components/Navbar.jsx';
 import { Footer } from '../components/Footer.jsx';
+import { Backdrop } from '../components/Backdrop.jsx';
+import { CommandPalette } from '../components/CommandPalette.jsx';
+import { pageVariants } from '../animations/presets.js';
 
-/** Scroll to top on every route change */
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
@@ -13,13 +16,43 @@ function ScrollToTop() {
 }
 
 export function AppLayout() {
+  const location = useLocation();
+  const outlet = useOutlet();
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  /* Global Cmd+K / Ctrl+K shortcut */
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setPaletteOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
   return (
-    <div className="flex min-h-screen flex-col bg-[#090D14] text-[#F8FAFC]">
+    <div className="relative flex min-h-screen flex-col bg-canvas text-body">
+      <Backdrop />
       <ScrollToTop />
-      <Navbar />
-      <main id="main-content" className="flex-1 pt-16">
-        <Outlet />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
+      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+
+      <main id="main-content" className="relative z-10 flex-1 pt-16">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={location.pathname}
+            variants={pageVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+          >
+            {outlet}
+          </motion.div>
+        </AnimatePresence>
       </main>
+
       <Footer />
     </div>
   );

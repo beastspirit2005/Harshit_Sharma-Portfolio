@@ -1,41 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <!-- Prevent theme flash before React mounts -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('hs-portfolio-theme');
+          if (t === 'light' || t === 'dark') {
+            document.documentElement.setAttribute('data-theme', t);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- Primary meta -->
     <title>Harshit Sharma — Software Engineer · AI · Security</title>
-    <meta name="description" content="Harshit Sharma — Software Engineer building practical systems at the intersection of AI, security and backend engineering. Projects: Digital Rakshak, GoalForge AI." />
+    <meta
+      name="description"
+      content="Harshit Sharma — Software Engineer building practical systems at the intersection of AI, security and backend engineering. Projects: Digital Rakshak, GoalForge AI."
+    />
     <meta name="author" content="Harshit Sharma" />
-    <meta name="theme-color" content="#090D14" />
+    <meta name="theme-color" content="#0B111B" />
 
     <!-- Open Graph -->
-    <meta property="og:type"        content="website" />
-    <meta property="og:title"       content="Harshit Sharma — Software Engineer · AI · Security" />
-    <meta property="og:description" content="Building practical software solutions at the intersection of AI, security and engineering." />
-    <meta property="og:locale"      content="en_IN" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Harshit Sharma — Software Engineer · AI · Security" />
+    <meta
+      property="og:description"
+      content="Building practical software solutions at the intersection of AI, security and engineering."
+    />
+    <meta property="og:locale" content="en_IN" />
 
     <!-- Twitter Card -->
-    <meta name="twitter:card"        content="summary" />
-    <meta name="twitter:title"       content="Harshit Sharma — Software Engineer" />
-    <meta name="twitter:description" content="Building practical software solutions at the intersection of AI, security and engineering." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Harshit Sharma — Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Building practical software solutions at the intersection of AI, security and engineering."
+    />
 
     <!-- Canonical -->
-    <link rel="canonical" href="https://harshit-portfolio.vercel.app/" />
+    <link rel="canonical" href="https://harshit-portfolio-eight-gamma.vercel.app/" />
 
     <!-- Google Fonts — Space Grotesk + Inter + JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..600&family=JetBrains+Mono:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:ital,opsz,wght@0,14..32,300..700;1,14..32,300..600&family=JetBrains+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Favicon placeholder -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   </head>
-  <body style="background:#090D14;color:#F8FAFC">
+  <body>
     <a
       href="#main-content"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#3B82F6] focus:px-4 focus:py-2 focus:text-white"
