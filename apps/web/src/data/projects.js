@@ -304,6 +304,104 @@ export const EXPLORING_THEMES = [
   },
 ];
 
+export const CERTIFICATIONS = [
+  {
+    id: 'google-ai',
+    title: 'Google AI Professional Certificate',
+    issuer: 'Google / Coursera',
+    date: 'Jun 2026',
+    courses: 7,
+    verifyUrl: 'https://coursera.org/verify/professional-cert/GIZCSZ7UFF7C',
+    category: 'AI',
+  },
+  {
+    id: 'nvidia-ml',
+    title: 'NVIDIA: Fundamentals of Machine Learning',
+    issuer: 'Whizlabs / Coursera',
+    date: 'May 2026',
+    verifyUrl: 'https://coursera.org/verify/8X0XLGM535WF',
+    category: 'AI',
+  },
+  {
+    id: 'ibm-python',
+    title: 'Python for Data Science, AI & Development',
+    issuer: 'IBM / Coursera',
+    date: 'Jun 2026',
+    verifyUrl: 'https://coursera.org/verify/DJP21I549K4F',
+    category: 'Python',
+  },
+  {
+    id: 'oracle-db',
+    title: 'Database Foundations',
+    issuer: 'Oracle Academy',
+    date: 'Nov 2026',
+    verifyUrl: null,
+    category: 'Database',
+  },
+  {
+    id: 'packt-oop',
+    title: 'Python for OOP — The A to Z OOP Python Programming Course',
+    issuer: 'Packt / Coursera',
+    date: 'Jan 2026',
+    verifyUrl: null,
+    category: 'Python',
+  },
+];
+
+export const HACKATHONS = [
+  {
+    id: 'sea-award-2026',
+    title: 'Certificate of Student Excellence (SEA Award 2026)',
+    issuer: 'Dept. of Computer Science & Engineering, Manipal University Jaipur',
+    date: '2026',
+    result: 'Award Recipient',
+    category: 'Academic',
+  },
+  {
+    id: 'iic-3-round1',
+    title: 'International Innovation Challenge 3.0',
+    issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
+    date: 'Sep 2026',
+    result: 'Cleared Round 1 — Certificate of Appreciation',
+    team: 'Supreme',
+    category: 'Hackathon',
+  },
+  {
+    id: 'iic-2-round2',
+    title: 'International Innovation Challenge 2.0',
+    issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
+    date: 'Sep 2025',
+    result: 'Cleared Round 2, Advanced to Round 4 — Certificate of Excellence',
+    category: 'Hackathon',
+  },
+  {
+    id: 'iic-2-round1',
+    title: 'International Innovation Challenge 2.0',
+    issuer: 'Dept. of IoT & Intelligent Systems, Manipal University Jaipur',
+    date: 'Sep 2025',
+    result: 'Cleared Round 1, Advanced to Round 2 — Certificate of Appreciation',
+    team: 'Code thinkers',
+    category: 'Hackathon',
+  },
+  {
+    id: 'xypher-genesis5',
+    title: 'Xypher Hackathon (Genesis 5.0, IEEE MUJ)',
+    issuer: 'IEEE MUJ',
+    date: 'Sep 2025',
+    result: 'Top 15 Teams — Certificate of Participation',
+    team: 'Binary Brigade',
+    category: 'Hackathon',
+  },
+  {
+    id: 'ai-hackathon-2',
+    title: 'AI Hackathon 2.0',
+    issuer: 'The Economic Times',
+    date: '2025',
+    result: 'Certificate of Participation',
+    category: 'Hackathon',
+  },
+];
+
 export const SKILLS = {
   Languages: ['Python', 'C', 'C++', 'Java', 'SQL', 'JavaScript', 'TypeScript'],
   'AI / ML': ['PyTorch', 'TensorFlow', 'Keras', 'scikit-learn', 'LLMs', 'RAG', 'Computer Vision', 'ONNX'],

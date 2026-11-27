@@ -1,5 +1,5 @@
 import { Download, FileText, Github, Linkedin } from 'lucide-react';
-import { PERSON, SOCIAL } from '../data/projects.js';
+import { PERSON, SOCIAL, CERTIFICATIONS } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
@@ -91,6 +91,27 @@ export function ResumePage() {
                       Next.js 16 · FastAPI · Gemini + Ollama
                     </p>
                   </div>
+                </div>
+              </div>
+
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                  Certifications
+                </span>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {CERTIFICATIONS.slice(0, 3).map((cert) => (
+                    <span
+                      key={cert.id}
+                      className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-muted"
+                    >
+                      {cert.issuer.split(' / ')[0]}
+                      {' — '}
+                      {cert.id === 'google-ai' ? 'Google AI Professional' :
+                       cert.id === 'nvidia-ml' ? 'Fundamentals of ML' :
+                       cert.id === 'ibm-python' ? 'Python for Data Science & AI' :
+                       cert.title}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
