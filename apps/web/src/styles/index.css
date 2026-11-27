@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────
+   Design Tokens — Harshit Sharma Portfolio
+   Editorial · Technical · Minimal
+───────────────────────────────────────────── */
+@layer base {
+  :root {
+    --color-bg:        #090D14;
+    --color-alt:       #0D1420;
+    --color-surface:   #111827;
+    --color-accent:    #3B82F6;
+    --color-accent-h:  #60A5FA;
+    --color-text:      #F8FAFC;
+    --color-muted:     #94A3B8;
+    --color-border:    #263244;
+    --font-sans:       'Inter', system-ui, sans-serif;
+    --font-display:    'Space Grotesk', system-ui, sans-serif;
+    --font-mono:       'JetBrains Mono', 'Fira Code', monospace;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    line-height: 1.65;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  /* Thin scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--color-bg); }
+  ::-webkit-scrollbar-thumb { background: var(--color-border); border-radius: 2px; }
+
+  /* Focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* ─── Typography helpers ─── */
+@layer components {
+  .font-display { font-family: var(--font-display); }
+  .font-mono    { font-family: var(--font-mono); }
+
+  /* Thin hairline horizontal rule */
+  .rule { border-top: 1px solid var(--color-border); }
+
+  /* Section label (e.g. "PROJECTS") */
+  .label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  /* Surface card */
+  .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Accent button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.375rem;
+    background-color: var(--color-accent);
+    color: #fff;
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    border-radius: 2px;
+    transition: background-color 150ms ease, transform 100ms ease;
+  }
+  .btn-primary:hover  { background-color: var(--color-accent-h); transform: translateY(-1px); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* Ghost button */
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.375rem;
+    border: 1px solid var(--color-border);
+    color: var(--color-muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 2px;
+    transition: border-color 150ms ease, color 150ms ease;
+  }
+  .btn-ghost:hover { border-color: var(--color-accent); color: var(--color-text); }
+
+  /* Link underline arrow style */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    font-size: 0.875rem;
+    color: var(--color-accent);
+    transition: gap 150ms ease, color 150ms ease;
+  }
+  .link-arrow:hover { gap: 0.625rem; color: var(--color-accent-h); }
+}
+
+/* ─── Reduced motion ─── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}

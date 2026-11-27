@@ -1,0 +1,18 @@
+{
+  "name": "harshit-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=apps/web run dev",
+    "dev:api": "npm --workspace=apps/api run dev",
+    "build": "npm --workspace=apps/web run build",
+    "lint": "npm --workspace=apps/web run lint",
+    "test:api": "npm --workspace=apps/api test"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
