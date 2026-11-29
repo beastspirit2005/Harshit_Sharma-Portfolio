@@ -17,15 +17,16 @@ export async function handleContact(req, res, next) {
       return res.status(200).json({ ok: true, delivered: true });
     }
 
-    const recipient = process.env.CONTACT_RECIPIENT_EMAIL || 'harshit2005sharma@gmail.com';
+    const recipient = process.env.CONTACT_RECIPIENT_EMAIL || 'harshit2500sharma@gmail.com';
+    const fromAddress = process.env.RESEND_FROM_EMAIL || 'Portfolio Contact <onboarding@resend.dev>';
 
     if (process.env.RESEND_API_KEY) {
       const { Resend } = await import('resend').catch(() => {
         throw new Error('resend package is not installed — run: npm -w apps/api add resend');
       });
       const resend = new Resend(process.env.RESEND_API_KEY);
-      await resend.emails.send({
-        from: 'Portfolio Contact <onboarding@resend.dev>',
+      const { error } = await resend.emails.send({
+        from: fromAddress,
         to: recipient,
         replyTo: data.email,
         subject: data.subject
@@ -33,6 +34,15 @@ export async function handleContact(req, res, next) {
           : `[Portfolio] New message from ${data.name}`,
         text: `From: ${data.name} <${data.email}>\n\n${data.message}`,
       });
+
+      if (error) {
+        console.error('[contact-resend-error]', error);
+        return res.status(502).json({
+          ok: false,
+          delivered: false,
+          error: 'Email relay failed to deliver message.',
+        });
+      }
 
       return res.status(200).json({
         ok: true,
