@@ -17,15 +17,22 @@ app.use(
   cors({
     origin(origin, callback) {
       // Allow requests with no origin (server-to-server, curl), exact matches,
-      // and any *.vercel.app subdomain (covers all Vercel preview + production URLs).
+      // local loopback dev/preview origins outside production, and *.vercel.app URLs.
+      const isLocalLoopback =
+        process.env.NODE_ENV !== 'production' &&
+        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin || '');
+
       if (
         !origin ||
         allowedOrigins.includes(origin) ||
+        isLocalLoopback ||
         /^https:\/\/[^.]+\.vercel\.app$/.test(origin)
       ) {
         return callback(null, true);
       }
-      return callback(new Error('Origin not allowed by CORS'));
+      const err = new Error('Origin not allowed by CORS');
+      err.statusCode = 403;
+      return callback(err);
     },
   })
 );

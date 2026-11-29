@@ -1,6 +1,6 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useSpring } from 'motion/react';
+import { motion } from 'motion/react';
 import {
   ArrowRight,
   Award,
@@ -11,9 +11,11 @@ import {
   Users,
   ZoomIn,
 } from 'lucide-react';
+import { EASE_EDITORIAL, VIEWPORT_DEFAULT } from '../animations/presets.js';
 import { CERTIFICATIONS, HACKATHONS, LEADERSHIP, PERSON } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
-import { Reveal } from '../components/Reveal.jsx';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
+import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
 
@@ -31,13 +33,7 @@ export function ExperiencePage() {
     path: '/experience',
   });
 
-  const timelineRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: timelineRef,
-    offset: ['start 82%', 'end 65%'],
-  });
-  const spineScaleY = useSpring(scrollYProgress, { stiffness: 180, damping: 28 });
-
+  const reduced = useReducedMotion();
   const [lightboxIndex, setLightboxIndex] = useState(null);
 
   return (
@@ -64,24 +60,26 @@ export function ExperiencePage() {
           <div className="min-w-0 space-y-16">
             {/* Section 1: Professional Experience & Leadership */}
             <section>
-              <h2 className="type-section mb-6 text-heading">Experience</h2>
-              <div
-                ref={timelineRef}
-                className="relative ml-2 space-y-6 border-l border-[var(--color-border)] pl-8"
-              >
+              <Reveal>
+                <h2 className="type-section mb-6 text-heading">Experience</h2>
+              </Reveal>
+              <div className="relative ml-2 border-l border-[var(--color-border)] pl-8">
                 <motion.div
-                  style={{ scaleY: spineScaleY }}
+                  initial={reduced ? { scaleY: 1 } : { scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
+                  viewport={VIEWPORT_DEFAULT}
+                  transition={{ duration: reduced ? 0 : 0.62, ease: EASE_EDITORIAL }}
                   className="pointer-events-none absolute -left-px top-0 bottom-0 w-[2px] origin-top bg-[var(--color-accent)]"
                   aria-hidden="true"
                 />
 
-                {/* Internship */}
-                <div className="relative">
-                  <span className="absolute -left-[41px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--color-emerald)] bg-[var(--color-bg)]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
-                  </span>
+                <StaggerGroup stagger={0.1} delay={0.08} className="space-y-6">
+                  {/* Internship */}
+                  <StaggerItem className="relative">
+                    <span className="absolute -left-[41px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--color-emerald)] bg-[var(--color-bg)]">
+                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
+                    </span>
 
-                  <Reveal>
                     <SpotlightCard className="p-6 sm:p-8">
                       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                         <div className="flex items-start gap-3">
@@ -118,17 +116,15 @@ export function ExperiencePage() {
                         </Link>
                       </div>
                     </SpotlightCard>
-                  </Reveal>
-                </div>
+                  </StaggerItem>
 
-                {/* IEEE Computer Society MUJ */}
-                {LEADERSHIP.map((item) => (
-                  <div key={item.id} className="relative">
-                    <span className="absolute -left-[41px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-bg)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
-                    </span>
+                  {/* IEEE Computer Society MUJ */}
+                  {LEADERSHIP.map((item) => (
+                    <StaggerItem key={item.id} className="relative">
+                      <span className="absolute -left-[41px] top-6 flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-bg)]">
+                        <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-accent)]" />
+                      </span>
 
-                    <Reveal>
                       <SpotlightCard className="p-6">
                         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                           <div className="flex items-start gap-3">
@@ -146,9 +142,9 @@ export function ExperiencePage() {
                         </div>
                         <p className="mt-3 text-sm leading-relaxed text-body">{item.summary}</p>
                       </SpotlightCard>
-                    </Reveal>
-                  </div>
-                ))}
+                    </StaggerItem>
+                  ))}
+                </StaggerGroup>
               </div>
             </section>
 
@@ -262,7 +258,7 @@ export function ExperiencePage() {
                             <button
                               type="button"
                               onClick={() => setLightboxIndex(certIdx)}
-                              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
+                              className="touch-target inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
                             >
                               <ZoomIn size={11} /> Preview
                             </button>
@@ -343,7 +339,7 @@ export function ExperiencePage() {
                             <button
                               type="button"
                               onClick={() => setLightboxIndex(galleryIdx)}
-                              className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
+                              className="touch-target inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
                             >
                               <ZoomIn size={11} /> View Certificate
                             </button>

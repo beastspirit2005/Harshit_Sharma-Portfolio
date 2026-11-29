@@ -1,6 +1,30 @@
 /** Shared Framer Motion physics, curves, and reusable variants. */
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
+export const DURATION = {
+  fast: 0.3,
+  base: 0.5,
+  slow: 0.62,
+  trace: 0.72,
+};
+
+export const HERO_TIMING = {
+  eyebrowDelay: 0,
+  eyebrowDuration: 0.3,
+  headlineDelay: 0.08,
+  headlineDuration: 0.54,
+  subheadlineDelay: 0.18,
+  subheadlineDuration: 0.4,
+  bodyDelay: 0.24,
+  bodyDuration: 0.4,
+  ctaDelay: 0.3,
+  ctaDuration: 0.34,
+  ctaStagger: 0.08,
+  metaDelay: 0.44,
+  metaDuration: 0.3,
+  visualDelay: 0.12,
+};
+
 export const SPRING_SNAPPY = {
   type: 'spring',
   stiffness: 380,
@@ -10,15 +34,15 @@ export const SPRING_SNAPPY = {
 
 export const VIEWPORT_DEFAULT = {
   once: true,
-  amount: 0.04,
+  amount: 0.08,
 };
 
 export const revealUp = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.38, ease: EASE_EDITORIAL },
+    transition: { duration: 0.52, ease: EASE_EDITORIAL },
   },
 };
 
@@ -26,18 +50,18 @@ export const staggerContainer = {
   hidden: {},
   visible: {
     transition: {
-      staggerChildren: 0.06,
-      delayChildren: 0.02,
+      staggerChildren: 0.095,
+      delayChildren: 0.04,
     },
   },
 };
 
 export const staggerItem = {
-  hidden: { opacity: 0, y: 12 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.35, ease: EASE_EDITORIAL },
+    transition: { duration: 0.5, ease: EASE_EDITORIAL },
   },
 };
 

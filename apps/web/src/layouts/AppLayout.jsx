@@ -6,6 +6,7 @@ import { Footer } from '../components/Footer.jsx';
 import { Backdrop } from '../components/Backdrop.jsx';
 import { CommandPalette } from '../components/CommandPalette.jsx';
 import { pageVariants } from '../animations/presets.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -19,6 +20,7 @@ export function AppLayout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const reduced = useReducedMotion();
 
   /* Global Cmd+K / Ctrl+K shortcut */
   useEffect(() => {
@@ -40,13 +42,13 @@ export function AppLayout() {
       <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
 
       <main id="main-content" className="relative z-10 flex-1 pt-14">
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
-            variants={pageVariants}
-            initial="initial"
+            variants={reduced ? undefined : pageVariants}
+            initial={reduced ? false : 'initial'}
             animate="animate"
-            exit="exit"
+            exit={reduced ? undefined : 'exit'}
           >
             {outlet}
           </motion.div>

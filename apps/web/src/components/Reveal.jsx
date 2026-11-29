@@ -1,21 +1,30 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { EASE_EDITORIAL, staggerContainer, staggerItem } from '../animations/presets.js';
+import { EASE_EDITORIAL, VIEWPORT_DEFAULT } from '../animations/presets.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 const OFFSETS = {
-  up: { x: 0, y: 10 },
-  down: { x: 0, y: -10 },
-  left: { x: 12, y: 0 },
-  right: { x: -12, y: 0 },
+  up: { x: 0, y: 18 },
+  down: { x: 0, y: -18 },
+  left: { x: 18, y: 0 },
+  right: { x: -18, y: 0 },
   none: { x: 0, y: 0 },
 };
 
 /**
  * Scroll-triggered entrance wrapper passing through DOM attributes (e.g. id).
- * Immediately becomes visible when navigated via URL hash so jump-links never sit hidden.
+ * Immediately becomes visible when navigated via URL hash or prefers-reduced-motion.
  */
-export function Reveal({ children, delay = 0, direction = 'up', className = '', ...rest }) {
+export function Reveal({
+  children,
+  delay = 0,
+  duration = 0.52,
+  direction = 'up',
+  className = '',
+  ...rest
+}) {
   const offset = OFFSETS[direction] || OFFSETS.up;
+  const reduced = useReducedMotion();
   const [forceVisible, setForceVisible] = useState(
     () => typeof window !== 'undefined' && Boolean(window.location.hash)
   );
@@ -26,7 +35,7 @@ export function Reveal({ children, delay = 0, direction = 'up', className = '', 
     return () => window.removeEventListener('hashchange', onHashChange);
   }, []);
 
-  if (forceVisible) {
+  if (forceVisible || reduced) {
     return (
       <div className={className} {...rest}>
         {children}
@@ -38,8 +47,8 @@ export function Reveal({ children, delay = 0, direction = 'up', className = '', 
     <motion.div
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       whileInView={{ opacity: 1, x: 0, y: 0 }}
-      viewport={{ once: true, amount: 0 }}
-      transition={{ duration: 0.32, delay, ease: EASE_EDITORIAL }}
+      viewport={VIEWPORT_DEFAULT}
+      transition={{ duration, delay, ease: EASE_EDITORIAL }}
       className={className}
       {...rest}
     >
@@ -48,13 +57,40 @@ export function Reveal({ children, delay = 0, direction = 'up', className = '', 
   );
 }
 
-export function StaggerGroup({ children, className = '', ...rest }) {
+/**
+ * Staggered scroll-reveal parent container (80–120ms child cadence).
+ */
+export function StaggerGroup({
+  children,
+  stagger = 0.095,
+  delay = 0.04,
+  className = '',
+  ...rest
+}) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return (
+      <div className={className} {...rest}>
+        {children}
+      </div>
+    );
+  }
+
   return (
     <motion.div
-      variants={staggerContainer}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: stagger,
+            delayChildren: delay,
+          },
+        },
+      }}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, amount: 0 }}
+      viewport={VIEWPORT_DEFAULT}
       className={className}
       {...rest}
     >
@@ -63,9 +99,35 @@ export function StaggerGroup({ children, className = '', ...rest }) {
   );
 }
 
-export function StaggerItem({ children, className = '', ...rest }) {
+/**
+ * Child item for StaggerGroup using opacity + 18px editorial translation.
+ */
+export function StaggerItem({ children, direction = 'up', className = '', ...rest }) {
+  const offset = OFFSETS[direction] || OFFSETS.up;
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return (
+      <div className={className} {...rest}>
+        {children}
+      </div>
+    );
+  }
+
   return (
-    <motion.div variants={staggerItem} className={className} {...rest}>
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, x: offset.x, y: offset.y },
+        visible: {
+          opacity: 1,
+          x: 0,
+          y: 0,
+          transition: { duration: 0.5, ease: EASE_EDITORIAL },
+        },
+      }}
+      className={className}
+      {...rest}
+    >
       {children}
     </motion.div>
   );

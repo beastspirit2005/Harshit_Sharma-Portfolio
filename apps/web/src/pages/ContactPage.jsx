@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { AlertCircle, Check, CheckCircle, Copy, Github, Linkedin, Mail, Send } from 'lucide-react';
 import { EASE_EDITORIAL } from '../animations/presets.js';
 import { SOCIAL } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { PortraitFrame } from '../components/PortraitFrame.jsx';
@@ -58,6 +59,7 @@ export function ContactPage() {
   const [deliveredByServer, setDeliveredByServer] = useState(true);
   const [submittedEmail, setSubmittedEmail] = useState('');
   const [copied, setCopied] = useState(false);
+  const reduced = useReducedMotion();
 
   const set = (key) => (e) => setFields((prev) => ({ ...prev, [key]: e.target.value }));
 
@@ -266,10 +268,10 @@ export function ContactPage() {
               </div>
 
               <div className="mt-5 space-y-4">
-                <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2.5">
+                <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2.5 transition-colors duration-150 hover:border-[var(--color-border-strong)]">
                   <a
                     href={`mailto:${SOCIAL.email}`}
-                    className="flex min-w-0 items-center gap-2 text-[11px] font-mono text-body hover:text-accent sm:text-xs"
+                    className="flex min-w-0 items-center gap-2 text-[11px] font-mono text-body transition-colors duration-150 hover:text-accent sm:text-xs"
                   >
                     <Mail size={14} className="shrink-0 text-accent" />
                     <span className="break-all">{SOCIAL.email}</span>
@@ -277,10 +279,34 @@ export function ContactPage() {
                   <button
                     type="button"
                     onClick={copyEmail}
-                    aria-label="Copy email address"
-                    className="shrink-0 rounded-[2px] p-1 text-muted transition-colors hover:text-accent"
+                    aria-label={copied ? 'Email address copied' : 'Copy email address'}
+                    className="touch-target shrink-0 rounded-[2px] p-1 text-muted transition-colors duration-150 hover:bg-[var(--color-accent-soft)] hover:text-accent"
                   >
-                    {copied ? <Check size={14} className="text-[var(--color-emerald)]" /> : <Copy size={14} />}
+                    <AnimatePresence mode="wait" initial={false}>
+                      {copied ? (
+                        <motion.span
+                          key="copied"
+                          initial={reduced ? false : { opacity: 0, scale: 0.75 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={reduced ? undefined : { opacity: 0, scale: 0.75 }}
+                          transition={{ duration: reduced ? 0 : 0.14, ease: EASE_EDITORIAL }}
+                          className="block"
+                        >
+                          <Check size={14} className="text-[var(--color-emerald)]" />
+                        </motion.span>
+                      ) : (
+                        <motion.span
+                          key="copy"
+                          initial={reduced ? false : { opacity: 0, scale: 0.75 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={reduced ? undefined : { opacity: 0, scale: 0.75 }}
+                          transition={{ duration: reduced ? 0 : 0.14, ease: EASE_EDITORIAL }}
+                          className="block"
+                        >
+                          <Copy size={14} />
+                        </motion.span>
+                      )}
+                    </AnimatePresence>
                   </button>
                 </div>
 

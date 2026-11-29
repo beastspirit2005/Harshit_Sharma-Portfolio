@@ -36,7 +36,7 @@ export const PERSON = {
   internship: {
     company: 'HKRM.Labs',
     role: 'Software Development Engineer (SDE) Intern',
-    period: 'Nov 2026 – Present',
+    period: 'Present',
     mode: 'Remote',
     summary:
       'Contributing to full-stack product features, API integration, and maintainable service delivery.',

@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
 import { Command, Menu, X } from 'lucide-react';
-import { EASE_EDITORIAL } from '../animations/presets.js';
+import { EASE_EDITORIAL, SPRING_SNAPPY } from '../animations/presets.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 const NAV_LINKS = [
   { to: '/', label: 'Home' },
@@ -16,6 +17,7 @@ export function Navbar({ onOpenPalette }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
+  const reduced = useReducedMotion();
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -58,24 +60,26 @@ export function Navbar({ onOpenPalette }) {
   return (
     <header
       role="banner"
-      className={`fixed inset-x-0 top-0 z-50 bg-header-glass transition-[border-color,box-shadow] duration-200 ${
+      className={`fixed inset-x-0 top-0 z-50 bg-header-glass transition-[border-color,box-shadow,background-color] duration-200 ${
         scrolled
           ? 'border-b border-[var(--color-border)] shadow-sm'
           : 'border-b border-[var(--color-border)]/60'
       }`}
     >
       {/* Top scroll progress indicator */}
-      <motion.div
-        style={{ scaleX }}
-        className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--color-accent)]"
-        aria-hidden="true"
-      />
+      {!reduced && (
+        <motion.div
+          style={{ scaleX }}
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--color-accent)]"
+          aria-hidden="true"
+        />
+      )}
 
       <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-6">
         {/* Custom editorial wordmark */}
         <Link
           to="/"
-          className="font-display text-[1.2rem] font-bold tracking-[-0.04em] text-heading transition-opacity hover:opacity-80"
+          className="font-display text-[1.2rem] font-bold tracking-[-0.04em] text-heading transition-opacity duration-150 hover:opacity-80"
           aria-label="Harshit Sharma — Home"
         >
           H<span className="text-accent">.</span>
@@ -90,14 +94,16 @@ export function Navbar({ onOpenPalette }) {
                 key={to}
                 to={to}
                 className={`relative py-1 font-body text-sm transition-colors duration-150 ${
-                  active ? 'font-semibold text-heading' : 'font-medium text-muted hover:text-heading'
+                  active
+                    ? 'font-semibold text-heading'
+                    : 'nav-hover-underline font-medium text-muted hover:text-heading'
                 }`}
               >
                 {label}
                 {active && (
                   <motion.span
-                    layoutId="nav-active-pill"
-                    transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                    layoutId={reduced ? undefined : 'nav-active-pill'}
+                    transition={SPRING_SNAPPY}
                     className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[var(--color-accent)]"
                   />
                 )}
@@ -138,7 +144,7 @@ export function Navbar({ onOpenPalette }) {
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="rounded-sm p-2 text-muted hover:text-heading"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-muted hover:text-heading"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={19} /> : <Menu size={19} />}
@@ -170,7 +176,7 @@ export function Navbar({ onOpenPalette }) {
                     <Link
                       to={to}
                       onClick={() => setOpen(false)}
-                      className={`block py-1 text-base ${
+                      className={`block py-2.5 text-base ${
                         active ? 'font-semibold text-accent' : 'text-body hover:text-heading'
                       }`}
                     >

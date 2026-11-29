@@ -65,7 +65,7 @@
     box-sizing: border-box;
   }
 
-  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar { width: 6px; height: 4px; }
   ::-webkit-scrollbar-track { background: var(--color-background); }
   ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
 
@@ -177,6 +177,12 @@
     font-size: 0.6875rem;
     line-height: 1.4;
     color: var(--color-text-secondary);
+    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+  }
+  .tag-mono:hover {
+    border-color: var(--color-border-strong);
+    background-color: var(--color-surface);
+    color: var(--color-text-primary);
   }
 
   /* Primary CTA button — crisp solid cobalt, subtle tactile press */
@@ -192,11 +198,17 @@
     font-size: 0.875rem;
     font-weight: 600;
     border-radius: 2px;
-    transition: background-color 150ms ease, transform 120ms ease;
+    transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-primary svg {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary:hover {
     background-color: var(--color-accent-hover);
     transform: translateY(-1px);
+  }
+  .btn-primary:hover svg {
+    transform: translateX(3px);
   }
   .btn-primary:active {
     transform: translateY(0);
@@ -216,15 +228,25 @@
     font-size: 0.875rem;
     font-weight: 600;
     border-radius: 2px;
-    transition: border-color 150ms ease, background-color 150ms ease, transform 120ms ease;
+    transition: border-color 150ms ease, background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-ghost svg {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-ghost:hover {
     border-color: var(--color-accent);
     background-color: var(--color-surface-hover);
     transform: translateY(-1px);
   }
+  .btn-ghost:hover svg {
+    transform: translateX(3px);
+  }
+  .btn-ghost:active {
+    transform: translateY(0);
+  }
 
   .link-arrow {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
@@ -232,11 +254,50 @@
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-accent);
-    transition: gap 150ms ease, color 150ms ease;
+    transition: color 150ms ease;
+  }
+  .link-arrow::before {
+    content: '';
+    position: absolute;
+    inset: -10px -6px;
+  }
+  .link-arrow svg {
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .link-arrow:hover {
-    gap: 0.6rem;
     color: var(--color-accent-hover);
+  }
+  .link-arrow:hover svg {
+    transform: translateX(3.5px);
+  }
+
+  /* Invisible expanded touch hit-area for compact text/icon controls */
+  .touch-target {
+    position: relative;
+  }
+  .touch-target::before {
+    content: '';
+    position: absolute;
+    inset: -10px -6px;
+  }
+
+  /* Subtle CSS hover underline for inactive desktop navigation links */
+  .nav-hover-underline::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1.5px;
+    border-radius: 9999px;
+    background-color: var(--color-border-strong);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-hover-underline:hover::after,
+  .nav-hover-underline:focus-visible::after {
+    transform: scaleX(1);
   }
 }
 

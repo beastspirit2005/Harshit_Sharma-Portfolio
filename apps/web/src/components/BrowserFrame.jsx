@@ -1,8 +1,11 @@
+import { motion } from 'motion/react';
 import { Maximize2 } from 'lucide-react';
+import { EASE_EDITORIAL, VIEWPORT_DEFAULT } from '../animations/presets.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
 /**
  * Architectural browser frame for presenting live app & UI screenshots cleanly
- * across both dark and light portfolio surfaces.
+ * across portfolio showcase cards.
  */
 export function BrowserFrame({
   url,
@@ -15,9 +18,11 @@ export function BrowserFrame({
   children,
   className = '',
 }) {
+  const reduced = useReducedMotion();
+
   return (
     <div
-      className={`group relative overflow-hidden rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] shadow-[var(--color-shadow)] ${className}`}
+      className={`group relative overflow-hidden rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] shadow-[var(--color-shadow)] transition-colors duration-200 hover:border-[var(--color-border-strong)] ${className}`}
     >
       {/* Window chrome */}
       <div className="flex items-center justify-between gap-3 border-b border-[var(--color-border)] bg-[var(--color-surface-solid)] px-3.5 py-2.5">
@@ -33,9 +38,9 @@ export function BrowserFrame({
           </span>
         </div>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-2">
           {badge && (
-            <span className="hidden sm:inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-muted">
+            <span className="hidden items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider text-muted sm:inline-flex">
               <span className="h-1.5 w-1.5 rounded-full bg-[#10B981]" />
               {badge}
             </span>
@@ -45,7 +50,7 @@ export function BrowserFrame({
               type="button"
               onClick={onExpand}
               aria-label={`Expand ${alt || url}`}
-              className="rounded-sm p-1 text-muted transition-colors hover:bg-[var(--color-accent-soft)] hover:text-accent"
+              className="touch-target rounded-sm p-1.5 text-muted transition-colors hover:bg-[var(--color-accent-soft)] hover:text-accent"
             >
               <Maximize2 size={13} />
             </button>
@@ -56,15 +61,23 @@ export function BrowserFrame({
       {/* Viewport */}
       <div className={`relative w-full overflow-hidden bg-[var(--color-bg-deep)] ${aspectClass}`}>
         {src ? (
-          <img
-            src={src}
-            alt={alt}
-            loading="lazy"
-            onClick={onExpand}
-            className={`h-full w-full transition-transform duration-300 ease-out group-hover:scale-[1.025] ${
-              onExpand ? 'cursor-zoom-in' : ''
-            } ${imageClassName}`}
-          />
+          <motion.div
+            initial={reduced ? false : { opacity: 0, scale: 1.015 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={VIEWPORT_DEFAULT}
+            transition={{ duration: 0.48, ease: EASE_EDITORIAL }}
+            className="h-full w-full"
+          >
+            <img
+              src={src}
+              alt={alt}
+              loading="lazy"
+              onClick={onExpand}
+              className={`h-full w-full transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.015] ${
+                onExpand ? 'cursor-zoom-in' : ''
+              } ${imageClassName}`}
+            />
+          </motion.div>
         ) : (
           children
         )}
