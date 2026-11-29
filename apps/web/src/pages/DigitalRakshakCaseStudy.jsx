@@ -44,54 +44,55 @@ function SystemDiagram() {
       </div>
 
       <svg
-        viewBox="0 0 760 150"
+        viewBox="0 0 780 148"
         className="w-full"
         role="img"
         aria-label="Digital Rakshak verified system architecture flow across Next.js client, FastAPI API core, RAIC and FinGuard engines, Lifecycle ledger, and databases"
       >
         {[
-          { x: 10, title: 'Next.js 16 UI', sub: 'Citizen / Police / Banker' },
-          { x: 162, title: 'FastAPI Core', sub: 'HS256 JWT · RBAC · 30+ routers' },
-          { x: 314, title: 'RAIC & FinGuard', sub: 'Orchestrator · Friction · AI' },
-          { x: 466, title: 'Lifecycle & Ledger', sub: 'SHA-256 Chain · Outbox' },
-          { x: 618, title: 'Data Layer', sub: 'Neon PG · Neo4j · Redis' },
+          { x: 10, title: 'Next.js 16 UI', lines: ['Citizen · Police', 'Banker Personas'] },
+          { x: 166, title: 'FastAPI Core', lines: ['HS256 JWT · RBAC', '30+ v1 Routers'] },
+          { x: 322, title: 'RAIC & FinGuard', lines: ['Orchestrator', 'Friction & AI'] },
+          { x: 478, title: 'Lifecycle & Ledger', lines: ['SHA-256 Chain', 'Outbox Worker'] },
+          { x: 634, title: 'Data Layer', lines: ['Neon PG · Neo4j', 'Redis Streams'] },
         ].map((node, i, arr) => (
           <g key={node.title} transform={`translate(${node.x}, 28)`}>
             <rect
-              width="132"
-              height="84"
+              width="136"
+              height="92"
               rx="3"
               fill="var(--color-bg-deep)"
               stroke={i === 2 ? 'var(--color-accent)' : 'var(--color-border)'}
               strokeWidth={i === 2 ? '1.5' : '1'}
             />
             <text
-              x="66"
-              y="34"
+              x="68"
+              y="32"
               textAnchor="middle"
-              fill="var(--color-text)"
+              fill="var(--color-text-primary)"
               fontSize="11"
-              fontFamily="Space Grotesk, sans-serif"
+              fontFamily="var(--font-display)"
               fontWeight="600"
             >
               {node.title}
             </text>
             <text
-              x="66"
-              y="54"
+              x="68"
+              y="53"
               textAnchor="middle"
               fill="var(--color-muted)"
               fontSize="8.5"
-              fontFamily="JetBrains Mono, monospace"
+              fontFamily="var(--font-mono)"
             >
-              {node.sub}
+              <tspan x="68" dy="0">{node.lines[0]}</tspan>
+              <tspan x="68" dy="14">{node.lines[1]}</tspan>
             </text>
             {i < arr.length - 1 && (
               <line
-                x1="132"
-                y1="42"
-                x2="152"
-                y2="42"
+                x1="136"
+                y1="46"
+                x2="156"
+                y2="46"
                 stroke="var(--color-accent)"
                 strokeWidth="1.5"
               />
