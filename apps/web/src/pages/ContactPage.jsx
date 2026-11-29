@@ -116,34 +116,44 @@ export function ContactPage() {
             {status === 'success' ? (
               <motion.div
                 key="success"
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
-                className="flex flex-col items-start gap-4 py-4"
+                initial={{ opacity: 0, scale: 0.97 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.25, ease: EASE_EDITORIAL }}
+                className="flex flex-col items-center gap-5 py-10 text-center"
               >
-                <CheckCircle size={30} className={deliveredByServer ? 'text-[var(--color-emerald)]' : 'text-[#F59E0B]'} />
+                {/* Animated check circle */}
+                <motion.div
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  transition={{ delay: 0.05, duration: 0.3, type: 'spring', stiffness: 260, damping: 20 }}
+                  className={`flex h-16 w-16 items-center justify-center rounded-full ${
+                    deliveredByServer ? 'bg-emerald-50 text-emerald-600' : 'bg-amber-50 text-amber-500'
+                  }`}
+                >
+                  <CheckCircle size={36} />
+                </motion.div>
+
                 <div>
-                  <h2 className="font-display text-xl font-semibold text-heading">
-                    {deliveredByServer ? 'Message sent' : 'Validated — direct email recommended'}
+                  <h2 className="font-display text-2xl font-semibold text-heading">
+                    {deliveredByServer ? 'Message Sent!' : 'Message Received'}
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-body">
+                  <p className="mt-2 max-w-sm text-sm leading-relaxed text-body">
                     {deliveredByServer ? (
                       <>
-                        Thanks for reaching out—I&apos;ll reply to{' '}
-                        <strong className="text-heading">
-                          {submittedEmail || 'your email address'}
-                        </strong>{' '}
-                        shortly.
+                        Thanks for reaching out! I&apos;ll reply to{' '}
+                        <strong className="text-heading">{submittedEmail || 'your email'}</strong>{' '}
+                        within 24–48 hours.
                       </>
                     ) : (
                       <>
-                        Your input validated cleanly, but the live email relay key is not configured
-                        on this deployment yet. Please send directly via email so nothing is missed.
+                        Your message validated cleanly, but the email relay isn&apos;t configured yet.
+                        Please reach me directly — nothing will be missed.
                       </>
                     )}
                   </p>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-3">
+
+                <div className="flex flex-wrap justify-center gap-3">
                   {!deliveredByServer && (
                     <a href={`mailto:${SOCIAL.email}`} className="btn-primary text-xs">
                       <Mail size={14} /> Email {SOCIAL.email}

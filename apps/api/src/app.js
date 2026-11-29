@@ -16,7 +16,13 @@ const allowedOrigins = (process.env.ALLOWED_ORIGIN || 'http://localhost:5173')
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.includes(origin)) {
+      // Allow requests with no origin (server-to-server, curl), exact matches,
+      // and any *.vercel.app subdomain (covers all Vercel preview + production URLs).
+      if (
+        !origin ||
+        allowedOrigins.includes(origin) ||
+        /^https:\/\/[^.]+\.vercel\.app$/.test(origin)
+      ) {
         return callback(null, true);
       }
       return callback(new Error('Origin not allowed by CORS'));
