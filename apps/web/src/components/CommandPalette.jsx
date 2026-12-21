@@ -38,6 +38,13 @@ export function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
         icon: Layers,
         run: () => navigate('/projects/digital-rakshak'),
       },
+      {
+        id: 'goalforge-study',
+        label: 'GoalForge AI — Gallery & Specs',
+        group: 'Deep Dive',
+        icon: Layers,
+        run: () => navigate('/projects/goalforge-ai'),
+      },
       { id: 'about', label: 'Go to About & Capabilities', group: 'Pages', icon: User, run: () => navigate('/about') },
       { id: 'experience', label: 'Go to Experience', group: 'Pages', icon: Briefcase, run: () => navigate('/experience') },
       { id: 'resume', label: 'Go to Resume', group: 'Pages', icon: FileText, run: () => navigate('/resume') },

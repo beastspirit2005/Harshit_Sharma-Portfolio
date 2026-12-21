@@ -141,8 +141,8 @@ export function TerminalDrawer({ isOpen, onClose }) {
     }
 
     if (lower === 'open goalforge' || lower === 'goalforge') {
-      append(promptLine, { type: 'accent', text: '→ Navigating to /projects#goalforge-ai…' });
-      navigate('/projects#goalforge-ai');
+      append(promptLine, { type: 'accent', text: '→ Navigating to /projects/goalforge-ai…' });
+      navigate('/projects/goalforge-ai');
       setTimeout(onClose, 260);
       return;
     }

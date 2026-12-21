@@ -460,7 +460,7 @@ export function HomePage() {
                     </div>
 
                     <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--color-border)] pt-5">
-                      <Link to="/projects#goalforge-ai" className="btn-ghost !py-2 !px-3.5 text-xs">
+                      <Link to="/projects/goalforge-ai" className="btn-ghost !py-2 !px-3.5 text-xs">
                         Gallery &amp; Specs <ArrowRight size={13} />
                       </Link>
                       <a

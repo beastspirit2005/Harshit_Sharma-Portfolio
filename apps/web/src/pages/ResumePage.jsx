@@ -119,7 +119,7 @@ export function ResumePage() {
                       Next.js 16 · FastAPI · PostgreSQL 16 · Gemini + Ollama
                     </p>
                     <Link
-                      to="/projects#goalforge-ai"
+                      to="/projects/goalforge-ai"
                       className="link-arrow mt-2 inline-flex text-[11px]"
                     >
                       Project Overview <ArrowRight size={11} />

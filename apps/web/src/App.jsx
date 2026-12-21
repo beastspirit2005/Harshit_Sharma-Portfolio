@@ -22,6 +22,11 @@ const DigitalRakshakCaseStudy = lazy(() =>
     default: m.DigitalRakshakCaseStudy,
   }))
 );
+const GoalForgeCaseStudy = lazy(() =>
+  import('./pages/GoalForgeCaseStudy.jsx').then((m) => ({
+    default: m.GoalForgeCaseStudy,
+  }))
+);
 const ExperiencePage = lazy(() =>
   import('./pages/ExperiencePage.jsx').then((m) => ({ default: m.ExperiencePage }))
 );
@@ -71,6 +76,7 @@ export default function App() {
               <Route path="/about" element={<AboutPage />} />
               <Route path="/projects" element={<ProjectsPage />} />
               <Route path="/projects/digital-rakshak" element={<DigitalRakshakCaseStudy />} />
+              <Route path="/projects/goalforge-ai" element={<GoalForgeCaseStudy />} />
               <Route path="/experience" element={<ExperiencePage />} />
               <Route path="/resume" element={<ResumePage />} />
               <Route path="/contact" element={<ContactPage />} />

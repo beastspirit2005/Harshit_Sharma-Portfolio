@@ -222,6 +222,7 @@ export const PROJECTS = [
     ],
     github: 'https://github.com/beastspirit2005/GoalForge_Ai-',
     live: 'https://goal-forge-ai-lake.vercel.app',
+    caseStudy: '/projects/goalforge-ai',
     contributors: 1,
     previewImage: '/assets/projects/goalforge/landing.png',
     gallery: GOALFORGE_GALLERY,
@@ -266,7 +267,7 @@ export const ENGINEERING_MAP_DOMAINS = [
       'Shipping responsive multi-role interfaces, editorial layouts, and monorepo SPA/API deployments across React, Next.js, and Vercel Services.',
     tools: ['React 19', 'Next.js 16', 'TypeScript', 'Tailwind CSS', 'Vercel Services'],
     projectName: 'GoalForge AI & Portfolio',
-    projectLink: '/projects#goalforge-ai',
+    projectLink: '/projects/goalforge-ai',
     projectLinkLabel: 'View GoalForge UI gallery',
   },
 ];
@@ -306,7 +307,7 @@ export const CAPABILITY_LEVELS = [
       'Building responsive, accessible React and Next.js interfaces deployed cleanly alongside API services.',
     tools: ['React', 'Next.js', 'Tailwind CSS', 'TypeScript', 'Docker', 'Vercel'],
     evidenceLabel: 'GoalForge Workspaces & Portfolio Monorepo',
-    evidenceTo: '/projects#goalforge-ai',
+    evidenceTo: '/projects/goalforge-ai',
   },
 ];
 

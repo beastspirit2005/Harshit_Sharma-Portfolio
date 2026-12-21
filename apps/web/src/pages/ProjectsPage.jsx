@@ -302,11 +302,14 @@ export function ProjectsPage() {
               </div>
 
               <div className="flex flex-wrap gap-3 shrink-0">
+                <Link to="/projects/goalforge-ai" className="btn-primary text-xs">
+                  View Dedicated Page <ArrowRight size={14} />
+                </Link>
                 <a
                   href={secondary.live}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-primary text-xs"
+                  className="btn-ghost text-xs"
                 >
                   <ExternalLink size={14} /> Live Demo
                 </a>
