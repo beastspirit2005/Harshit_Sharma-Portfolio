@@ -1,10 +1,24 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { AnimatePresence, motion } from 'motion/react';
-import { ArrowRight, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'motion/react';
+import {
+  ArrowRight,
+  Award,
+  Check,
+  Code2,
+  Copy,
+  Database,
+  FileText,
+  Github,
+  Linkedin,
+  Mail,
+  ShieldCheck,
+  Sparkles,
+} from 'lucide-react';
 import { EASE_EDITORIAL, HERO_TIMING, VIEWPORT_DEFAULT } from '../animations/presets.js';
 import {
   CAPABILITY_LEVELS,
+  CERTIFICATIONS,
   EXPLORING_THEMES,
   MINDSET_STEPS,
   PERSON,
@@ -13,13 +27,33 @@ import {
 } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
+import { useIntroReady } from '../App.jsx';
 import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { EngineeringInterestsMap } from '../components/EngineeringInterestsMap.jsx';
-import { HeroBoundaryVisual } from '../components/HeroBoundaryVisual.jsx';
 import { FraudLifecycleStrip } from '../components/FraudLifecycleStrip.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
+import { MaskedText } from '../components/motion/MaskedText.jsx';
+import { MagneticButton } from '../components/motion/MagneticButton.jsx';
+import { CountUp } from '../components/motion/CountUp.jsx';
+import { MarqueeStrip } from '../components/motion/MarqueeStrip.jsx';
+
+const MARQUEE_ITEMS = [
+  'Google AI Professional',
+  'NVIDIA Fundamentals of ML',
+  'IBM Python for Data Science',
+  'Oracle Academy Database',
+  'She Can Foundation · Internshala',
+  'FastAPI',
+  'Next.js 16',
+  'PostgreSQL',
+  'Neo4j',
+  'Redis Streams',
+  'Gemini & Ollama',
+];
+
+const CAP_ICONS = [Sparkles, ShieldCheck, Database, Code2];
 
 export function HomePage() {
   usePageMeta({
@@ -34,6 +68,17 @@ export function HomePage() {
   const [copied, setCopied] = useState(false);
   const [lightboxState, setLightboxState] = useState({ items: [], index: null });
   const reduced = useReducedMotion();
+  const introReady = useIntroReady();
+
+  /* Subtle scroll-linked parallax for Hero visual card */
+  const heroRef = useRef(null);
+  const { scrollYProgress: heroScroll } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const portraitY = useTransform(heroScroll, [0, 1], reduced ? [0, 0] : [0, 36]);
+  const chipTopY = useTransform(heroScroll, [0, 1], reduced ? [0, 0] : [0, -18]);
+  const chipBotY = useTransform(heroScroll, [0, 1], reduced ? [0, 0] : [0, 20]);
 
   const copyEmail = async () => {
     await navigator.clipboard?.writeText(SOCIAL.email);
@@ -43,113 +88,92 @@ export function HomePage() {
 
   return (
     <>
-      {/* ══ 1. HERO (ASYMMETRIC NEO-SWISS TWO-COLUMN) ═════════════════════ */}
-      <section className="relative py-16 sm:py-24 lg:py-28">
+      {/* ══ 1. PROOF-LED EDITORIAL HERO ═══════════════════════════════════ */}
+      <section ref={heroRef} className="relative py-12 sm:py-20 lg:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
-          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-14">
-            {/* Left column — Identity-first typography */}
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+            {/* Left column — Identity, editorial display headline & CTAs */}
             <div>
-              <motion.p
-                initial={reduced ? false : { opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
+              {/* Status pill */}
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 10 }}
+                animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
                 transition={{
                   duration: HERO_TIMING.eyebrowDuration,
                   delay: HERO_TIMING.eyebrowDelay,
                   ease: EASE_EDITORIAL,
                 }}
-                className="label"
               >
-                SOFTWARE ENGINEER / AI / SECURITY
-              </motion.p>
+                <span className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3.5 py-1.5 font-mono text-[11px] font-medium text-heading shadow-[0_2px_10px_-4px_rgba(17,24,39,0.08)]">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-[var(--color-emerald)]" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-emerald)]" />
+                  </span>
+                  <span>SDE Intern @ {PERSON.internship.company} · Open to SWE &amp; AI Roles</span>
+                </span>
+              </motion.div>
 
-              <h1 className="type-hero mt-4 overflow-hidden">
-                <motion.span
-                  initial={reduced ? false : { y: '34%', opacity: 0.25 }}
-                  animate={{ y: '0%', opacity: 1 }}
-                  transition={{
-                    duration: HERO_TIMING.headlineDuration,
-                    delay: HERO_TIMING.headlineDelay,
-                    ease: EASE_EDITORIAL,
-                  }}
-                  className="block"
-                >
-                  Hi, I&apos;m <span className="text-accent">Harshit.</span>
-                </motion.span>
+              <h1 className="type-hero mt-6">
+                <MaskedText ready={introReady} delay={HERO_TIMING.headlineDelay}>
+                  Hi, I&apos;m Harshit.
+                </MaskedText>
+                <MaskedText ready={introReady} delay={HERO_TIMING.headlineDelay + 0.08}>
+                  I build{' '}
+                  <span className="font-serif-editorial font-normal text-accent">
+                    reliable
+                  </span>{' '}
+                  AI systems.
+                </MaskedText>
               </h1>
 
               <motion.p
-                initial={reduced ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: HERO_TIMING.subheadlineDuration,
-                  delay: HERO_TIMING.subheadlineDelay,
-                  ease: EASE_EDITORIAL,
-                }}
-                className="font-display mt-5 max-w-[34ch] text-xl font-semibold leading-snug text-heading sm:text-2xl"
-              >
-                Building practical software solutions at the intersection of AI, security and engineering.
-              </motion.p>
-
-              <motion.p
-                initial={reduced ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
+                initial={reduced ? false : { opacity: 0, y: 12 }}
+                animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
                 transition={{
                   duration: HERO_TIMING.bodyDuration,
                   delay: HERO_TIMING.bodyDelay,
                   ease: EASE_EDITORIAL,
                 }}
-                className="mt-4 max-w-[54ch] text-base leading-relaxed text-body"
+                className="mt-6 max-w-[52ch] text-base leading-relaxed text-body sm:text-lg"
               >
-                Focused on distributed APIs, structured AI orchestration, and tamper-evident
-                application design.
+                Computer Science engineer focused on distributed APIs, structured AI orchestration,
+                and tamper-evident security software — shipped end to end.
               </motion.p>
 
-              <div className="mt-8 flex flex-wrap gap-4">
-                <motion.div
-                  initial={reduced ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: HERO_TIMING.ctaDuration,
-                    delay: HERO_TIMING.ctaDelay,
-                    ease: EASE_EDITORIAL,
-                  }}
-                >
+              {/* Tight magnetic CTA group */}
+              <motion.div
+                initial={reduced ? false : { opacity: 0, y: 10 }}
+                animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+                transition={{
+                  duration: HERO_TIMING.ctaDuration,
+                  delay: HERO_TIMING.ctaDelay,
+                  ease: EASE_EDITORIAL,
+                }}
+                className="mt-8 flex flex-wrap items-center gap-3.5"
+              >
+                <MagneticButton>
                   <Link to="/projects" className="btn-primary">
-                    Explore My Work <ArrowRight size={16} />
+                    Explore Projects <ArrowRight size={16} />
                   </Link>
-                </motion.div>
-                <motion.div
-                  initial={reduced ? false : { opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: HERO_TIMING.ctaDuration,
-                    delay: HERO_TIMING.ctaDelay + HERO_TIMING.ctaStagger,
-                    ease: EASE_EDITORIAL,
-                  }}
-                >
-                  <Link to="/contact" className="btn-ghost">
-                    Get In Touch
+                </MagneticButton>
+                <MagneticButton strength={0.12}>
+                  <Link to="/resume" className="btn-ghost">
+                    <FileText size={15} /> Resume
                   </Link>
-                </motion.div>
-              </div>
+                </MagneticButton>
+              </motion.div>
 
-              {/* Subtle professional metadata & links */}
+              {/* Quiet micro-bar */}
               <motion.div
                 initial={reduced ? false : { opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
+                animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 6 }}
                 transition={{
                   duration: HERO_TIMING.metaDuration,
                   delay: HERO_TIMING.metaDelay,
                   ease: EASE_EDITORIAL,
                 }}
-                className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-[var(--color-border)] pt-5"
+                className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[var(--color-border)] pt-5"
               >
-                <span className="font-mono text-[11px] text-heading">
-                  CURRENTLY · {PERSON.internship.company}
-                </span>
-                <span className="font-mono text-[11px] text-muted">
-                  B.Tech CSE · MUJ
-                </span>
                 <a
                   href={SOCIAL.github}
                   target="_blank"
@@ -169,7 +193,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={copyEmail}
-                  className="touch-target inline-flex items-center gap-1.5 font-mono text-[11px] text-muted transition-colors duration-150 hover:text-accent"
+                  className="touch-target inline-flex items-center gap-1.5 font-mono text-[11px] text-muted transition-colors hover:text-accent"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     {copied ? (
@@ -178,7 +202,7 @@ export function HomePage() {
                         initial={reduced ? false : { opacity: 0, y: 3 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -3 }}
-                        transition={{ duration: reduced ? 0 : 0.16, ease: EASE_EDITORIAL }}
+                        transition={{ duration: reduced ? 0 : 0.16 }}
                         className="inline-flex items-center gap-1.5 text-[var(--color-emerald)]"
                       >
                         <Check size={12} /> Copied email
@@ -189,7 +213,7 @@ export function HomePage() {
                         initial={reduced ? false : { opacity: 0, y: 3 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={reduced ? undefined : { opacity: 0, y: -3 }}
-                        transition={{ duration: reduced ? 0 : 0.16, ease: EASE_EDITORIAL }}
+                        transition={{ duration: reduced ? 0 : 0.16 }}
                         className="inline-flex items-center gap-1.5"
                       >
                         <Copy size={12} className="text-accent" /> {SOCIAL.email}
@@ -198,84 +222,93 @@ export function HomePage() {
                   </AnimatePresence>
                 </button>
               </motion.div>
-
-              {/* Mobile & Tablet purpose-built architecture visual placed below metadata */}
-              <motion.div
-                initial={reduced ? false : { opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.45,
-                  delay: HERO_TIMING.metaDelay + 0.06,
-                  ease: EASE_EDITORIAL,
-                }}
-                className="mt-8 lg:hidden"
-              >
-                <HeroBoundaryVisual slot="compact" />
-              </motion.div>
             </div>
 
-            {/* Right column — Desktop art-directed architectural visual */}
+            {/* Right column — Framed portrait + floating proof chips with scroll parallax */}
             <motion.div
-              initial={reduced ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.45,
-                delay: HERO_TIMING.visualDelay,
-                ease: EASE_EDITORIAL,
-              }}
-              className="hidden lg:block"
+              initial={reduced ? false : { opacity: 0, scale: 0.96, y: 14 }}
+              animate={introReady ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.96, y: 14 }}
+              transition={{ duration: 0.62, delay: HERO_TIMING.visualDelay, ease: EASE_EDITORIAL }}
+              className="relative mx-auto w-full max-w-[380px] lg:ml-auto lg:mr-0"
             >
-              <HeroBoundaryVisual slot="desktop" />
+              {/* Soft tilted tint backdrop card */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-3 -rotate-2 rounded-[24px] bg-gradient-to-br from-[#EEF2FF] via-[#F7F6F2] to-[#FEF3C7]/60 border border-[var(--color-border)]"
+              />
+
+              <motion.div style={{ y: portraitY }} className="relative">
+                <div className="overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface)] p-2.5 shadow-[var(--shadow-card-hover)]">
+                  <div className="aspect-[4/4.5] w-full overflow-hidden rounded-xl bg-[var(--color-surface-subtle)]">
+                    <img
+                      src="/assets/harshit-portrait.jpg"
+                      alt="Harshit Sharma — Software Engineer"
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+                  <div className="mt-3 flex items-center justify-between px-1 pb-1">
+                    <div>
+                      <p className="font-display text-sm font-bold text-heading">Harshit Sharma</p>
+                      <p className="font-mono text-[10px] text-muted">{PERSON.university}</p>
+                    </div>
+                    <span className="rounded-full bg-[var(--color-accent-tint)] px-2.5 py-1 font-mono text-[10px] font-medium text-accent">
+                      B.Tech CSE
+                    </span>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Floating Proof Chip 1 — top left */}
+              <motion.div
+                style={{ y: chipTopY }}
+                initial={reduced ? false : { opacity: 0, x: -12 }}
+                animate={introReady ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 }}
+                transition={{ duration: 0.5, delay: 0.36, ease: EASE_EDITORIAL }}
+                className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)]/95 px-3.5 py-2.5 shadow-[var(--shadow-pill)] backdrop-blur-md absolute -left-8 top-8"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--color-accent-tint)] text-accent">
+                  <ShieldCheck size={16} />
+                </span>
+                <div>
+                  <p className="font-display text-xs font-bold text-heading">Digital Rakshak</p>
+                  <p className="font-mono text-[10px] text-muted">276 commits · Lead BE</p>
+                </div>
+              </motion.div>
+
+              {/* Floating Proof Chip 2 — bottom right */}
+              <motion.div
+                style={{ y: chipBotY }}
+                initial={reduced ? false : { opacity: 0, x: 12 }}
+                animate={introReady ? { opacity: 1, x: 0 } : { opacity: 0, x: 12 }}
+                transition={{ duration: 0.5, delay: 0.44, ease: EASE_EDITORIAL }}
+                className="hidden sm:flex items-center gap-2.5 rounded-xl border border-[var(--color-border-strong)] bg-[var(--color-surface)]/95 px-3.5 py-2.5 shadow-[var(--shadow-pill)] backdrop-blur-md absolute -right-6 bottom-16"
+              >
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-50 text-[var(--color-emerald)]">
+                  <Award size={16} />
+                </span>
+                <div>
+                  <p className="font-display text-xs font-bold text-heading">
+                    {CERTIFICATIONS.length} Verified Certs
+                  </p>
+                  <p className="font-mono text-[10px] text-muted">Google · NVIDIA · IBM</p>
+                </div>
+              </motion.div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      <div className="hairline-gradient" />
-
-      {/* ══ 2. EDITORIAL ABOUT & PHILOSOPHY SEQUENCE ══════════════════════ */}
-      <section className="bg-alt py-20 sm:py-24">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
-          <Reveal>
-            <span className="label">Approach</span>
-            <h2 className="type-section mt-3 text-heading">
-              How I build systems.
-            </h2>
-            <p className="mt-4 max-w-md text-base leading-relaxed text-body">
-              From Manipal University Jaipur to software engineering at{' '}
-              <strong className="font-medium text-heading">HKRM.Labs</strong>, I focus on
-              explicit system contracts, measurable reliability, and security under uncertainty.
-            </p>
-            <Link to="/about" className="link-arrow mt-6 inline-flex">
-              About & background <ArrowRight size={14} />
-            </Link>
-          </Reveal>
-
-          {/* Editorial vertical sequence with coordinated stagger */}
-          <StaggerGroup stagger={0.095} delay={0.06}>
-            <ol className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-              {MINDSET_STEPS.map((item) => (
-                <StaggerItem
-                  key={item.step}
-                  className="grid grid-cols-[44px_1fr] items-baseline gap-4 py-4 sm:grid-cols-[56px_140px_1fr]"
-                >
-                  <span className="font-mono text-xs text-accent">{item.step}</span>
-                  <span className="font-display text-sm font-semibold tracking-tight text-heading">
-                    {item.title}
-                  </span>
-                  <span className="col-span-2 text-sm leading-relaxed text-muted sm:col-span-1">
-                    {item.detail}
-                  </span>
-                </StaggerItem>
-              ))}
-            </ol>
-          </StaggerGroup>
+      {/* ══ 2. CREDENTIALS & STACK MARQUEE RIBBON ═════════════════════════ */}
+      <section className="border-y border-[var(--color-border)] bg-[var(--color-surface-subtle)]/70 py-5">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <MarqueeStrip
+            items={MARQUEE_ITEMS}
+            label="Verified credentials and core technologies"
+          />
         </div>
       </section>
 
-      <div className="hairline-gradient" />
-
-      {/* ══ 3. SELECTED WORK (DIGITAL RAKSHAK FEATURE + GOALFORGE) ════════ */}
+      {/* ══ 3. SELECTED WORK — BENTO SHOWCASE ═════════════════════════════ */}
       <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -286,60 +319,71 @@ export function HomePage() {
               </h2>
             </div>
             <Link to="/projects" className="link-arrow">
-              All project galleries & specs <ArrowRight size={14} />
+              All project galleries &amp; specs <ArrowRight size={14} />
             </Link>
           </Reveal>
 
-          <div className="space-y-8">
-            {/* Digital Rakshak — large clean flagship panel */}
+          <div className="space-y-6">
+            {/* Digital Rakshak — Full-width flagship bento card */}
             {featured && (
               <Reveal>
-                <SpotlightCard className="p-5 sm:p-8">
-                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-10">
-                    <BrowserFrame
-                      url="rakshak-backend.vercel.app"
-                      src={featured.previewImage}
-                      alt="Digital Rakshak Live Threat Command Panel"
-                      onExpand={() => setLightboxState({ items: featured.gallery, index: 0 })}
-                    />
+                <SpotlightCard className="p-5 sm:p-8 lg:p-10">
+                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
+                    {/* Soft tinted presentation mat behind BrowserFrame */}
+                    <div className="rounded-2xl bg-gradient-to-br from-[#EEF2FF] via-[#F7F6F2] to-[#E0E7FF]/60 p-3 sm:p-4 border border-[var(--color-border)]">
+                      <BrowserFrame
+                        url="rakshak-backend.vercel.app"
+                        src={featured.previewImage}
+                        alt="Digital Rakshak Live Threat Command Panel"
+                        badge="Live"
+                        onExpand={() => setLightboxState({ items: featured.gallery, index: 0 })}
+                      />
+                    </div>
 
-                    <StaggerGroup stagger={0.085} delay={0.05}>
+                    <StaggerGroup stagger={0.08} delay={0.04}>
                       <StaggerItem>
-                        <span className="label">01 · Flagship Case Study</span>
-                        <h3 className="type-project mt-2 text-heading">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-[var(--color-accent-tint)] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-accent">
+                            01 · Flagship Case Study
+                          </span>
+                          <span className="font-mono text-[11px] text-muted">
+                            Team of {featured.contributors}
+                          </span>
+                        </div>
+                        <h3 className="type-project mt-3 text-heading">
                           {featured.title}
                         </h3>
-                        <p className="mt-1.5 font-mono text-[11px] text-muted">
-                          Team of {featured.contributors} ·{' '}
-                          <span className="text-accent">Lead Backend &amp; AI (276 commits)</span>
-                        </p>
+                      </StaggerItem>
+
+                      {/* Animated verifiable metrics */}
+                      <StaggerItem>
+                        <div className="mt-4 grid grid-cols-2 gap-3">
+                          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3">
+                            <p className="font-display text-2xl font-extrabold text-heading">
+                              <CountUp to={276} />
+                            </p>
+                            <p className="font-mono text-[10px] text-muted">Lead BE/AI commits</p>
+                          </div>
+                          <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3">
+                            <p className="font-display text-2xl font-extrabold text-heading">
+                              <CountUp to={8} />
+                            </p>
+                            <p className="font-mono text-[10px] text-muted">Lifecycle states</p>
+                          </div>
+                        </div>
                       </StaggerItem>
 
                       <StaggerItem>
-                        <p className="mt-3 text-sm font-medium leading-relaxed text-heading">
+                        <p className="mt-4 text-sm font-medium leading-relaxed text-heading">
                           {featured.problemStatement}
                         </p>
-                        <p className="mt-2 text-sm leading-relaxed text-body">
+                        <p className="mt-1.5 text-sm leading-relaxed text-body">
                           {featured.homeSummary}
                         </p>
                       </StaggerItem>
 
                       <StaggerItem>
-                        <ul className="mt-5 space-y-2">
-                          {featured.homeHighlights.map((item) => (
-                            <li
-                              key={item}
-                              className="flex items-start gap-2.5 text-sm leading-relaxed text-body"
-                            >
-                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--color-accent)]" />
-                              <span>{item}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </StaggerItem>
-
-                      <StaggerItem>
-                        <div className="mt-5 flex flex-wrap gap-1.5">
+                        <div className="mt-4 flex flex-wrap gap-1.5">
                           {featured.stack.slice(0, 6).map((tech) => (
                             <span key={tech} className="tag-mono">
                               {tech}
@@ -349,10 +393,12 @@ export function HomePage() {
                       </StaggerItem>
 
                       <StaggerItem>
-                        <div className="mt-7 flex flex-wrap items-center gap-4">
-                          <Link to={featured.caseStudy} className="btn-primary text-xs">
-                            Read Case Study <ArrowRight size={14} />
-                          </Link>
+                        <div className="mt-6 flex flex-wrap items-center gap-4">
+                          <MagneticButton strength={0.12}>
+                            <Link to={featured.caseStudy} className="btn-primary !py-2.5 text-xs">
+                              Read Case Study <ArrowRight size={14} />
+                            </Link>
+                          </MagneticButton>
                           <a
                             href={featured.live}
                             target="_blank"
@@ -365,7 +411,7 @@ export function HomePage() {
                             href={featured.github}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="touch-target inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:text-heading"
+                            className="touch-target inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-heading"
                           >
                             <Github size={13} /> Repo
                           </a>
@@ -374,19 +420,31 @@ export function HomePage() {
                     </StaggerGroup>
                   </div>
 
+                  {/* Interactive clickable 8-stage state machine */}
                   <FraudLifecycleStrip />
                 </SpotlightCard>
               </Reveal>
             )}
 
-            {/* GoalForge AI — simpler compact panel motion */}
-            {secondary && (
-              <Reveal delay={0.08}>
-                <SpotlightCard className="p-5 sm:p-7">
-                  <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[1fr_0.9fr]">
+            {/* Asymmetric Bento Row: GoalForge AI (1.2fr) + Dark-Ink Snapshot (0.8fr) */}
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.25fr_0.75fr]">
+              {secondary && (
+                <Reveal delay={0.06} className="h-full">
+                  <SpotlightCard className="flex h-full flex-col justify-between p-5 sm:p-7">
                     <div>
-                      <span className="label">02 · Solo AI Platform</span>
-                      <h3 className="font-display mt-2 text-2xl font-semibold tracking-tight text-heading">
+                      <div className="mb-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-2.5">
+                        <BrowserFrame
+                          url="goal-forge-ai-lake.vercel.app"
+                          src={secondary.previewImage}
+                          alt="GoalForge AI Landing Overview"
+                          onExpand={() => setLightboxState({ items: secondary.gallery, index: 0 })}
+                        />
+                      </div>
+
+                      <span className="rounded-full bg-[var(--color-surface-subtle)] px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-accent border border-[var(--color-border)]">
+                        02 · Solo AI Platform
+                      </span>
+                      <h3 className="font-display mt-3 text-2xl font-bold tracking-tight text-heading">
                         {secondary.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-body">
@@ -399,47 +457,188 @@ export function HomePage() {
                           </span>
                         ))}
                       </div>
-                      <div className="mt-6 flex flex-wrap items-center gap-4">
-                        <Link to="/projects#goalforge-ai" className="btn-ghost !py-2 !px-3.5 text-xs">
-                          View Gallery & Specs <ArrowRight size={13} />
-                        </Link>
-                        <a
-                          href={secondary.live}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="link-arrow text-xs"
-                        >
-                          Live ↗
-                        </a>
-                        <a
-                          href={secondary.github}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="touch-target inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors duration-150 hover:text-heading"
-                        >
-                          <Github size={13} /> Repo
-                        </a>
-                      </div>
                     </div>
 
-                    <BrowserFrame
-                      url="goal-forge-ai-lake.vercel.app"
-                      src={secondary.previewImage}
-                      alt="GoalForge AI Landing Overview"
-                      onExpand={() => setLightboxState({ items: secondary.gallery, index: 0 })}
-                    />
+                    <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-[var(--color-border)] pt-5">
+                      <Link to="/projects#goalforge-ai" className="btn-ghost !py-2 !px-3.5 text-xs">
+                        Gallery &amp; Specs <ArrowRight size={13} />
+                      </Link>
+                      <a
+                        href={secondary.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-arrow text-xs"
+                      >
+                        Live ↗
+                      </a>
+                      <a
+                        href={secondary.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="touch-target inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-heading"
+                      >
+                        <Github size={13} /> Repo
+                      </a>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
+              )}
+
+              {/* Deep-Ink Contrast Bento Tile — Visual anchor while keeping page light */}
+              <Reveal delay={0.12} className="h-full">
+                <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0F172A] p-6 text-slate-100 shadow-[var(--shadow-card-hover)] sm:p-8">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-[70px]"
+                    style={{ background: 'radial-gradient(circle, #6366F1 0%, transparent 70%)' }}
+                  />
+                  <div className="relative">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-indigo-300">
+                      Snapshot · 2026
+                    </span>
+                    <h3 className="font-display mt-3 text-2xl font-bold leading-tight text-white">
+                      Academic rigor meets shipped software.
+                    </h3>
+                    <ul className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-sm">
+                      <li className="flex items-start justify-between gap-3">
+                        <span className="text-slate-400">Current Role</span>
+                        <span className="text-right font-medium text-white">
+                          SDE Intern · {PERSON.internship.company}
+                        </span>
+                      </li>
+                      <li className="flex items-start justify-between gap-3">
+                        <span className="text-slate-400">Education</span>
+                        <span className="text-right font-medium text-white">
+                          B.Tech CSE · MUJ
+                        </span>
+                      </li>
+                      <li className="flex items-start justify-between gap-3">
+                        <span className="text-slate-400">Recognition</span>
+                        <span className="text-right font-medium text-white">
+                          SEA Award 2026
+                        </span>
+                      </li>
+                      <li className="flex items-start justify-between gap-3">
+                        <span className="text-slate-400">Certifications</span>
+                        <span className="text-right font-medium text-indigo-300">
+                          <CountUp to={CERTIFICATIONS.length} /> Verified
+                        </span>
+                      </li>
+                    </ul>
                   </div>
-                </SpotlightCard>
+
+                  <div className="relative mt-8 flex items-center justify-between border-t border-white/10 pt-5">
+                    <span className="font-mono text-[11px] text-slate-400">
+                      Independent projects
+                    </span>
+                    <Link
+                      to="/experience"
+                      className="inline-flex items-center gap-1.5 font-body text-xs font-semibold text-indigo-300 transition-colors hover:text-white"
+                    >
+                      View Credentials <ArrowRight size={13} />
+                    </Link>
+                  </div>
+                </div>
               </Reveal>
-            )}
+            </div>
           </div>
         </div>
       </section>
 
       <div className="hairline-gradient" />
 
-      {/* ══ 4. INTERACTIVE ENGINEERING INTERESTS MAP ══════════════════════ */}
+      {/* ══ 4. EDITORIAL APPROACH & CAPABILITIES BENTO ════════════════════ */}
       <section className="bg-alt py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+            <Reveal>
+              <span className="label">Approach</span>
+              <h2 className="type-section mt-3 text-heading">
+                How I build systems.
+              </h2>
+              <p className="mt-4 max-w-md text-base leading-relaxed text-body">
+                From Manipal University Jaipur to software engineering at{' '}
+                <strong className="font-semibold text-heading">HKRM.Labs</strong>, I focus on
+                explicit system contracts, measurable reliability, and security under uncertainty.
+              </p>
+              <Link to="/about" className="link-arrow mt-6 inline-flex">
+                About &amp; background <ArrowRight size={14} />
+              </Link>
+            </Reveal>
+
+            <StaggerGroup stagger={0.08} delay={0.04} className="space-y-3">
+              {MINDSET_STEPS.map((item) => (
+                <StaggerItem key={item.step}>
+                  <div className="grid grid-cols-[44px_1fr] items-baseline gap-4 rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 py-4 shadow-[0_1px_2px_rgba(17,24,39,0.03)] sm:grid-cols-[48px_140px_1fr]">
+                    <span className="font-mono text-xs font-medium text-accent">{item.step}</span>
+                    <span className="font-display text-sm font-bold tracking-tight text-heading">
+                      {item.title}
+                    </span>
+                    <span className="col-span-2 text-sm leading-relaxed text-muted sm:col-span-1">
+                      {item.detail}
+                    </span>
+                  </div>
+                </StaggerItem>
+              ))}
+            </StaggerGroup>
+          </div>
+
+          {/* 2x2 Capabilities Bento */}
+          <div className="mt-20">
+            <Reveal className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <span className="label">Technical Capabilities</span>
+                <h2 className="type-section mt-2 text-heading">
+                  Capabilities backed by implementation
+                </h2>
+              </div>
+              <Link to="/about" className="link-arrow">
+                Full stack matrix <ArrowRight size={14} />
+              </Link>
+            </Reveal>
+
+            <StaggerGroup
+              stagger={0.08}
+              delay={0.04}
+              className="grid grid-cols-1 gap-5 md:grid-cols-2"
+            >
+              {CAPABILITY_LEVELS.map((cap, idx) => {
+                const Icon = CAP_ICONS[idx % CAP_ICONS.length];
+                return (
+                  <StaggerItem key={cap.id}>
+                    <SpotlightCard hoverLift className="flex h-full flex-col justify-between p-6 sm:p-7">
+                      <div>
+                        <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--color-accent-tint)] text-accent">
+                          <Icon size={18} />
+                        </span>
+                        <h3 className="font-display mt-4 text-xl font-bold text-heading">
+                          {cap.title}
+                        </h3>
+                        <p className="mt-2 text-sm leading-relaxed text-body">{cap.description}</p>
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {cap.tools.map((tool) => (
+                            <span key={tool} className="tag-mono">
+                              {tool}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                      <Link to={cap.evidenceTo} className="link-arrow mt-5 inline-flex text-xs">
+                        {cap.evidenceLabel} <ArrowRight size={12} />
+                      </Link>
+                    </SpotlightCard>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
+          </div>
+        </div>
+      </section>
+
+      <div className="hairline-gradient" />
+
+      {/* ══ 5. INTERACTIVE ENGINEERING INTERESTS MAP ══════════════════════ */}
+      <section className="py-20 sm:py-24">
         <div className="mx-auto max-w-[1200px] px-6">
           <Reveal className="mb-10">
             <span className="label">Engineering Interests</span>
@@ -456,63 +655,16 @@ export function HomePage() {
 
       <div className="hairline-gradient" />
 
-      {/* ══ 5. TWO-LEVEL TECHNICAL CAPABILITIES ═══════════════════════════ */}
-      <section className="py-20 sm:py-24">
-        <div className="mx-auto max-w-[1200px] px-6">
-          <Reveal className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <span className="label">Technical Capabilities</span>
-              <h2 className="type-section mt-2 text-heading">
-                Capabilities backed by implementation
-              </h2>
-            </div>
-            <Link to="/about" className="link-arrow">
-              Full stack matrix <ArrowRight size={14} />
-            </Link>
-          </Reveal>
-
-          <StaggerGroup
-            stagger={0.095}
-            delay={0.04}
-            className="grid grid-cols-1 gap-x-12 gap-y-10 md:grid-cols-2"
-          >
-            {CAPABILITY_LEVELS.map((cap) => (
-              <StaggerItem key={cap.id}>
-                <div className="border-t border-[var(--color-border)] pt-5">
-                  <h3 className="font-display text-xl font-semibold text-heading">{cap.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-body">{cap.description}</p>
-
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {cap.tools.map((tool) => (
-                      <span key={tool} className="tag-mono">
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link to={cap.evidenceTo} className="link-arrow mt-4 inline-flex text-xs">
-                    {cap.evidenceLabel} <ArrowRight size={12} />
-                  </Link>
-                </div>
-              </StaggerItem>
-            ))}
-          </StaggerGroup>
-        </div>
-      </section>
-
-      <div className="hairline-gradient" />
-
       {/* ══ 6. EXPERIENCE & CURRENTLY EXPLORING ═══════════════════════════ */}
       <section className="bg-alt py-20 sm:py-24">
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-6 lg:grid-cols-2 lg:gap-16">
-          {/* Experience with subtle animated vertical rail + sequential entry */}
           <Reveal>
             <span className="label">Experience</span>
-            <h2 className="font-display mt-2 text-2xl font-semibold text-heading">
-              Work & Education
+            <h2 className="font-display mt-2 text-2xl font-bold text-heading">
+              Work &amp; Education
             </h2>
 
-            <div className="relative mt-6 pl-5">
+            <div className="relative mt-6 pl-6">
               <motion.span
                 aria-hidden="true"
                 initial={reduced ? { scaleY: 1 } : { scaleY: 0 }}
@@ -522,21 +674,21 @@ export function HomePage() {
                 className="pointer-events-none absolute bottom-2 left-0 top-2 w-px origin-top bg-[var(--color-border-strong)]"
               />
 
-              <StaggerGroup stagger={0.1} delay={0.06} className="space-y-5">
+              <StaggerGroup stagger={0.1} delay={0.06} className="space-y-4">
                 <StaggerItem className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[23px] top-6 h-2 w-2 rounded-full border border-[var(--color-emerald)] bg-[var(--color-background-alt)]"
+                    className="absolute -left-[28px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[var(--color-emerald)] bg-[var(--color-background-alt)]"
                   />
                   <SpotlightCard className="p-6">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <h3 className="font-display text-lg font-semibold text-heading">
+                        <h3 className="font-display text-lg font-bold text-heading">
                           {PERSON.internship.role}
                         </h3>
                         <p className="text-sm font-medium text-accent">{PERSON.internship.company}</p>
                       </div>
-                      <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-emerald)]">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--color-emerald)]">
                         <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
                         {PERSON.internship.period}
                       </span>
@@ -550,12 +702,12 @@ export function HomePage() {
                 <StaggerItem className="relative">
                   <span
                     aria-hidden="true"
-                    className="absolute -left-[23px] top-6 h-2 w-2 rounded-full border border-[var(--color-accent)] bg-[var(--color-background-alt)]"
+                    className="absolute -left-[28px] top-6 h-2.5 w-2.5 rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-background-alt)]"
                   />
                   <SpotlightCard className="p-5">
                     <div className="flex flex-wrap items-start justify-between gap-2">
                       <div>
-                        <p className="font-display font-semibold text-heading">{PERSON.degree}</p>
+                        <p className="font-display font-bold text-heading">{PERSON.degree}</p>
                         <p className="text-sm text-muted">{PERSON.university}</p>
                       </div>
                       <span className="font-mono text-xs text-muted">{PERSON.educationPeriod}</span>
@@ -566,57 +718,74 @@ export function HomePage() {
             </div>
 
             <Link to="/experience" className="link-arrow mt-6 inline-flex text-xs">
-              Full timeline & certifications <ArrowRight size={13} />
+              Full timeline &amp; certifications <ArrowRight size={13} />
             </Link>
           </Reveal>
 
-          {/* Currently Exploring — 3 concise themes */}
           <Reveal delay={0.08}>
             <span className="label">Currently Exploring</span>
-            <h2 className="font-display mt-2 text-2xl font-semibold text-heading">
+            <h2 className="font-display mt-2 text-2xl font-bold text-heading">
               Evolving focus areas
             </h2>
 
-            <StaggerGroup stagger={0.095} delay={0.08}>
-              <div className="mt-6 divide-y divide-[var(--color-border)] border-y border-[var(--color-border)]">
-                {EXPLORING_THEMES.map((theme) => (
-                  <StaggerItem key={theme.title} className="py-5">
-                    <h3 className="font-display text-base font-semibold text-heading">
+            <StaggerGroup stagger={0.08} delay={0.06} className="mt-6 space-y-3">
+              {EXPLORING_THEMES.map((theme) => (
+                <StaggerItem key={theme.title}>
+                  <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[0_1px_2px_rgba(17,24,39,0.03)]">
+                    <h3 className="font-display text-base font-bold text-heading">
                       {theme.title}
                     </h3>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted">{theme.detail}</p>
-                  </StaggerItem>
-                ))}
-              </div>
+                  </div>
+                </StaggerItem>
+              ))}
             </StaggerGroup>
           </Reveal>
         </div>
       </section>
 
-      <div className="hairline-gradient" />
-
-      {/* ══ 7. CONTACT INVITATION ═════════════════════════════════════════ */}
-      <section className="py-24">
-        <div className="mx-auto max-w-[1200px] px-6 text-center">
+      {/* ══ 7. DARK-INK CONTRAST CONTACT INVITATION ═══════════════════════ */}
+      <section className="py-20 sm:py-24">
+        <div className="mx-auto max-w-[1200px] px-6">
           <Reveal>
-            <span className="label">Contact</span>
-            <h2 className="type-page mt-4 text-heading">
-              Let&apos;s build something
-              <br />
-              worth engineering.
-            </h2>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <p className="mx-auto mt-5 max-w-md text-body">
-              Open to software engineering internships, AI systems work, and technical collaborations.
-            </p>
-            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <a href={`mailto:${SOCIAL.email}`} className="btn-primary !px-5 text-sm">
-                <Mail size={15} className="shrink-0" /> <span>{SOCIAL.email}</span>
-              </a>
-              <Link to="/contact" className="btn-ghost">
-                Send a message <ArrowRight size={15} className="shrink-0" />
-              </Link>
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#0F172A] px-6 py-16 text-center text-white shadow-2xl sm:px-12 sm:py-20">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute left-1/2 -top-24 h-72 w-[520px] -translate-x-1/2 rounded-full opacity-45 blur-[90px]"
+                style={{ background: 'radial-gradient(circle, #6366F1 0%, transparent 72%)' }}
+              />
+              <div className="relative">
+                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-indigo-300">
+                  Contact
+                </span>
+                <h2 className="font-display mt-4 text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-5xl">
+                  Let&apos;s build something{' '}
+                  <span className="font-serif-editorial font-normal text-indigo-300">
+                    worth engineering.
+                  </span>
+                </h2>
+                <p className="mx-auto mt-5 max-w-md text-sm leading-relaxed text-slate-300 sm:text-base">
+                  Open to software engineering internships, AI systems work, and technical
+                  collaborations.
+                </p>
+                <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+                  <MagneticButton>
+                    <a
+                      href={`mailto:${SOCIAL.email}`}
+                      className="btn-primary !bg-white !text-[#0F172A] hover:!bg-indigo-50"
+                    >
+                      <Mail size={15} className="shrink-0" />
+                      <span>{SOCIAL.email}</span>
+                    </a>
+                  </MagneticButton>
+                  <Link
+                    to="/contact"
+                    className="inline-flex items-center justify-center gap-2 rounded-[10px] border border-white/20 bg-white/5 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-white/40 hover:bg-white/10"
+                  >
+                    Send a message <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>

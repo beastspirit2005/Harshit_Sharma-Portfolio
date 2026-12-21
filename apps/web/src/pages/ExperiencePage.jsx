@@ -19,11 +19,18 @@ import { Reveal, StaggerGroup, StaggerItem } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
 
-const CREDENTIAL_GALLERY = [...CERTIFICATIONS, ...HACKATHONS].map((item) => ({
-  src: item.image,
-  title: item.title,
-  caption: `${item.issuer} · ${item.date}`,
-}));
+const CREDENTIAL_GALLERY = [...CERTIFICATIONS, ...HACKATHONS]
+  .filter((item) => Boolean(item.image))
+  .map((item) => ({
+    id: item.id,
+    src: item.image,
+    title: item.title,
+    caption: `${item.issuer} · ${item.date}`,
+  }));
+
+const GALLERY_INDEX_BY_ID = Object.fromEntries(
+  CREDENTIAL_GALLERY.map((item, idx) => [item.id, idx])
+);
 
 export function ExperiencePage() {
   usePageMeta({
@@ -83,7 +90,7 @@ export function ExperiencePage() {
                     <SpotlightCard className="p-6 sm:p-8">
                       <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                         <div className="flex items-start gap-3">
-                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
+                          <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
                             <Briefcase size={16} />
                           </span>
                           <div>
@@ -97,7 +104,7 @@ export function ExperiencePage() {
                           </div>
                         </div>
 
-                        <span className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-xs text-[var(--color-emerald)]">
+                        <span className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-xs text-[var(--color-emerald)]">
                           <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
                           {PERSON.internship.period}
                         </span>
@@ -106,15 +113,6 @@ export function ExperiencePage() {
                       <p className="mt-4 text-sm leading-relaxed text-body">
                         {PERSON.internship.summary}
                       </p>
-
-                      <div className="mt-5 flex flex-wrap gap-4 border-t border-[var(--color-border)] pt-4">
-                        <Link to="/projects/digital-rakshak" className="link-arrow text-xs">
-                          Digital Rakshak Case Study <ArrowRight size={12} />
-                        </Link>
-                        <Link to="/projects#goalforge-ai" className="link-arrow text-xs">
-                          GoalForge AI <ArrowRight size={12} />
-                        </Link>
-                      </div>
                     </SpotlightCard>
                   </StaggerItem>
 
@@ -128,7 +126,7 @@ export function ExperiencePage() {
                       <SpotlightCard className="p-6">
                         <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                           <div className="flex items-start gap-3">
-                            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
+                            <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
                               <Users size={16} />
                             </span>
                             <div>
@@ -155,7 +153,7 @@ export function ExperiencePage() {
                 <SpotlightCard className="p-6">
                   <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
                     <div className="flex items-start gap-3">
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
+                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] text-accent">
                         <GraduationCap size={16} />
                       </span>
                       <div>
@@ -201,27 +199,47 @@ export function ExperiencePage() {
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {CERTIFICATIONS.map((cert, certIdx) => (
+                  {CERTIFICATIONS.map((cert) => {
+                    const galleryIdx = GALLERY_INDEX_BY_ID[cert.id];
+                    const hasImage = Boolean(cert.image) && galleryIdx !== undefined;
+                    return (
                     <Reveal key={cert.id}>
-                      <article className="flex h-full flex-col overflow-hidden rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)]">
-                        <button
-                          type="button"
-                          className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--color-border)] bg-white p-2"
-                          onClick={() => setLightboxIndex(certIdx)}
-                          aria-label={`Inspect ${cert.title} certificate`}
-                        >
-                          <img
-                            src={cert.image}
-                            alt={`${cert.title} certificate issued by ${cert.issuer}`}
-                            loading="lazy"
-                            className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
-                          />
-                          <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/20 group-hover:opacity-100">
-                            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white shadow">
-                              <ZoomIn size={16} />
+                      <article className="flex h-full flex-col overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)]">
+                        {hasImage ? (
+                          <button
+                            type="button"
+                            className="group relative block aspect-[4/3] w-full overflow-hidden border-b border-[var(--color-border)] bg-white p-2"
+                            onClick={() => setLightboxIndex(galleryIdx)}
+                            aria-label={`Inspect ${cert.title} certificate`}
+                          >
+                            <img
+                              src={cert.image}
+                              alt={`${cert.title} certificate issued by ${cert.issuer}`}
+                              loading="lazy"
+                              className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                            />
+                            <span className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/20 group-hover:opacity-100">
+                              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/75 text-white shadow">
+                                <ZoomIn size={16} />
+                              </span>
                             </span>
-                          </span>
-                        </button>
+                          </button>
+                        ) : (
+                          <div className="flex aspect-[4/3] w-full flex-col items-center justify-center gap-3 border-b border-[var(--color-border)] bg-gradient-to-br from-[#EEF2FF] via-[#FAF9F6] to-[#FEF3C7]/45 p-6 text-center">
+                            <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] text-accent shadow-sm">
+                              <Award size={22} />
+                            </span>
+                            <div className="space-y-1">
+                              <p className="font-mono text-[10px] uppercase tracking-widest text-accent">
+                                Verified Credential
+                              </p>
+                              <p className="font-display text-sm font-semibold text-heading">
+                                {cert.issuer}
+                              </p>
+                              <p className="font-mono text-[10px] text-muted">{cert.date}</p>
+                            </div>
+                          </div>
+                        )}
 
                         <div className="flex flex-1 flex-col justify-between gap-4 p-5">
                           <div>
@@ -255,18 +273,21 @@ export function ExperiencePage() {
                                 Certificate scan attached
                               </span>
                             )}
-                            <button
-                              type="button"
-                              onClick={() => setLightboxIndex(certIdx)}
-                              className="touch-target inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
-                            >
-                              <ZoomIn size={11} /> Preview
-                            </button>
+                            {hasImage && (
+                              <button
+                                type="button"
+                                onClick={() => setLightboxIndex(galleryIdx)}
+                                className="touch-target inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-muted transition-colors hover:text-accent"
+                              >
+                                <ZoomIn size={11} /> Preview
+                              </button>
+                            )}
                           </div>
                         </div>
                       </article>
                     </Reveal>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
 
@@ -279,11 +300,11 @@ export function ExperiencePage() {
                   </span>
                 </div>
                 <div className="space-y-4">
-                  {HACKATHONS.map((h, hIdx) => {
-                    const galleryIdx = CERTIFICATIONS.length + hIdx;
+                  {HACKATHONS.map((h) => {
+                    const galleryIdx = GALLERY_INDEX_BY_ID[h.id];
                     return (
                     <Reveal key={h.id}>
-                      <article className="grid grid-cols-1 overflow-hidden rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)] sm:grid-cols-[210px_1fr]">
+                      <article className="grid grid-cols-1 overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] sm:grid-cols-[210px_1fr]">
                         <button
                           type="button"
                           onClick={() => setLightboxIndex(galleryIdx)}
@@ -308,7 +329,7 @@ export function ExperiencePage() {
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <div className="flex flex-wrap items-center gap-2">
                                 <span
-                                  className={`inline-block rounded-[2px] px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest ${
+                                  className={`inline-block rounded-xl px-2 py-0.5 font-mono text-[9px] uppercase tracking-widest ${
                                     h.category === 'Academic'
                                       ? 'bg-[color-mix(in_srgb,var(--color-emerald)_12%,transparent)] text-[var(--color-emerald)]'
                                       : 'bg-[color-mix(in_srgb,var(--color-accent)_10%,transparent)] text-accent'
@@ -355,7 +376,7 @@ export function ExperiencePage() {
           </div>
 
           {/* Sidebar */}
-          <aside className="space-y-6 lg:sticky lg:top-20">
+          <aside className="space-y-6 lg:sticky lg:top-24">
             <Reveal direction="left">
               <SpotlightCard className="p-6">
                 <span className="label">Engineering Evidence</span>

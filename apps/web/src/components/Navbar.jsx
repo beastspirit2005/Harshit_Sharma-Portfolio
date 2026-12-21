@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, useScroll, useSpring } from 'motion/react';
-import { Command, Menu, X } from 'lucide-react';
+import { Command, Menu, Terminal, X } from 'lucide-react';
 import { EASE_EDITORIAL, SPRING_SNAPPY } from '../animations/presets.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { to: '/contact', label: 'Contact' },
 ];
 
-export function Navbar({ onOpenPalette }) {
+export function Navbar({ onOpenPalette, onOpenTerminal }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { pathname } = useLocation();
@@ -27,7 +27,7 @@ export function Navbar({ onOpenPalette }) {
   });
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => setScrolled(window.scrollY > 14);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
@@ -58,93 +58,113 @@ export function Navbar({ onOpenPalette }) {
   const resumeActive = pathname === '/resume';
 
   return (
-    <header
-      role="banner"
-      className={`fixed inset-x-0 top-0 z-50 bg-header-glass transition-[border-color,box-shadow,background-color] duration-200 ${
-        scrolled
-          ? 'border-b border-[var(--color-border)] shadow-sm'
-          : 'border-b border-[var(--color-border)]/60'
-      }`}
-    >
-      {/* Top scroll progress indicator */}
+    <header role="banner" className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      {/* Ultra-thin scroll progress bar anchored to viewport top */}
       {!reduced && (
         <motion.div
           style={{ scaleX }}
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-[var(--color-accent)]"
+          className="pointer-events-none fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-[var(--color-accent)]"
           aria-hidden="true"
         />
       )}
 
-      <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-6">
-        {/* Custom editorial wordmark */}
+      {/* Floating glassmorphic pill navbar */}
+      <div
+        className={`mx-auto flex h-13 max-w-[1060px] items-center justify-between rounded-full border bg-header-glass px-4 transition-all duration-200 sm:px-5 ${
+          scrolled
+            ? 'border-[var(--color-border-strong)] shadow-[var(--shadow-pill)]'
+            : 'border-[var(--color-border)] shadow-[0_2px_12px_-4px_rgba(17,24,39,0.06)]'
+        }`}
+      >
+        {/* Editorial wordmark */}
         <Link
           to="/"
-          className="font-display text-[1.2rem] font-bold tracking-[-0.04em] text-heading transition-opacity duration-150 hover:opacity-80"
+          className="flex items-center gap-2 font-display text-[1.15rem] font-extrabold tracking-[-0.04em] text-heading transition-opacity duration-150 hover:opacity-80"
           aria-label="Harshit Sharma — Home"
         >
-          H<span className="text-accent">.</span>
+          <span>
+            H<span className="text-accent">.</span>
+          </span>
         </Link>
 
-        {/* Desktop navigation */}
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-7">
+        {/* Desktop navigation with sliding filled pill */}
+        <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map(({ to, label }) => {
             const active = isNavActive(to);
             return (
               <Link
                 key={to}
                 to={to}
-                className={`relative py-1 font-body text-sm transition-colors duration-150 ${
+                className={`relative rounded-full px-3.5 py-1.5 font-body text-sm transition-colors duration-150 ${
                   active
                     ? 'font-semibold text-heading'
-                    : 'nav-hover-underline font-medium text-muted hover:text-heading'
+                    : 'font-medium text-muted hover:text-heading'
                 }`}
               >
-                {label}
                 {active && (
                   <motion.span
                     layoutId={reduced ? undefined : 'nav-active-pill'}
                     transition={SPRING_SNAPPY}
-                    className="absolute inset-x-0 -bottom-1 h-[2px] rounded-full bg-[var(--color-accent)]"
+                    className="absolute inset-0 -z-10 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[0_1px_3px_rgba(17,24,39,0.06)]"
                   />
                 )}
+                {label}
               </Link>
             );
           })}
         </nav>
 
-        {/* Quiet utility actions + subtle Resume text CTA */}
-        <div className="hidden md:flex items-center gap-4">
+        {/* Utility actions: Resume, Terminal, Command Palette */}
+        <div className="hidden items-center gap-1.5 md:flex">
           <Link
             to="/resume"
-            className={`text-xs font-mono uppercase tracking-[0.14em] transition-colors ${
-              resumeActive ? 'text-accent font-medium' : 'text-muted hover:text-heading'
+            className={`rounded-full px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.1em] transition-colors ${
+              resumeActive
+                ? 'bg-[var(--color-accent-tint)] text-accent'
+                : 'text-muted hover:bg-[var(--color-surface-subtle)] hover:text-heading'
             }`}
           >
             Resume ↗
           </Link>
 
-          <span className="h-3.5 w-px bg-[var(--color-border)]" aria-hidden="true" />
+          <button
+            type="button"
+            onClick={onOpenTerminal}
+            aria-label="Open interactive terminal (Ctrl+J)"
+            title="Interactive terminal (Ctrl+J)"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-transparent text-muted transition-colors hover:border-[var(--color-border)] hover:bg-[var(--color-surface)] hover:text-heading"
+          >
+            <Terminal size={14} />
+          </button>
 
           <button
             type="button"
             onClick={onOpenPalette}
             aria-label="Quick navigation command palette (Ctrl+K)"
             title="Quick navigation (Ctrl+K)"
-            className="inline-flex items-center gap-1 rounded-sm px-1.5 py-1 font-mono text-[11px] text-muted transition-colors hover:bg-[var(--color-bg-deep)] hover:text-heading"
+            className="inline-flex h-8 items-center gap-1 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 font-mono text-[11px] text-muted transition-colors hover:border-[var(--color-border-strong)] hover:text-heading"
           >
-            <Command size={12} />
+            <Command size={11} />
             <span>K</span>
           </button>
         </div>
 
         {/* Mobile menu button */}
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center gap-1 md:hidden">
+          <button
+            type="button"
+            onClick={onOpenTerminal}
+            aria-label="Open interactive terminal"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-heading"
+          >
+            <Terminal size={17} />
+          </button>
           <button
             type="button"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"
-            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-sm text-muted hover:text-heading"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full text-muted hover:text-heading"
             onClick={() => setOpen((v) => !v)}
           >
             {open ? <X size={19} /> : <Menu size={19} />}
@@ -152,32 +172,34 @@ export function Navbar({ onOpenPalette }) {
         </div>
       </div>
 
-      {/* Animated mobile drawer */}
+      {/* Animated floating mobile drawer */}
       <AnimatePresence>
         {open && (
           <motion.div
             id="mobile-menu"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0, y: -8, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.2, ease: EASE_EDITORIAL }}
-            className="overflow-hidden border-b border-[var(--color-border)] bg-header-glass md:hidden"
+            className="mx-auto mt-2 max-w-[1060px] overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-header-glass shadow-[var(--shadow-pill)] md:hidden"
           >
-            <nav aria-label="Mobile primary" className="flex flex-col gap-3.5 px-6 pb-6 pt-4">
+            <nav aria-label="Mobile primary" className="flex flex-col gap-1 p-3">
               {NAV_LINKS.map(({ to, label }, idx) => {
                 const active = isNavActive(to);
                 return (
                   <motion.div
                     key={to}
-                    initial={{ opacity: 0, x: -8 }}
+                    initial={{ opacity: 0, x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: idx * 0.035, duration: 0.18 }}
+                    transition={{ delay: idx * 0.03, duration: 0.16 }}
                   >
                     <Link
                       to={to}
                       onClick={() => setOpen(false)}
-                      className={`block py-2.5 text-base ${
-                        active ? 'font-semibold text-accent' : 'text-body hover:text-heading'
+                      className={`block rounded-xl px-4 py-2.5 text-base transition-colors ${
+                        active
+                          ? 'bg-[var(--color-accent-tint)] font-semibold text-accent'
+                          : 'text-body hover:bg-[var(--color-surface-subtle)] hover:text-heading'
                       }`}
                     >
                       {label}
@@ -186,11 +208,11 @@ export function Navbar({ onOpenPalette }) {
                 );
               })}
 
-              <div className="mt-2 flex items-center justify-between border-t border-[var(--color-border)] pt-4">
+              <div className="mt-2 flex items-center justify-between border-t border-[var(--color-border)] px-3 pt-3 pb-1">
                 <Link
                   to="/resume"
                   onClick={() => setOpen(false)}
-                  className="font-mono text-xs uppercase tracking-widest text-accent"
+                  className="font-mono text-xs font-medium uppercase tracking-widest text-accent"
                 >
                   Resume ↗
                 </Link>
@@ -200,7 +222,7 @@ export function Navbar({ onOpenPalette }) {
                     setOpen(false);
                     onOpenPalette();
                   }}
-                  className="inline-flex items-center gap-1.5 font-mono text-xs text-muted hover:text-heading"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-1 font-mono text-xs text-muted hover:text-heading"
                 >
                   <Command size={12} /> Search
                 </button>

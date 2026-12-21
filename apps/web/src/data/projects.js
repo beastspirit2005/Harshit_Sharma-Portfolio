@@ -330,6 +330,17 @@ export const EXPLORING_THEMES = [
 
 export const CERTIFICATIONS = [
   {
+    id: 'internshala-ai-selection',
+    title: 'Artificial Intelligence (AI) Internship — Certificate of Selection',
+    issuer: 'She Can Foundation / Internshala',
+    date: 'Dec 2026',
+    description:
+      'Certificate of Selection for securing an Artificial Intelligence (AI) internship at She Can Foundation through Internshala (Certificate No: asvdzl736cc).',
+    verifyUrl: 'https://internshala.com/student/certificate/348653996/7i4t4vvbxsl',
+    image: '/assets/certs/internshala-she-can-ai.jpg',
+    category: 'AI',
+  },
+  {
     id: 'google-ai',
     title: 'Google AI Professional Certificate',
     issuer: 'Google / Coursera',

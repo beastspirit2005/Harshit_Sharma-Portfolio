@@ -13,6 +13,7 @@ import {
   Linkedin,
   Mail,
   Search,
+  Terminal,
   User,
   Briefcase,
 } from 'lucide-react';
@@ -20,7 +21,7 @@ import { EASE_EDITORIAL } from '../animations/presets.js';
 import { SOCIAL } from '../data/projects.js';
 
 /** Global Ctrl+K / Cmd+K quick navigation & action command palette. */
-export function CommandPalette({ isOpen, onClose }) {
+export function CommandPalette({ isOpen, onClose, onOpenTerminal }) {
   const navigate = useNavigate();
   const [query, setQuery] = useState('');
   const [selected, setSelected] = useState(0);
@@ -41,6 +42,17 @@ export function CommandPalette({ isOpen, onClose }) {
       { id: 'experience', label: 'Go to Experience', group: 'Pages', icon: Briefcase, run: () => navigate('/experience') },
       { id: 'resume', label: 'Go to Resume', group: 'Pages', icon: FileText, run: () => navigate('/resume') },
       { id: 'contact', label: 'Go to Contact', group: 'Pages', icon: Mail, run: () => navigate('/contact') },
+      ...(onOpenTerminal
+        ? [
+            {
+              id: 'terminal',
+              label: 'Open Interactive Terminal (Ctrl+J)',
+              group: 'Actions',
+              icon: Terminal,
+              run: () => onOpenTerminal(),
+            },
+          ]
+        : []),
       {
         id: 'copy-email',
         label: copied ? `Copied ${SOCIAL.email}` : `Copy Email (${SOCIAL.email})`,
@@ -68,7 +80,7 @@ export function CommandPalette({ isOpen, onClose }) {
         run: () => window.open(SOCIAL.linkedin, '_blank', 'noopener,noreferrer'),
       },
     ],
-    [navigate, copied]
+    [navigate, copied, onOpenTerminal]
   );
 
   const filtered = useMemo(() => {
@@ -130,7 +142,7 @@ export function CommandPalette({ isOpen, onClose }) {
             exit={{ opacity: 0, scale: 0.97, y: -8 }}
             transition={{ duration: 0.18, ease: EASE_EDITORIAL }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg overflow-hidden rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-surface-solid)] shadow-2xl"
+            className="w-full max-w-lg overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-solid)] shadow-2xl"
           >
             {/* Search input */}
             <div className="flex items-center gap-3 border-b border-[var(--color-border)] px-4 py-3.5">
@@ -143,7 +155,7 @@ export function CommandPalette({ isOpen, onClose }) {
                 placeholder="Type a page, case study, or action…"
                 className="w-full bg-transparent text-sm text-heading placeholder:text-muted focus:outline-none"
               />
-              <kbd className="rounded-sm border border-[var(--color-border)] px-1.5 py-0.5 font-mono text-[10px] text-muted">
+              <kbd className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-muted">
                 ESC
               </kbd>
             </div>
@@ -167,7 +179,7 @@ export function CommandPalette({ isOpen, onClose }) {
                         item.run();
                         if (!item.keepOpen) onClose();
                       }}
-                      className={`relative flex w-full items-center justify-between rounded-sm px-3 py-2.5 text-left text-sm transition-colors ${
+                      className={`relative flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-sm transition-colors ${
                         active
                           ? 'bg-[var(--color-accent-soft)] text-heading'
                           : 'text-body hover:text-heading'

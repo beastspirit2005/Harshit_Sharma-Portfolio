@@ -49,7 +49,7 @@ export function EngineeringInterestsMap() {
     <div className="grid grid-cols-1 gap-8 lg:grid-cols-[360px_1fr] lg:items-start">
       {/* Left: Restrained technical node illustration + selector buttons */}
       <div className="space-y-4">
-        <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+        <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4 shadow-[var(--shadow-card)]">
           <svg
             viewBox="0 0 360 240"
             className="w-full"
@@ -110,7 +110,7 @@ export function EngineeringInterestsMap() {
                     y="-22"
                     width="152"
                     height="44"
-                    rx="2"
+                    rx="8"
                     fill={isSelected ? 'var(--color-accent-soft)' : 'var(--color-surface)'}
                     stroke={isSelected ? 'var(--color-accent)' : 'var(--color-border-strong)'}
                     strokeWidth={isSelected ? 1.5 : 1}
@@ -155,9 +155,9 @@ export function EngineeringInterestsMap() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setSelectedId(domain.id)}
                 onKeyDown={(e) => handleTabKeyDown(e, idx)}
-                className={`relative min-h-[44px] overflow-hidden rounded-[2px] border px-3 py-2.5 text-left font-body text-xs font-medium transition-colors duration-150 touch-manipulation ${
+                className={`relative min-h-[44px] overflow-hidden rounded-xl border px-3 py-2.5 text-left font-body text-xs font-medium transition-colors duration-150 touch-manipulation ${
                   isSelected
-                    ? 'border-accent text-heading'
+                    ? 'border-[var(--color-accent)] text-heading shadow-sm'
                     : 'border-[var(--color-border)] bg-[var(--color-surface)] text-muted hover:border-[var(--color-border-strong)] hover:text-heading'
                 }`}
               >
@@ -185,7 +185,7 @@ export function EngineeringInterestsMap() {
       </div>
 
       {/* Right: Stable-height detail container with exit/enter crossfade and staggered tags */}
-      <div className="card flex min-h-[280px] flex-col justify-between rounded-[2px] p-6 sm:min-h-[292px] sm:p-8">
+      <div className="card flex min-h-[280px] flex-col justify-between rounded-2xl p-6 sm:min-h-[292px] sm:p-8">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={active.id}

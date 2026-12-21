@@ -37,7 +37,7 @@ function TabbedGallery({ gallery, activeIdx, onSelect, onExpand }) {
               role="tab"
               aria-selected={active}
               onClick={() => onSelect(idx)}
-              className={`rounded-sm border px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
+              className={`rounded-full border px-3 py-1 font-mono text-[10px] uppercase tracking-wider transition-colors ${
                 active
                   ? 'border-accent bg-[var(--color-accent-soft)] text-heading'
                   : 'border-[var(--color-border)] bg-[var(--color-bg-deep)] text-muted hover:text-heading'
@@ -141,7 +141,7 @@ export function ProjectsPage() {
                 key={f}
                 type="button"
                 onClick={() => setFilter(f)}
-                className={`rounded-[2px] border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+                className={`rounded-xl border px-3 py-1.5 font-mono text-[11px] transition-colors ${
                   active
                     ? 'border-accent bg-[var(--color-accent-soft)] text-heading'
                     : 'border-[var(--color-border)] bg-[var(--color-surface)] text-muted hover:text-heading'
@@ -240,7 +240,7 @@ export function ProjectsPage() {
                 </div>
 
                 {/* Collapsible honest caveats */}
-                <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+                <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
                   <button
                     type="button"
                     onClick={() => setCaveatsOpen((v) => !v)}

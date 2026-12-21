@@ -1,5 +1,6 @@
 /** Shared Framer Motion physics, curves, and reusable variants. */
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
+export const EASE_CURTAIN = [0.76, 0, 0.24, 1];
 
 export const DURATION = {
   fast: 0.3,
@@ -9,20 +10,20 @@ export const DURATION = {
 };
 
 export const HERO_TIMING = {
-  eyebrowDelay: 0,
-  eyebrowDuration: 0.3,
-  headlineDelay: 0.08,
-  headlineDuration: 0.54,
-  subheadlineDelay: 0.18,
-  subheadlineDuration: 0.4,
-  bodyDelay: 0.24,
+  eyebrowDelay: 0.04,
+  eyebrowDuration: 0.34,
+  headlineDelay: 0.1,
+  headlineDuration: 0.58,
+  subheadlineDelay: 0.2,
+  subheadlineDuration: 0.44,
+  bodyDelay: 0.28,
   bodyDuration: 0.4,
-  ctaDelay: 0.3,
-  ctaDuration: 0.34,
+  ctaDelay: 0.34,
+  ctaDuration: 0.36,
   ctaStagger: 0.08,
-  metaDelay: 0.44,
-  metaDuration: 0.3,
-  visualDelay: 0.12,
+  metaDelay: 0.46,
+  metaDuration: 0.34,
+  visualDelay: 0.16,
 };
 
 export const SPRING_SNAPPY = {
@@ -30,6 +31,13 @@ export const SPRING_SNAPPY = {
   stiffness: 380,
   damping: 32,
   mass: 0.85,
+};
+
+export const SPRING_MAGNETIC = {
+  type: 'spring',
+  stiffness: 260,
+  damping: 20,
+  mass: 0.4,
 };
 
 export const VIEWPORT_DEFAULT = {
@@ -66,15 +74,15 @@ export const staggerItem = {
 };
 
 export const pageVariants = {
-  initial: { opacity: 0, y: 8 },
+  initial: { opacity: 0, y: 10 },
   animate: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.2, ease: EASE_EDITORIAL },
+    transition: { duration: 0.26, ease: EASE_EDITORIAL },
   },
   exit: {
     opacity: 0,
-    y: -4,
-    transition: { duration: 0.12, ease: 'easeIn' },
+    y: -6,
+    transition: { duration: 0.14, ease: 'easeIn' },
   },
 };

@@ -20,6 +20,7 @@ import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
+import { SectionMinimap } from '../components/SectionMinimap.jsx';
 
 const TOC = [
   { id: 'overview', label: '01 · Overview & Attribution' },
@@ -155,6 +156,7 @@ export function DigitalRakshakCaseStudy() {
 
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-16 sm:py-20">
+      <SectionMinimap sections={TOC.map((s) => ({ id: s.id, label: s.label.replace(/^\d+\s*·\s*/, '') }))} />
       <Link
         to="/projects"
         className="mb-8 inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-accent"
@@ -166,7 +168,7 @@ export function DigitalRakshakCaseStudy() {
       <Reveal className="border-b border-[var(--color-border)] pb-10">
         <div className="flex flex-wrap items-center gap-3">
           <span className="label">Engineering Case Study</span>
-          <span className="inline-flex items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-0.5 font-mono text-[10px] text-body">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] px-3 py-0.5 font-mono text-[10px] text-body shadow-sm">
             <Users size={11} className="text-accent" /> {featured?.teamSize}
           </span>
         </div>
@@ -230,7 +232,7 @@ export function DigitalRakshakCaseStudy() {
               authorization hooks in minutes. Treating those steps as disconnected forms slows
               response and fragments evidence custody.
             </p>
-            <div className="rounded-sm border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+            <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
               <p className="font-mono text-[11px] uppercase tracking-wider text-accent">
                 Individual Contribution ({featured?.repoMeta.language})
               </p>
@@ -274,7 +276,7 @@ export function DigitalRakshakCaseStudy() {
                       key={layer.id}
                       type="button"
                       onClick={() => setActiveLayerId(layer.id)}
-                      className={`relative flex items-center justify-between rounded-sm border px-4 py-3 text-left transition-colors ${
+                      className={`relative flex items-center justify-between rounded-lg border px-4 py-3 text-left transition-colors ${
                         active
                           ? 'border-accent bg-[var(--color-accent-soft)] text-heading'
                           : 'border-[var(--color-border)] bg-[var(--color-surface)] text-muted hover:text-heading'
@@ -354,7 +356,7 @@ export function DigitalRakshakCaseStudy() {
                 </label>
 
                 <span
-                  className="inline-flex w-fit items-center gap-2 rounded-sm border px-3 py-1 font-mono text-xs font-semibold shrink-0"
+                  className="inline-flex w-fit items-center gap-2 rounded-lg border px-3 py-1 font-mono text-xs font-semibold shrink-0"
                   style={{
                     borderColor: matchedTier.color,
                     color: matchedTier.color,
@@ -383,7 +385,7 @@ export function DigitalRakshakCaseStudy() {
                       key={t.tier}
                       type="button"
                       onClick={() => setRiskScore(Math.round((t.minScore + t.maxScore) / 2))}
-                      className={`rounded-[2px] border p-2.5 text-left transition-all ${
+                      className={`rounded-xl border p-2.5 text-left transition-all ${
                         active
                           ? 'bg-[var(--color-surface-hover)] shadow-sm'
                           : 'border-[var(--color-border)] bg-[var(--color-bg-deep)] opacity-65 hover:opacity-100'
@@ -479,7 +481,7 @@ export function DigitalRakshakCaseStudy() {
                       key={s.code}
                       type="button"
                       onClick={() => setActiveStageIdx(idx)}
-                      className={`rounded-sm border p-2.5 text-left transition-colors ${
+                      className={`rounded-lg border p-2.5 text-left transition-colors ${
                         selected
                           ? 'border-accent bg-[var(--color-accent-soft)]'
                           : passed
@@ -501,14 +503,14 @@ export function DigitalRakshakCaseStudy() {
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.16, ease: EASE_EDITORIAL }}
-                className="mt-5 flex flex-col justify-between gap-4 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-4 sm:flex-row sm:items-center"
+                className="mt-5 flex flex-col justify-between gap-4 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-4 sm:flex-row sm:items-center"
               >
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="font-mono text-xs font-semibold text-accent">
                       {currentStage.stage} · {currentStage.code}
                     </span>
-                    <span className="rounded-sm border border-[var(--color-border)] px-2 py-0.5 font-mono text-[10px] text-muted">
+                    <span className="rounded-lg border border-[var(--color-border)] px-2 py-0.5 font-mono text-[10px] text-muted">
                       {currentStage.actor}
                     </span>
                   </div>

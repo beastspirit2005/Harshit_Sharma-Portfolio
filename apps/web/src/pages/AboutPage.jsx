@@ -159,12 +159,12 @@ export function AboutPage() {
         </div>
 
         {/* Restraint editorial sidebar */}
-        <aside className="space-y-6 lg:sticky lg:top-20">
+        <aside className="space-y-6 lg:sticky lg:top-24">
           <Reveal direction="left">
             <PortraitFrame variant="card" subtitle={PERSON.university} status="HKRM.Labs" />
           </Reveal>
 
-          <div className="divide-y divide-[var(--color-border)] rounded-sm border border-[var(--color-border)] bg-[var(--color-surface)] px-5">
+          <div className="divide-y divide-[var(--color-border)] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-5 shadow-[var(--shadow-card)]">
             <div className="py-4">
               <span className="label">Education</span>
               <p className="mt-2 font-display text-sm font-semibold text-heading">

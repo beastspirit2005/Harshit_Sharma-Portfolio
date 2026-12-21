@@ -12,7 +12,7 @@ import { PortraitFrame } from '../components/PortraitFrame.jsx';
 const FIELD_DEFAULTS = { name: '', email: '', subject: '', message: '', website: '' };
 
 const inputClass =
-  'w-full rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 py-3 font-body text-sm text-heading placeholder:text-muted/65 transition-colors duration-150 focus:border-accent focus:outline-none';
+  'w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-4 py-3 font-body text-sm text-heading placeholder:text-muted/65 transition-colors duration-150 focus:border-[var(--color-accent)] focus:bg-[var(--color-surface)] focus:outline-none';
 
 function FormField({ label, id, error, children }) {
   return (
@@ -268,7 +268,7 @@ export function ContactPage() {
               </div>
 
               <div className="mt-5 space-y-4">
-                <div className="flex items-center justify-between gap-2 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2.5 transition-colors duration-150 hover:border-[var(--color-border-strong)]">
+                <div className="flex items-center justify-between gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-2.5 transition-colors duration-150 hover:border-[var(--color-border-strong)]">
                   <a
                     href={`mailto:${SOCIAL.email}`}
                     className="flex min-w-0 items-center gap-2 text-[11px] font-mono text-body transition-colors duration-150 hover:text-accent sm:text-xs"
@@ -280,7 +280,7 @@ export function ContactPage() {
                     type="button"
                     onClick={copyEmail}
                     aria-label={copied ? 'Email address copied' : 'Copy email address'}
-                    className="touch-target shrink-0 rounded-[2px] p-1 text-muted transition-colors duration-150 hover:bg-[var(--color-accent-soft)] hover:text-accent"
+                    className="touch-target shrink-0 rounded-xl p-1 text-muted transition-colors duration-150 hover:bg-[var(--color-accent-soft)] hover:text-accent"
                   >
                     <AnimatePresence mode="wait" initial={false}>
                       {copied ? (

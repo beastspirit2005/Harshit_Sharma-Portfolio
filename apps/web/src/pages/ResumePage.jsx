@@ -40,7 +40,7 @@ export function ResumePage() {
                   <p className="mt-0.5 font-mono text-[11px] text-muted">{PERSON.location}</p>
                 </div>
               </div>
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-emerald)]">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-emerald)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
                 PDF Available
               </span>
@@ -61,7 +61,7 @@ export function ResumePage() {
                   Experience &amp; Leadership
                 </span>
                 <div className="mt-2 space-y-2.5">
-                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-display text-sm font-semibold text-heading">
                         {PERSON.internship.role} — {PERSON.internship.company}
@@ -79,7 +79,7 @@ export function ResumePage() {
                   {LEADERSHIP.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5"
+                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-display text-sm font-semibold text-heading">
@@ -99,7 +99,7 @@ export function ResumePage() {
                   Selected Projects
                 </span>
                 <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                     <p className="font-display text-sm font-semibold text-heading">
                       Digital Rakshak
                     </p>
@@ -113,7 +113,7 @@ export function ResumePage() {
                       Case Study <ArrowRight size={11} />
                     </Link>
                   </div>
-                  <div className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                     <p className="font-display text-sm font-semibold text-heading">GoalForge AI</p>
                     <p className="mt-1 font-mono text-[10px] text-muted">
                       Next.js 16 · FastAPI · PostgreSQL 16 · Gemini + Ollama
@@ -133,7 +133,7 @@ export function ResumePage() {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
                   Technical Skills
                 </span>
-                <div className="mt-2 space-y-1.5 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                <div className="mt-2 space-y-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                   {Object.entries(SKILLS).map(([group, list]) => (
                     <p key={group} className="font-mono text-[11px] leading-relaxed text-body">
                       <span className="text-heading">{group}:</span>{' '}
@@ -148,7 +148,7 @@ export function ResumePage() {
                 <span className="font-mono text-[10px] uppercase tracking-widest text-accent">
                   Education
                 </span>
-                <div className="mt-2 rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                <div className="mt-2 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-display text-sm font-semibold text-heading">
                       {PERSON.degree}
@@ -179,24 +179,28 @@ export function ResumePage() {
                   {CERTIFICATIONS.map((cert) => (
                     <span
                       key={cert.id}
-                      className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-muted"
+                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-muted"
                     >
                       {cert.issuer.split(' / ')[0]} —{' '}
-                      {cert.id === 'google-ai'
-                        ? 'Google AI Professional'
-                        : cert.id === 'nvidia-ml'
-                          ? 'Fundamentals of ML'
-                          : cert.id === 'ibm-python'
-                            ? 'Python for Data Science & AI'
-                            : cert.id === 'oracle-db'
-                              ? 'Database Foundations'
-                              : 'Python for OOP'}
+                      {cert.id === 'internshala-ai-selection'
+                        ? 'AI Internship Selection'
+                        : cert.id === 'google-ai'
+                          ? 'Google AI Professional'
+                          : cert.id === 'nvidia-ml'
+                            ? 'Fundamentals of ML'
+                            : cert.id === 'ibm-python'
+                              ? 'Python for Data Science & AI'
+                              : cert.id === 'oracle-db'
+                                ? 'Database Foundations'
+                                : cert.id === 'packt-oop'
+                                  ? 'Python for OOP'
+                                  : cert.title}
                     </span>
                   ))}
-                  <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                  <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
                     SEA Award 2026
                   </span>
-                  <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                  <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
                     IIC 2.0 (Round 3) · IIC 3.0 · Xypher Top 15
                   </span>
                 </div>
@@ -206,14 +210,14 @@ export function ResumePage() {
         </Reveal>
 
         {/* Action Sidebar — kept compact so lg:sticky never exceeds 900px viewport */}
-        <aside className="space-y-6 lg:sticky lg:top-20">
+        <aside className="space-y-6 lg:sticky lg:top-24">
           <Reveal delay={0.08}>
             <SpotlightCard className="p-6 sm:p-8">
               <div className="flex items-start justify-between gap-4">
-                <div className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
                   <FileText size={19} className="text-accent" />
                 </div>
-                <span className="rounded-[2px] border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
                   1 Page · PDF
                 </span>
               </div>

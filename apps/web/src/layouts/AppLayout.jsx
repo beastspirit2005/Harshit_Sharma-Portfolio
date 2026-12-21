@@ -5,6 +5,7 @@ import { Navbar } from '../components/Navbar.jsx';
 import { Footer } from '../components/Footer.jsx';
 import { Backdrop } from '../components/Backdrop.jsx';
 import { CommandPalette } from '../components/CommandPalette.jsx';
+import { TerminalDrawer } from '../components/TerminalDrawer.jsx';
 import { pageVariants } from '../animations/presets.js';
 import { useReducedMotion } from '../hooks/useReducedMotion.js';
 
@@ -20,14 +21,20 @@ export function AppLayout() {
   const location = useLocation();
   const outlet = useOutlet();
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
   const reduced = useReducedMotion();
 
-  /* Global Cmd+K / Ctrl+K shortcut */
+  /* Global Cmd+K / Ctrl+K (palette) & Ctrl+J (terminal) shortcuts */
   useEffect(() => {
     const onKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setTerminalOpen(false);
         setPaletteOpen((prev) => !prev);
+      } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'j') {
+        e.preventDefault();
+        setPaletteOpen(false);
+        setTerminalOpen((prev) => !prev);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -38,10 +45,21 @@ export function AppLayout() {
     <div className="relative flex min-h-screen flex-col bg-canvas text-body">
       <Backdrop />
       <ScrollToTop />
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} />
-      <CommandPalette isOpen={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <Navbar
+        onOpenPalette={() => setPaletteOpen(true)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+      />
+      <CommandPalette
+        isOpen={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenTerminal={() => setTerminalOpen(true)}
+      />
+      <TerminalDrawer
+        isOpen={terminalOpen}
+        onClose={() => setTerminalOpen(false)}
+      />
 
-      <main id="main-content" className="relative z-10 flex-1 pt-14">
+      <main id="main-content" className="relative z-10 flex-1 pt-20 sm:pt-24">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
@@ -55,7 +73,7 @@ export function AppLayout() {
         </AnimatePresence>
       </main>
 
-      <Footer />
+      <Footer onOpenTerminal={() => setTerminalOpen(true)} />
     </div>
   );
 }

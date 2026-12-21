@@ -1,6 +1,9 @@
+import { useCallback } from 'react';
+
 /**
- * Restrained Neo-Swiss surface panel using subtle 1px hairline border elevation.
- * Keeps component API compatibility while eliminating decorative glow effects.
+ * Warm editorial surface card with layered elevation and a subtle
+ * cursor-tracking light spotlight updated directly via CSS variables
+ * (zero React re-renders on pointer move).
  */
 export function SpotlightCard({
   as: Tag = 'div',
@@ -9,10 +12,18 @@ export function SpotlightCard({
   hoverLift = false,
   ...rest
 }) {
+  const handlePointerMove = useCallback((e) => {
+    if (e.pointerType !== 'mouse') return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  }, []);
+
   return (
     <Tag
-      className={`card rounded-[2px] hover:border-[var(--color-border-strong)] ${
-        hoverLift ? 'hover:-translate-y-0.5' : ''
+      onPointerMove={handlePointerMove}
+      className={`card spotlight-card overflow-hidden hover:border-[var(--color-border-strong)] hover:shadow-[var(--shadow-card-hover)] ${
+        hoverLift ? 'hover:-translate-y-1' : ''
       } ${className}`}
       {...rest}
     >

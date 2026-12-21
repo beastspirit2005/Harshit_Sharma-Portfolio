@@ -11,7 +11,7 @@
       content="Harshit Sharma — Software Engineer building practical applications across AI systems, security, and backend engineering. Flagship project: Digital Rakshak."
     />
     <meta name="author" content="Harshit Sharma" />
-    <meta name="theme-color" content="#F8FAFC" />
+    <meta name="theme-color" content="#FAF9F6" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -38,15 +38,44 @@
     <!-- Canonical -->
     <link rel="canonical" href="https://harshit-portfolio-eight-gamma.vercel.app/" />
 
-    <!-- Google Fonts — Plus Jakarta Sans + DM Sans + IBM Plex Mono -->
+    <!-- Google Fonts — Plus Jakarta Sans + Instrument Serif + DM Sans + IBM Plex Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Critical pre-CSS styles to prevent FOUC on initial load -->
+    <style>
+      html, body { background-color: #FAF9F6; }
+      .skip-link {
+        position: fixed;
+        top: 16px;
+        left: 16px;
+        z-index: 200;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: #4F46E5;
+        color: #FFFFFF;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transform: translateY(-200%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .skip-link:focus {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+        outline: 2px solid #111827;
+        outline-offset: 2px;
+      }
+    </style>
 
     <!-- Structured JSON-LD Schema -->
     <script type="application/ld+json">
@@ -87,10 +116,7 @@
     </script>
   </head>
   <body>
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-[#3B82F6] focus:px-4 focus:py-2 focus:text-white"
-    >
+    <a href="#main-content" class="skip-link">
       Skip to main content
     </a>
     <div id="root"></div>

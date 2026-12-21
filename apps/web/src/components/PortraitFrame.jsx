@@ -1,9 +1,7 @@
 import { SpotlightCard } from './SpotlightCard.jsx';
 
 /**
- * Editorial studio portrait component preserving original photo fidelity.
- * Uses corner registration marks and soft edge vignette so the bright studio
- * backdrop reads cleanly against both dark slate and light paper surfaces.
+ * Editorial studio portrait component using theme variables & soft radii.
  */
 export function PortraitFrame({
   variant = 'card',
@@ -14,7 +12,7 @@ export function PortraitFrame({
   if (variant === 'avatar') {
     return (
       <div className={`relative inline-flex shrink-0 items-center ${className}`}>
-        <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-[var(--color-accent)]/60 bg-white shadow-sm">
+        <div className="h-12 w-12 overflow-hidden rounded-full border-2 border-[var(--color-accent)]/50 bg-white shadow-sm">
           <img
             src="/assets/harshit-portrait.jpg"
             alt="Harshit Sharma"
@@ -22,7 +20,7 @@ export function PortraitFrame({
           />
         </div>
         <span
-          className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--color-surface-solid)] bg-[#10B981]"
+          className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full border-2 border-[var(--color-surface-solid)] bg-[var(--color-emerald)]"
           title="Active"
         />
       </div>
@@ -30,15 +28,15 @@ export function PortraitFrame({
   }
 
   return (
-    <SpotlightCard className={`group p-3 ${className}`}>
-      <div className="relative overflow-hidden rounded-sm border border-[var(--color-border)] bg-[#F1F5F9]">
-        {/* Architectural electric-blue corner brackets */}
-        <span className="pointer-events-none absolute left-2 top-2 z-10 h-3 w-3 border-l-2 border-t-2 border-[#3B82F6]/70" />
-        <span className="pointer-events-none absolute right-2 top-2 z-10 h-3 w-3 border-r-2 border-t-2 border-[#3B82F6]/70" />
-        <span className="pointer-events-none absolute bottom-2 left-2 z-10 h-3 w-3 border-b-2 border-l-2 border-[#3B82F6]/70" />
-        <span className="pointer-events-none absolute bottom-2 right-2 z-10 h-3 w-3 border-b-2 border-r-2 border-[#3B82F6]/70" />
+    <SpotlightCard className={`group p-3.5 ${className}`}>
+      <div className="relative overflow-hidden rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)]">
+        {/* Subtle indigo corner brackets */}
+        <span className="pointer-events-none absolute left-2.5 top-2.5 z-10 h-3.5 w-3.5 rounded-tl-sm border-l-2 border-t-2 border-[var(--color-accent)]/60" />
+        <span className="pointer-events-none absolute right-2.5 top-2.5 z-10 h-3.5 w-3.5 rounded-tr-sm border-r-2 border-t-2 border-[var(--color-accent)]/60" />
+        <span className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-3.5 w-3.5 rounded-bl-sm border-b-2 border-l-2 border-[var(--color-accent)]/60" />
+        <span className="pointer-events-none absolute bottom-2.5 right-2.5 z-10 h-3.5 w-3.5 rounded-br-sm border-b-2 border-r-2 border-[var(--color-accent)]/60" />
 
-        <div className="aspect-[4/4.2] w-full overflow-hidden">
+        <div className="aspect-[4/4.3] w-full overflow-hidden">
           <img
             src="/assets/harshit-portrait.jpg"
             alt="Harshit Sharma — Software Engineer"
@@ -46,16 +44,15 @@ export function PortraitFrame({
           />
         </div>
 
-        {/* Subtle inner hairline border melting smoothly into paper frame */}
         <div
-          className="pointer-events-none absolute inset-0"
-          style={{ boxShadow: 'inset 0 0 0 1px rgba(15, 23, 42, 0.05)' }}
+          className="pointer-events-none absolute inset-0 rounded-xl"
+          style={{ boxShadow: 'inset 0 0 0 1px rgba(17, 24, 39, 0.05)' }}
           aria-hidden="true"
         />
       </div>
 
-      {/* Telemetry caption footer */}
-      <div className="mt-3 flex items-center justify-between gap-2 px-1">
+      {/* Caption footer */}
+      <div className="mt-3.5 flex items-center justify-between gap-2 px-1">
         <div className="min-w-0">
           <p className="truncate font-display text-sm font-semibold text-heading">
             Harshit Sharma
@@ -63,10 +60,10 @@ export function PortraitFrame({
           <p className="truncate font-mono text-[10px] text-muted">{subtitle}</p>
         </div>
 
-        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2 py-1 font-mono text-[9px] text-body">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-subtle)] px-2.5 py-1 font-mono text-[9px] text-body">
           <span className="relative flex h-2 w-2">
-            <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-[#10B981]" />
-            <span className="relative inline-flex h-2 w-2 rounded-full bg-[#10B981]" />
+            <span className="pulse-dot absolute inline-flex h-full w-full rounded-full bg-[var(--color-emerald)]" />
+            <span className="relative inline-flex h-2 w-2 rounded-full bg-[var(--color-emerald)]" />
           </span>
           {status}
         </span>

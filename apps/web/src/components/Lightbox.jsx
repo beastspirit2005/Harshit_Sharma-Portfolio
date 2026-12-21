@@ -54,7 +54,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
             transition={{ duration: 0.22, ease: EASE_EDITORIAL }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-sm border border-[var(--color-border-strong)] bg-[var(--color-surface-solid)] shadow-2xl"
+            className="relative flex max-h-[90vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-[var(--color-border-strong)] bg-[var(--color-surface-solid)] shadow-2xl"
           >
             {/* Header bar */}
             <div className="flex items-center justify-between border-b border-[var(--color-border)] px-4 py-3">
@@ -77,7 +77,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close preview"
-                  className="rounded-sm border border-[var(--color-border)] p-1.5 text-muted transition-colors hover:border-accent hover:text-heading"
+                  className="rounded-full border border-[var(--color-border)] p-1.5 text-muted transition-colors hover:border-[var(--color-accent)] hover:text-heading"
                 >
                   <X size={16} />
                 </button>
@@ -89,7 +89,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
               <img
                 src={current.src}
                 alt={current.title}
-                className="max-h-[75vh] w-auto rounded-sm object-contain"
+                className="max-h-[75vh] w-auto rounded-lg object-contain"
               />
 
               {items.length > 1 && (
@@ -98,7 +98,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
                     type="button"
                     onClick={() => onNavigate((activeIndex - 1 + items.length) % items.length)}
                     aria-label="Previous image"
-                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/75 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/90"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/75 p-2.5 text-white backdrop-blur-sm transition hover:border-[var(--color-accent)] hover:bg-black/90"
                   >
                     <ChevronLeft size={18} />
                   </button>
@@ -106,7 +106,7 @@ export function Lightbox({ items = [], activeIndex, onClose, onNavigate }) {
                     type="button"
                     onClick={() => onNavigate((activeIndex + 1) % items.length)}
                     aria-label="Next image"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-sm border border-white/15 bg-black/75 p-2 text-white backdrop-blur-sm transition hover:border-[#3B82F6] hover:bg-black/90"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full border border-white/15 bg-black/75 p-2.5 text-white backdrop-blur-sm transition hover:border-[var(--color-accent)] hover:bg-black/90"
                   >
                     <ChevronRight size={18} />
                   </button>

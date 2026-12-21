@@ -44,7 +44,7 @@ const DESKTOP_NODES = [
  */
 function DesktopArchitectureSvg({ reduced }) {
   return (
-    <div className="w-full max-w-[420px] rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 sm:p-6">
+    <div className="w-full max-w-[420px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)] sm:p-6">
       <svg viewBox="0 0 360 300" className="w-full" fill="none">
         {/* Outer Swiss grid crosshairs */}
         <line x1="20" y1="150" x2="340" y2="150" stroke="var(--color-border)" strokeWidth="0.75" />
@@ -226,7 +226,7 @@ function TabletArchitectureSvg({ reduced }) {
   ];
 
   return (
-    <div className="w-full max-w-[540px] rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
+    <div className="w-full max-w-[540px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-4">
       <svg viewBox="0 0 440 152" className="w-full" fill="none">
         {/* Horizontal axis crosshair */}
         <line x1="16" y1="76" x2="424" y2="76" stroke="var(--color-border)" strokeWidth="0.75" />
@@ -351,7 +351,7 @@ function TabletArchitectureSvg({ reduced }) {
  */
 function MobileArchitectureSvg({ reduced }) {
   return (
-    <div className="w-full max-w-[340px] rounded-[2px] border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5">
+    <div className="w-full max-w-[340px] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3.5">
       <svg viewBox="0 0 296 96" className="w-full" fill="none">
         <line x1="12" y1="48" x2="284" y2="48" stroke="var(--color-border)" strokeWidth="0.75" />
 

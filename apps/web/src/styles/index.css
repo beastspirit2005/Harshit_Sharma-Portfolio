@@ -1,44 +1,58 @@
 @import "tailwindcss";
 
 /* ───────────────────────────────────────────────────────────────────────────
-   Neo-Swiss Engineering Editorial Design System (Light-Only #F8FAFC)
-   Plus Jakarta Sans (Display) · DM Sans (Body) · IBM Plex Mono (Technical)
+   Warm Editorial Light Design System (#FAF9F6)
+   Plus Jakarta Sans (Display) · Instrument Serif (Italic Accent)
+   DM Sans (Body) · IBM Plex Mono (Technical)
 ─────────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    /* Core Neo-Swiss Light Tokens */
-    --color-background:     #F8FAFC;
-    --color-background-alt: #F1F5F9;
+    /* Core Warm Editorial Light Tokens */
+    --color-background:     #FAF9F6;
+    --color-background-alt: #F3F1EC;
     --color-surface:        #FFFFFF;
-    --color-surface-subtle: #F4F7FB;
-    --color-header:         rgba(248, 250, 252, 0.98);
+    --color-surface-subtle: #F7F6F2;
+    --color-header:         rgba(250, 249, 246, 0.82);
 
-    --color-text-primary:   #0F172A;
-    --color-text-secondary: #475569;
-    --color-muted:          #64748B;
+    --color-text-primary:   #111827;
+    --color-text-secondary: #4B5563;
+    --color-muted:          #6B7280;
 
-    --color-accent:         #2563EB;
-    --color-accent-hover:   #1D4ED8;
-    --color-accent-soft:    rgba(37, 99, 235, 0.08);
+    --color-accent:         #4F46E5;
+    --color-accent-hover:   #4338CA;
+    --color-accent-soft:    rgba(79, 70, 229, 0.08);
+    --color-accent-tint:    #EEF2FF;
     --color-emerald:        #059669;
+    --color-ink-surface:    #0F172A;
 
-    --color-border:         #DCE4EE;
-    --color-border-strong:  #B6C4D8;
-    --color-grid-line:      rgba(15, 23, 42, 0.032);
+    --color-border:         rgba(17, 24, 39, 0.08);
+    --color-border-strong:  rgba(17, 24, 39, 0.16);
+    --color-grid-line:      rgba(17, 24, 39, 0.026);
+
+    /* Layered elevation tokens */
+    --shadow-card:          0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 24px -12px rgba(17, 24, 39, 0.07);
+    --shadow-card-hover:    0 2px 6px rgba(17, 24, 39, 0.06), 0 18px 40px -16px rgba(17, 24, 39, 0.12);
+    --shadow-pill:          0 4px 20px -4px rgba(17, 24, 39, 0.09), 0 1px 2px rgba(17, 24, 39, 0.04);
+
+    /* Radius scale */
+    --radius-card:          1rem;      /* 16px */
+    --radius-inner:         0.625rem;  /* 10px */
+    --radius-btn:           0.625rem;  /* 10px */
 
     /* Backward-compatible semantic aliases used across layout components */
     --color-bg:             var(--color-background);
     --color-bg-deep:        var(--color-surface-subtle);
     --color-alt:            var(--color-background-alt);
     --color-surface-solid:  var(--color-surface);
-    --color-surface-hover:  #F8FAFF;
+    --color-surface-hover:  #F8F7FF;
     --color-text:           var(--color-text-primary);
     --color-body:           var(--color-text-secondary);
-    --color-sky:            #0284C7;
-    --color-shadow:         0 1px 2px rgba(15, 23, 42, 0.04);
+    --color-sky:            #6366F1;
+    --color-shadow:         var(--shadow-card);
 
     /* Typography families */
     --font-display:         'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-serif:           'Instrument Serif', Georgia, serif;
     --font-body:            'DM Sans', system-ui, -apple-system, sans-serif;
     --font-mono:            'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
     color-scheme: light;
@@ -65,9 +79,14 @@
     box-sizing: border-box;
   }
 
+  ::selection {
+    background-color: var(--color-accent-tint);
+    color: var(--color-accent-hover);
+  }
+
   ::-webkit-scrollbar { width: 6px; height: 4px; }
   ::-webkit-scrollbar-track { background: var(--color-background); }
-  ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 9999px; }
 
   :focus-visible {
     outline: 2px solid var(--color-accent);
@@ -75,36 +94,42 @@
   }
 }
 
-/* ─── Fluid Neo-Swiss Type Scale & Editorial Primitives ─── */
+/* ─── Fluid Editorial Type Scale & Primitives ─── */
 @layer components {
   .font-display { font-family: var(--font-display); }
   .font-body    { font-family: var(--font-body); }
   .font-mono    { font-family: var(--font-mono); }
+  .font-serif-editorial {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
 
   .type-hero {
     font-family: var(--font-display);
-    font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+    font-size: clamp(2.75rem, 5.6vw, 4.75rem);
     font-weight: 800;
-    line-height: 1.04;
-    letter-spacing: -0.03em;
+    line-height: 1.03;
+    letter-spacing: -0.04em;
     color: var(--color-text-primary);
   }
 
   .type-page {
     font-family: var(--font-display);
-    font-size: clamp(2.125rem, 4vw, 3.5rem);
+    font-size: clamp(2.125rem, 4.2vw, 3.6rem);
     font-weight: 700;
-    line-height: 1.08;
-    letter-spacing: -0.025em;
+    line-height: 1.07;
+    letter-spacing: -0.03em;
     color: var(--color-text-primary);
   }
 
   .type-section {
     font-family: var(--font-display);
-    font-size: clamp(1.75rem, 2.8vw, 2.5rem);
-    font-weight: 600;
-    line-height: 1.16;
-    letter-spacing: -0.02em;
+    font-size: clamp(1.75rem, 2.9vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -0.025em;
     color: var(--color-text-primary);
   }
 
@@ -112,8 +137,8 @@
     font-family: var(--font-display);
     font-size: clamp(1.5rem, 2.4vw, 2.125rem);
     font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
+    line-height: 1.18;
+    letter-spacing: -0.025em;
     color: var(--color-text-primary);
   }
 
@@ -122,8 +147,8 @@
   .bg-alt          { background-color: var(--color-background-alt); }
   .bg-header-glass {
     background-color: var(--color-header);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
 
   .text-heading { color: var(--color-text-primary); }
@@ -137,7 +162,7 @@
     background-image:
       linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
-    background-size: 48px 48px;
+    background-size: 56px 56px;
   }
 
   .hairline-gradient,
@@ -149,35 +174,59 @@
 
   .label {
     font-family: var(--font-mono);
-    font-size: clamp(0.625rem, 0.78vw, 0.75rem);
+    font-size: clamp(0.625rem, 0.74vw, 0.72rem);
     font-weight: 500;
     letter-spacing: 0.14em;
     text-transform: uppercase;
     color: var(--color-accent);
   }
 
-  /* Restrained surface card: thin border, zero heavy glow */
+  /* Elevated warm editorial surface card with subtle cursor spotlight */
   .card,
   .surface-glass {
+    position: relative;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border);
-    box-shadow: var(--color-shadow);
-    transition: border-color 180ms ease, background-color 180ms ease;
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    transition:
+      border-color 220ms ease,
+      box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 200ms ease;
   }
 
-  /* Shared compact monospace metadata tag */
+  .spotlight-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 280ms ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(79, 70, 229, 0.055),
+      transparent 65%
+    );
+  }
+  .spotlight-card:hover::after {
+    opacity: 1;
+  }
+
+  /* Soft pill metadata tag */
   .tag-mono {
     display: inline-flex;
     align-items: center;
-    border-radius: 2px;
+    border-radius: 9999px;
     border: 1px solid var(--color-border);
     background-color: var(--color-surface-subtle);
-    padding: 0.2rem 0.6rem;
+    padding: 0.25rem 0.7rem;
     font-family: var(--font-mono);
     font-size: 0.6875rem;
-    line-height: 1.4;
+    line-height: 1.35;
     color: var(--color-text-secondary);
-    transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
   }
   .tag-mono:hover {
     border-color: var(--color-border-strong);
@@ -185,26 +234,31 @@
     color: var(--color-text-primary);
   }
 
-  /* Primary CTA button — crisp solid cobalt, subtle tactile press */
+  /* Primary CTA button — crisp solid indigo with soft tactile lift */
   .btn-primary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6875rem 1.375rem;
+    padding: 0.7rem 1.4rem;
     background-color: var(--color-accent);
     color: #FFFFFF;
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
-    border-radius: 2px;
-    transition: background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: var(--radius-btn);
+    box-shadow: 0 1px 2px rgba(79, 70, 229, 0.18), 0 8px 20px -8px rgba(79, 70, 229, 0.45);
+    transition:
+      background-color 160ms ease,
+      box-shadow 180ms ease,
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary svg {
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-primary:hover {
     background-color: var(--color-accent-hover);
+    box-shadow: 0 2px 6px rgba(79, 70, 229, 0.24), 0 12px 26px -10px rgba(79, 70, 229, 0.55);
     transform: translateY(-1px);
   }
   .btn-primary:hover svg {
@@ -220,15 +274,20 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.6875rem 1.375rem;
+    padding: 0.7rem 1.4rem;
     background-color: var(--color-surface);
     border: 1px solid var(--color-border-strong);
     color: var(--color-text-primary);
     font-family: var(--font-body);
     font-size: 0.875rem;
     font-weight: 600;
-    border-radius: 2px;
-    transition: border-color 150ms ease, background-color 150ms ease, transform 140ms cubic-bezier(0.22, 1, 0.36, 1);
+    border-radius: var(--radius-btn);
+    box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    transition:
+      border-color 160ms ease,
+      background-color 160ms ease,
+      box-shadow 180ms ease,
+      transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .btn-ghost svg {
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -236,6 +295,7 @@
   .btn-ghost:hover {
     border-color: var(--color-accent);
     background-color: var(--color-surface-hover);
+    box-shadow: 0 4px 14px -6px rgba(17, 24, 39, 0.12);
     transform: translateY(-1px);
   }
   .btn-ghost:hover svg {
@@ -281,24 +341,30 @@
     inset: -10px -6px;
   }
 
-  /* Subtle CSS hover underline for inactive desktop navigation links */
-  .nav-hover-underline::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: -4px;
-    height: 1.5px;
-    border-radius: 9999px;
-    background-color: var(--color-border-strong);
-    transform: scaleX(0);
-    transform-origin: left center;
-    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  /* Marquee ticker animation */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee-scroll 34s linear infinite;
   }
-  .nav-hover-underline:hover::after,
-  .nav-hover-underline:focus-visible::after {
-    transform: scaleX(1);
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
   }
+
+  /* Subtle ping dot */
+  .pulse-dot {
+    animation: soft-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes soft-ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  75%, 100% { transform: scale(2.1); opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -306,5 +372,8 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .spotlight-card::after {
+    display: none;
   }
 }
