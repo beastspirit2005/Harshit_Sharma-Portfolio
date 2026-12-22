@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import { healthRouter } from './routes/health.js';
 import { contactRouter } from './routes/contact.js';
+import { githubRouter } from './routes/github.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -41,6 +42,7 @@ app.use(express.json({ limit: '32kb' }));
 
 app.use('/api/health', healthRouter);
 app.use('/api/contact', contactRouter);
+app.use('/api/github', githubRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

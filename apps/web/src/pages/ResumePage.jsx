@@ -1,10 +1,47 @@
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import { ArrowRight, Download, ExternalLink, FileText, Github, Linkedin } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { SPRING_SNAPPY } from '../animations/presets.js';
 import { CERTIFICATIONS, HACKATHONS, LEADERSHIP, PERSON, SKILLS, SOCIAL } from '../data/projects.js';
 import { usePageMeta } from '../hooks/usePageMeta.js';
+import { useReducedMotion } from '../hooks/useReducedMotion.js';
 import { Reveal } from '../components/Reveal.jsx';
 import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { PortraitFrame } from '../components/PortraitFrame.jsx';
+
+const FOCUS_FILTERS = ['All', 'AI & ML', 'Backend', 'Security', 'Frontend'];
+
+const CERT_LABELS = {
+  'internshala-ai-selection': 'AI Internship Selection',
+  'google-ai': 'Google AI Professional',
+  'nvidia-ml': 'Fundamentals of ML',
+  'ibm-python': 'Python for Data Science & AI',
+  'oracle-db': 'Database Foundations',
+  'packt-oop': 'Python for OOP',
+};
+
+const CERT_TAGS = {
+  'internshala-ai-selection': ['AI & ML'],
+  'google-ai': ['AI & ML'],
+  'nvidia-ml': ['AI & ML'],
+  'ibm-python': ['AI & ML', 'Backend'],
+  'oracle-db': ['Backend'],
+  'packt-oop': ['Backend'],
+};
+
+const SKILL_GROUP_TAGS = {
+  Languages: ['AI & ML', 'Backend', 'Frontend'],
+  'AI / ML': ['AI & ML'],
+  'Backend & Data': ['Backend', 'Security'],
+  Frontend: ['Frontend'],
+  'Security & Integrity': ['Security'],
+  'Tools & Infra': ['Backend', 'Frontend'],
+};
+
+function matchesFocus(active, tags) {
+  return active === 'All' || tags.includes(active);
+}
 
 export function ResumePage() {
   usePageMeta({
@@ -14,15 +51,62 @@ export function ResumePage() {
     path: '/resume',
   });
 
+  const [focus, setFocus] = useState('All');
+  const reduced = useReducedMotion();
+
+  const drMatches = matchesFocus(focus, ['AI & ML', 'Backend', 'Security', 'Frontend']);
+  const gfMatches = matchesFocus(focus, ['AI & ML', 'Backend', 'Frontend']);
+  const internMatches = matchesFocus(focus, ['Backend', 'Frontend', 'AI & ML']);
+  const ieeeMatches = focus === 'All';
+
+  const itemStateClass = (matched) =>
+    focus === 'All'
+      ? ''
+      : matched
+        ? 'border-[var(--color-accent)]/50 bg-[var(--color-accent-tint)]/35 ring-1 ring-[var(--color-accent)]/15'
+        : 'opacity-40';
+
   return (
     <div className="mx-auto max-w-[1200px] px-6 py-20">
-      <Reveal className="mb-14 border-b border-[var(--color-border)] pb-10">
+      <Reveal className="mb-10 border-b border-[var(--color-border)] pb-10">
         <span className="label">Resume</span>
         <h1 className="type-page mt-3 text-heading">Curriculum Vitae</h1>
         <p className="mt-3 max-w-xl text-body">
           Updated CV covering Software Development Engineer experience, selected engineering systems,
           leadership, coursework, and verified credentials.
         </p>
+
+        {/* Interactive Focus-Area Filter Bar */}
+        <div className="mt-7 flex flex-wrap items-center gap-2">
+          <span className="mr-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            Highlight focus:
+          </span>
+          {FOCUS_FILTERS.map((tag) => {
+            const active = focus === tag;
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => setFocus(tag)}
+                aria-pressed={active}
+                className={`relative rounded-full border px-3.5 py-1.5 font-mono text-[11px] transition-colors ${
+                  active
+                    ? 'border-[var(--color-accent)] font-medium text-accent'
+                    : 'border-[var(--color-border)] bg-[var(--color-surface)] text-muted hover:border-[var(--color-border-strong)] hover:text-heading'
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId={reduced ? undefined : 'resume-focus-pill'}
+                    transition={SPRING_SNAPPY}
+                    className="absolute inset-0 -z-10 rounded-full bg-[var(--color-accent-tint)]"
+                  />
+                )}
+                {tag}
+              </button>
+            );
+          })}
+        </div>
       </Reveal>
 
       <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1.25fr_0.75fr]">
@@ -40,7 +124,7 @@ export function ResumePage() {
                   <p className="mt-0.5 font-mono text-[11px] text-muted">{PERSON.location}</p>
                 </div>
               </div>
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-emerald)]">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-[var(--color-emerald)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--color-emerald)]" />
                 PDF Available
               </span>
@@ -61,7 +145,9 @@ export function ResumePage() {
                   Experience &amp; Leadership
                 </span>
                 <div className="mt-2 space-y-2.5">
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div
+                    className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5 transition-all duration-200 ${itemStateClass(internMatches)}`}
+                  >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <p className="font-display text-sm font-semibold text-heading">
                         {PERSON.internship.role} — {PERSON.internship.company}
@@ -79,7 +165,7 @@ export function ResumePage() {
                   {LEADERSHIP.map((item) => (
                     <div
                       key={item.id}
-                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5"
+                      className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5 transition-all duration-200 ${itemStateClass(ieeeMatches)}`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <p className="font-display text-sm font-semibold text-heading">
@@ -99,7 +185,9 @@ export function ResumePage() {
                   Selected Projects
                 </span>
                 <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div
+                    className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5 transition-all duration-200 ${itemStateClass(drMatches)}`}
+                  >
                     <p className="font-display text-sm font-semibold text-heading">
                       Digital Rakshak
                     </p>
@@ -113,7 +201,9 @@ export function ResumePage() {
                       Case Study <ArrowRight size={11} />
                     </Link>
                   </div>
-                  <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
+                  <div
+                    className={`rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5 transition-all duration-200 ${itemStateClass(gfMatches)}`}
+                  >
                     <p className="font-display text-sm font-semibold text-heading">GoalForge AI</p>
                     <p className="mt-1 font-mono text-[10px] text-muted">
                       Next.js 16 · FastAPI · PostgreSQL 16 · Gemini + Ollama
@@ -134,12 +224,22 @@ export function ResumePage() {
                   Technical Skills
                 </span>
                 <div className="mt-2 space-y-1.5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] p-3.5">
-                  {Object.entries(SKILLS).map(([group, list]) => (
-                    <p key={group} className="font-mono text-[11px] leading-relaxed text-body">
-                      <span className="text-heading">{group}:</span>{' '}
-                      <span className="text-muted">{list.join(', ')}</span>
-                    </p>
-                  ))}
+                  {Object.entries(SKILLS).map(([group, list]) => {
+                    const matched = matchesFocus(focus, SKILL_GROUP_TAGS[group] || ['Backend']);
+                    return (
+                      <p
+                        key={group}
+                        className={`font-mono text-[11px] leading-relaxed transition-opacity duration-200 ${
+                          matched ? 'opacity-100' : 'opacity-35'
+                        }`}
+                      >
+                        <span className={matched && focus !== 'All' ? 'font-semibold text-accent' : 'text-heading'}>
+                          {group}:
+                        </span>{' '}
+                        <span className="text-muted">{list.join(', ')}</span>
+                      </p>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -176,31 +276,27 @@ export function ResumePage() {
                   </Link>
                 </div>
                 <div className="mt-2 flex flex-wrap gap-1.5">
-                  {CERTIFICATIONS.map((cert) => (
-                    <span
-                      key={cert.id}
-                      className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-muted"
-                    >
-                      {cert.issuer.split(' / ')[0]} —{' '}
-                      {cert.id === 'internshala-ai-selection'
-                        ? 'AI Internship Selection'
-                        : cert.id === 'google-ai'
-                          ? 'Google AI Professional'
-                          : cert.id === 'nvidia-ml'
-                            ? 'Fundamentals of ML'
-                            : cert.id === 'ibm-python'
-                              ? 'Python for Data Science & AI'
-                              : cert.id === 'oracle-db'
-                                ? 'Database Foundations'
-                                : cert.id === 'packt-oop'
-                                  ? 'Python for OOP'
-                                  : cert.title}
-                    </span>
-                  ))}
-                  <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                  {CERTIFICATIONS.map((cert) => {
+                    const matched = matchesFocus(focus, CERT_TAGS[cert.id] || ['AI & ML']);
+                    return (
+                      <span
+                        key={cert.id}
+                        className={`rounded-full border px-2.5 py-1 font-mono text-[10px] transition-all duration-200 ${
+                          focus !== 'All' && matched
+                            ? 'border-[var(--color-accent)]/50 bg-[var(--color-accent-tint)] text-accent'
+                            : focus !== 'All'
+                              ? 'border-[var(--color-border)] bg-[var(--color-bg-deep)] text-muted opacity-35'
+                              : 'border-[var(--color-border)] bg-[var(--color-bg-deep)] text-muted'
+                        }`}
+                      >
+                        {cert.issuer.split(' / ')[0]} — {CERT_LABELS[cert.id] || cert.title}
+                      </span>
+                    );
+                  })}
+                  <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
                     SEA Award 2026
                   </span>
-                  <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
+                  <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] text-heading">
                     IIC 2.0 (Round 3) · IIC 3.0 · Xypher Top 15
                   </span>
                 </div>
@@ -217,7 +313,7 @@ export function ResumePage() {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)]">
                   <FileText size={19} className="text-accent" />
                 </div>
-                <span className="rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
+                <span className="rounded-full border border-[var(--color-border)] bg-[var(--color-bg-deep)] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-muted">
                   1 Page · PDF
                 </span>
               </div>

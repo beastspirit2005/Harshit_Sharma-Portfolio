@@ -213,6 +213,88 @@ export function AboutPage() {
           </div>
         </aside>
       </div>
+
+      {/* Colophon / How This Site Is Built (braydoncoyer.dev & rauno.me inspired) */}
+      <Reveal className="mt-20 border-t border-[var(--color-border)] pt-14">
+        <div className="mb-6">
+          <span className="label">Colophon</span>
+          <h2 className="type-section mt-2 text-heading">How this site is built</h2>
+          <p className="mt-2 max-w-xl text-sm text-muted">
+            Typography, runtime architecture, and built-in keyboard utilities powering this
+            light-theme portfolio.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+          {/* Typography */}
+          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+              Typography
+            </span>
+            <div className="mt-3 space-y-2.5">
+              <div>
+                <p className="font-display text-lg font-bold text-heading">Plus Jakarta Sans</p>
+                <p className="font-mono text-[10px] text-muted">Headings &amp; Display</p>
+              </div>
+              <div>
+                <p className="font-serif-editorial text-xl text-accent">Instrument Serif Italic</p>
+                <p className="font-mono text-[10px] text-muted">Editorial Emphasis</p>
+              </div>
+              <div>
+                <p className="font-mono text-xs text-heading">IBM Plex Mono · DM Sans</p>
+                <p className="font-mono text-[10px] text-muted">Metadata &amp; Reading Copy</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Stack */}
+          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+              Stack &amp; Hosting
+            </span>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              {['React 19', 'Vite 6', 'Tailwind CSS v4', 'Motion', 'Express API', 'Vercel'].map(
+                (item) => (
+                  <span key={item} className="tag-mono">
+                    {item}
+                  </span>
+                )
+              )}
+            </div>
+            <p className="mt-4 text-xs leading-relaxed text-muted">
+              Warm editorial light tokens (`#FAF9F6` canvas, `#4F46E5` indigo accent) with
+              GPU-composited transitions and full `prefers-reduced-motion` support.
+            </p>
+          </div>
+
+          {/* Shortcuts */}
+          <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-card)]">
+            <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-accent">
+              Keyboard Utilities
+            </span>
+            <ul className="mt-3 space-y-2.5 text-xs">
+              <li className="flex items-center justify-between gap-2">
+                <span className="text-body">Command Palette</span>
+                <kbd className="rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)] px-2 py-0.5 font-mono text-[10px] text-heading">
+                  Ctrl + K
+                </kbd>
+              </li>
+              <li className="flex items-center justify-between gap-2">
+                <span className="text-body">Interactive Terminal</span>
+                <kbd className="rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)] px-2 py-0.5 font-mono text-[10px] text-heading">
+                  Ctrl + J
+                </kbd>
+              </li>
+              <li className="flex items-center justify-between gap-2">
+                <span className="text-body">Close Overlay</span>
+                <kbd className="rounded-md border border-[var(--color-border-strong)] bg-[var(--color-surface-subtle)] px-2 py-0.5 font-mono text-[10px] text-heading">
+                  ESC
+                </kbd>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </Reveal>
     </div>
   );
 }

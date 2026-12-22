@@ -22,6 +22,7 @@ import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
 import { SectionMinimap } from '../components/SectionMinimap.jsx';
+import { CaseStudyFooterNav } from '../components/CaseStudyFooterNav.jsx';
 
 const SECTIONS = [
   { id: 'overview', label: 'Overview' },
@@ -269,6 +270,8 @@ export function GoalForgeCaseStudy() {
           </div>
         </SpotlightCard>
       </Reveal>
+
+      <CaseStudyFooterNav currentId="goalforge-ai" />
 
       <Lightbox
         items={GOALFORGE_GALLERY}

@@ -20,6 +20,7 @@ import {
   CAPABILITY_LEVELS,
   CERTIFICATIONS,
   EXPLORING_THEMES,
+  HACKATHONS,
   MINDSET_STEPS,
   PERSON,
   PROJECTS,
@@ -38,6 +39,7 @@ import { MaskedText } from '../components/motion/MaskedText.jsx';
 import { MagneticButton } from '../components/motion/MagneticButton.jsx';
 import { CountUp } from '../components/motion/CountUp.jsx';
 import { MarqueeStrip } from '../components/motion/MarqueeStrip.jsx';
+import { GitHubPulse } from '../components/GitHubPulse.jsx';
 
 const MARQUEE_ITEMS = [
   'Google AI Professional',
@@ -484,63 +486,104 @@ export function HomePage() {
                 </Reveal>
               )}
 
-              {/* Deep-Ink Contrast Bento Tile — Visual anchor while keeping page light */}
-              <Reveal delay={0.12} className="h-full">
-                <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-[#0F172A] p-6 text-slate-100 shadow-[var(--shadow-card-hover)] sm:p-8">
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full opacity-40 blur-[70px]"
-                    style={{ background: 'radial-gradient(circle, #6366F1 0%, transparent 70%)' }}
-                  />
-                  <div className="relative">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-indigo-300">
-                      Snapshot · 2026
-                    </span>
-                    <h3 className="font-display mt-3 text-2xl font-bold leading-tight text-white">
-                      Academic rigor meets shipped software.
+              {/* Right column — Balanced 2-card light editorial bento stack */}
+              <div className="flex h-full flex-col gap-5">
+                {/* Card 1: Verifiable KPI Snapshot (2x2 + commit split bar) */}
+                <Reveal delay={0.1}>
+                  <SpotlightCard className="p-6">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="label">Snapshot · 2026</span>
+                      <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 font-mono text-[10px] font-medium text-[var(--color-emerald)]">
+                        Verified
+                      </span>
+                    </div>
+                    <h3 className="font-display mt-2.5 text-lg font-bold tracking-tight text-heading">
+                      At a glance
                     </h3>
-                    <ul className="mt-6 space-y-3.5 border-t border-white/10 pt-5 text-sm">
-                      <li className="flex items-start justify-between gap-3">
-                        <span className="text-slate-400">Current Role</span>
-                        <span className="text-right font-medium text-white">
-                          SDE Intern · {PERSON.internship.company}
-                        </span>
-                      </li>
-                      <li className="flex items-start justify-between gap-3">
-                        <span className="text-slate-400">Education</span>
-                        <span className="text-right font-medium text-white">
-                          B.Tech CSE · MUJ
-                        </span>
-                      </li>
-                      <li className="flex items-start justify-between gap-3">
-                        <span className="text-slate-400">Recognition</span>
-                        <span className="text-right font-medium text-white">
-                          SEA Award 2026
-                        </span>
-                      </li>
-                      <li className="flex items-start justify-between gap-3">
-                        <span className="text-slate-400">Certifications</span>
-                        <span className="text-right font-medium text-indigo-300">
-                          <CountUp to={CERTIFICATIONS.length} /> Verified
-                        </span>
-                      </li>
-                    </ul>
-                  </div>
 
-                  <div className="relative mt-8 flex items-center justify-between border-t border-white/10 pt-5">
-                    <span className="font-mono text-[11px] text-slate-400">
-                      Independent projects
-                    </span>
-                    <Link
-                      to="/experience"
-                      className="inline-flex items-center gap-1.5 font-body text-xs font-semibold text-indigo-300 transition-colors hover:text-white"
-                    >
-                      View Credentials <ArrowRight size={13} />
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
+                    <div className="mt-4 grid grid-cols-2 gap-2.5">
+                      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="font-display text-2xl font-extrabold text-heading">
+                          <CountUp to={495} />
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-muted">Project commits</p>
+                      </div>
+                      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="font-display text-2xl font-extrabold text-heading">
+                          <CountUp to={CERTIFICATIONS.length} />
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-muted">Certifications</p>
+                      </div>
+                      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="font-display text-2xl font-extrabold text-heading">
+                          <CountUp to={HACKATHONS.length} />
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-muted">Awards &amp; events</p>
+                      </div>
+                      <div className="rounded-xl border border-[var(--color-border)] bg-[var(--color-surface-subtle)] p-3.5">
+                        <p className="font-display text-2xl font-extrabold text-heading">
+                          <CountUp to={PROJECTS.length} />
+                        </p>
+                        <p className="mt-0.5 font-mono text-[10px] text-muted">Live platforms</p>
+                      </div>
+                    </div>
+
+                    {/* Proportional split — real repo commit data */}
+                    <div className="mt-4 space-y-1.5">
+                      <div className="flex items-center justify-between font-mono text-[10px] text-muted">
+                        <span>Digital Rakshak · 276</span>
+                        <span>GoalForge AI · 219</span>
+                      </div>
+                      <div className="flex h-1.5 w-full overflow-hidden rounded-full bg-[var(--color-border)]">
+                        <span className="h-full bg-[var(--color-accent)]" style={{ width: '55.8%' }} />
+                        <span className="h-full bg-indigo-300" style={{ width: '44.2%' }} />
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
+
+                {/* Card 2: Credentials & Recognition Highlights */}
+                <Reveal delay={0.16} className="flex-1">
+                  <SpotlightCard className="flex h-full flex-col justify-between p-6">
+                    <div>
+                      <span className="label">Highlights</span>
+                      <ul className="mt-3 divide-y divide-[var(--color-border)]">
+                        <li className="flex items-center justify-between gap-2 py-2.5 text-xs">
+                          <span className="font-medium text-heading">SEA Award 2026</span>
+                          <span className="font-mono text-[10px] text-muted">MUJ CSE</span>
+                        </li>
+                        <li className="flex items-center justify-between gap-2 py-2.5 text-xs">
+                          <span className="font-medium text-heading">Google AI Professional</span>
+                          <span className="font-mono text-[10px] text-muted">7 courses</span>
+                        </li>
+                        <li className="flex items-center justify-between gap-2 py-2.5 text-xs">
+                          <span className="font-medium text-heading">NVIDIA Fundamentals of ML</span>
+                          <span className="font-mono text-[10px] text-muted">Coursera</span>
+                        </li>
+                        <li className="flex items-center justify-between gap-2 py-2.5 text-xs">
+                          <span className="font-medium text-heading">She Can Foundation · AI</span>
+                          <span className="font-mono text-[10px] text-muted">Internshala</span>
+                        </li>
+                      </ul>
+                    </div>
+
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--color-border)] pt-4">
+                      <span className="truncate font-mono text-[10px] text-muted">
+                        {PERSON.university}
+                      </span>
+                      <Link to="/experience" className="link-arrow shrink-0 text-xs">
+                        All Credentials <ArrowRight size={13} />
+                      </Link>
+                    </div>
+                  </SpotlightCard>
+                </Reveal>
+              </div>
             </div>
+
+            {/* Live cached GitHub Pulse bar */}
+            <Reveal delay={0.12}>
+              <GitHubPulse />
+            </Reveal>
           </div>
         </div>
       </section>

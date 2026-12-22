@@ -21,6 +21,7 @@ import { SpotlightCard } from '../components/SpotlightCard.jsx';
 import { BrowserFrame } from '../components/BrowserFrame.jsx';
 import { Lightbox } from '../components/Lightbox.jsx';
 import { SectionMinimap } from '../components/SectionMinimap.jsx';
+import { CaseStudyFooterNav } from '../components/CaseStudyFooterNav.jsx';
 
 const TOC = [
   { id: 'overview', label: '01 · Overview & Attribution' },
@@ -685,6 +686,8 @@ export function DigitalRakshakCaseStudy() {
           </Reveal>
         </div>
       </div>
+
+      <CaseStudyFooterNav currentId="digital-rakshak" />
 
       <Lightbox
         items={DIGITAL_RAKSHAK_GALLERY}
