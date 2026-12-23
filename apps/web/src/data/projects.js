@@ -57,21 +57,30 @@ export const LEADERSHIP = [
 export const DIGITAL_RAKSHAK_GALLERY = [
   {
     id: 'hero',
-    label: 'Command Panel',
-    title: 'Live Threat Command Panel & Landing',
+    label: 'Landing (Light)',
+    title: 'Digital Rakshak Landing Overview (Light Mode)',
     caption:
-      'Public interface at rakshak-backend.vercel.app showing the Threat Command Panel preview.',
+      'Public landing page at rakshak-backend.vercel.app in light mode featuring the national advisory feed and India cyber-defense emblem.',
     src: '/assets/projects/digital-rakshak/hero.png',
     url: 'rakshak-backend.vercel.app',
   },
   {
     id: 'about',
-    label: 'Architecture Overview',
-    title: 'Sovereign Intelligence & Platform Pillars',
+    label: 'Architecture (Light)',
+    title: 'Sovereign Intelligence & 11-Engine Core',
     caption:
-      'Public architecture overview highlighting citizen safety, data workflows, and bank integration pillars.',
+      'Public /about overview in light mode highlighting citizen protection, data sovereignty, ecosystem collaboration, and the 11-Engine Threat Intelligence Core.',
     src: '/assets/projects/digital-rakshak/about.png',
     url: 'rakshak-backend.vercel.app/about',
+  },
+  {
+    id: 'hero-dark',
+    label: 'Landing (Dark)',
+    title: 'Digital Rakshak Landing Overview (Dark Mode)',
+    caption:
+      'Public landing page at rakshak-backend.vercel.app in dark mode with the glowing India dot-map and shield centerpiece.',
+    src: '/assets/projects/digital-rakshak/hero-dark.png',
+    url: 'rakshak-backend.vercel.app',
   },
   {
     id: 'brand',

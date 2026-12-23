@@ -336,7 +336,7 @@ export function HomePage() {
                       <BrowserFrame
                         url="rakshak-backend.vercel.app"
                         src={featured.previewImage}
-                        alt="Digital Rakshak Live Threat Command Panel"
+                        alt="Digital Rakshak Landing Overview (Light Mode)"
                         badge="Live"
                         onExpand={() => setLightboxState({ items: featured.gallery, index: 0 })}
                       />
